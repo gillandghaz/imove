@@ -9,7 +9,8 @@ export type Kelas = 'raya' | 'tol' | 'sedang' | 'kecil' | 'setapak';
 export interface DataJaringan {
   kelas: Kelas[];
   simpul: number;
-  ruas: { a: number; b: number; k: number; c: number[]; n?: string; o?: 1; t?: 1 }[];
+  /** `x: 1` menandai ruas jalan utama jarak jauh: tidak dirapatkan dan tidak dipakai untuk menempelkan titik. */
+  ruas: { a: number; b: number; k: number; c: number[]; n?: string; o?: 1; t?: 1; x?: 1 }[];
   zebra: number[][];
 }
 
@@ -88,7 +89,7 @@ export function bangunGraf(data: DataJaringan): Graf {
     for (let i = 0; i < r.c.length; i += 2) {
       const p: LatLon = [r.c[i]! / 1e5, r.c[i + 1]! / 1e5];
       const q = titik.at(-1);
-      if (q) {
+      if (q && !r.x) {
         const bagi = Math.floor(jarak(q, p) / 25);
         for (let k = 1; k <= bagi; k++) {
           const t = k / (bagi + 1);
@@ -103,11 +104,12 @@ export function bangunGraf(data: DataJaringan): Graf {
     if (kelas === 'raya') simpulRaya.add(r.a).add(r.b);
     tetangga[r.a]!.push(ir);
     tetangga[r.b]!.push(ir);
-    titik.forEach((p, i) => {
-      const k = kunciSel(p);
-      if (!sel.has(k)) sel.set(k, []);
-      sel.get(k)!.push([ir, i]);
-    });
+    if (!r.x)
+      titik.forEach((p, i) => {
+        const k = kunciSel(p);
+        if (!sel.has(k)) sel.set(k, []);
+        sel.get(k)!.push([ir, i]);
+      });
     return { a: r.a, b: r.b, kelas, titik, kumulatif, satuArah: r.o === 1, tangga: r.t === 1, nama: r.n };
   });
   // Cari jaringan terbesar (union-find) supaya titik tidak menempel ke potongan jalan yang terputus.

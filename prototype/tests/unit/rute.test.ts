@@ -1,8 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import jaringan from '@data/peta/jaringan.json';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import dataSekolah from '@data/peta/sekolah.json';
 import { bangunGraf, cariRute, type DataJaringan } from '../../src/peta/rute';
+import { JaringanJabar, gabung, uraiUbin, type BerkasUbin } from '../../src/peta/ubin';
+
+/** Pemuat berkas ubin dari folder data/peta, sama seperti fetch di aplikasi. */
+const muat = async (nama: string) =>
+  JSON.parse(await readFile(resolve(process.cwd(), '../data/peta', nama), 'utf8')) as unknown;
 
 const e5 = (n: number) => Math.round(n * 1e5);
 const garis = (...p: [number, number][]) => p.flatMap(([a, b]) => [e5(a), e5(b)]);
@@ -53,31 +59,70 @@ describe('cariRute pada jaringan kecil', () => {
   });
 });
 
-describe('cariRute pada data Caringin', () => {
-  const g = bangunGraf(jaringan as unknown as DataJaringan);
+describe('rute pada ubin jalan se-Jawa Barat', () => {
   const sekolah = dataSekolah.sekolah;
+  const jalan = new JaringanJabar(muat);
+  const pusat: [number, number] = [-6.7101, 106.8259];
 
-  it('MILBoS ada di daftar dan bisa dicapai', () => {
+  it('MILBoS ada di daftar dan bisa dicapai', async () => {
     const milbos = sekolah.find((s) => s.nama.startsWith('MILBoS'))!;
     expect(milbos.jenjang).toEqual(['smp', 'sma']);
     expect(milbos.caringin).toBe(true);
-    expect(cariRute(g, [-6.7101, 106.8259], milbos.posisi as [number, number], 'pejalan')).not.toBeNull();
+    expect(await jalan.rute(pusat, milbos.posisi as [number, number], 'pejalan')).not.toBeNull();
   });
 
-  it('menemukan rute dari sekolah ke sekolah lain dan menandai penyeberangan Jalan Raya', () => {
+  it('menemukan rute dari sekolah ke sekolah lain', async () => {
     const dari = sekolah.find((s) => s.nama.startsWith('SMP Negeri 1'))!;
     const ke = sekolah.find((s) => s.nama.startsWith('SMA Negeri 1'))!;
-    const r = cariRute(g, dari.posisi as [number, number], ke.posisi as [number, number], 'pejalan');
+    const r = await jalan.rute(dari.posisi as [number, number], ke.posisi as [number, number], 'pejalan');
     expect(r).not.toBeNull();
     expect(r!.jarak).toBeGreaterThan(100);
     expect(r!.menit).toBeGreaterThan(0);
   });
 
-  it('setiap sekolah di Kecamatan Caringin bisa dicapai pejalan kaki dari pusat kecamatan', () => {
-    const pusat: [number, number] = [-6.7101, 106.8259];
-    const gagal = sekolah.filter(
-      (s) => s.caringin && !s.belumDipetakan && !cariRute(g, pusat, s.posisi as [number, number], 'pejalan'),
-    );
-    expect(gagal.map((s) => s.nama)).toEqual([]);
+  it('setiap sekolah di Kecamatan Caringin bisa dicapai pejalan kaki dari pusat kecamatan', async () => {
+    const gagal: string[] = [];
+    for (const s of sekolah.filter((x) => x.caringin && !x.belumDipetakan))
+      if (!(await jalan.rute(pusat, s.posisi as [number, number], 'pejalan'))) gagal.push(s.nama);
+    expect(gagal).toEqual([]);
+  }, 120_000);
+
+  it('rute jauh antarkota memakai jalan utama: Caringin ke Kota Bandung', async () => {
+    const r = await jalan.rute(pusat, [-6.9147, 107.6098], 'sepeda', 'Alun-alun Bandung');
+    expect(r).not.toBeNull();
+    expect(r!.jarak).toBeGreaterThan(100_000);
+    expect(r!.jarak).toBeLessThan(220_000);
+    expect(r!.petunjuk.at(-1)!.teks).toContain('Alun-alun Bandung');
+  }, 120_000);
+
+  it('rute jauh ke ujung timur Jawa Barat: Caringin ke Kota Cirebon', async () => {
+    const r = await jalan.rute(pusat, [-6.7063, 108.5571], 'sepeda', 'Cirebon');
+    expect(r).not.toBeNull();
+    expect(r!.jarak).toBeGreaterThan(200_000);
+  }, 120_000);
+
+  it('titik di luar Jawa Barat tidak punya ubin', async () => {
+    expect(await jalan.tersedia([-7.8, 110.4])).toBe(false);
+    expect(await jalan.tersedia(pusat)).toBe(true);
+  });
+
+  it('nama jalan terdekat terbaca dari ubin yang sudah dimuat', async () => {
+    const u = await jalan.ambil('-135_2136');
+    expect(u).not.toBeNull();
+    const r = u!.ruas.find((x) => x.n && x.n !== 'Jalan Raya')!;
+    expect(jalan.namaJalan([r.c[0]! / 1e5, r.c[1]! / 1e5])).toBe(r.n);
+  });
+});
+
+describe('gabung ubin', () => {
+  it('menyambungkan dua ubin lewat nomor simpang global yang sama', () => {
+    // Dua ruas di ubin berbeda yang bertemu di simpang global 7.
+    const kiri: BerkasUbin = { n: ['Jalan A'], r: [[5, 7, 3, 0, 0, 0, 0, 400]], z: [], l: [], s: [] };
+    const kanan: BerkasUbin = { n: [], r: [[7, 9, 3, -1, 0, 400, 0, 400]], z: [], l: [], s: [] };
+    const data = gabung([uraiUbin('a', kiri), uraiUbin('b', kanan)]);
+    expect(data.simpul).toBe(3);
+    const r = cariRute(bangunGraf(data), [0, 0.0001], [0, 0.0079], 'pejalan');
+    expect(r).not.toBeNull();
+    expect(r!.jarak).toBeGreaterThan(800);
   });
 });
