@@ -1,0 +1,3 @@
+# Skrip Windows tetap CRLF, skrip Unix tetap LF.
+*.bat text eol=crlf
+gradlew text eol=lf

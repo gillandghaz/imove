@@ -1,0 +1,71 @@
+apply plugin: 'com.android.application'
+
+// Versi aplikasi diambil dari package.json (satu sumber untuk APK, iPhone, dan pemeriksa pembaruan).
+def versiAplikasi = new groovy.json.JsonSlurper().parse(file('../../package.json')).version
+def bagianVersi = versiAplikasi.tokenize('.').collect { it.toInteger() }
+
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
+def junitVersion = rootProject.ext.junitVersion
+def androidxJunitVersion = rootProject.ext.androidxJunitVersion
+def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
+
+android {
+    namespace = "io.github.gillandghaz.imove"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "io.github.gillandghaz.imove"
+        minSdkVersion rootProject.ext.minSdkVersion
+        versionCode bagianVersi[0] * 10000 + bagianVersi[1] * 100 + bagianVersi[2]
+        versionName versiAplikasi
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    // Kunci tanda tangan rilis hanya dari variabel lingkungan (rahasia GitHub Actions), tidak pernah dari repo.
+    // Tanpa variabel itu, build rilis tetap jalan tetapi tidak ditandatangani.
+    signingConfigs {
+        rilis {
+            def berkasKunci = System.getenv('IMOVE_KEYSTORE')
+            if (berkasKunci) {
+                storeFile file(berkasKunci)
+                storePassword System.getenv('IMOVE_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('IMOVE_KEY_ALIAS')
+                keyPassword System.getenv('IMOVE_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (System.getenv('IMOVE_KEYSTORE')) signingConfig signingConfigs.rilis
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}
