@@ -22,8 +22,7 @@ data/peta/*.json ─────────┘      (dimuat saat halaman Peta d
 1. `npm run peta:unduh` mengambil data OpenStreetMap untuk wilayah di `data/peta/pengaturan.json` (Kecamatan
    Caringin dan sekitarnya ±3 km): jalan, sungai, zebra cross, lampu lalu lintas, kantor polisi, semua sekolah, dan garis batas.
 2. `npm run peta` mengolahnya menjadi:
-   - `jaringan.json`: ruas jalan yang dipecah di setiap simpang, dengan kelas jalan (raya, tol, sedang, kecil,
-     setapak). Koordinat disimpan sebagai bilangan bulat derajat × 100000 supaya berkas kecil (±470 KB setelah gzip).
+   - `kecamatan.json`: garis batas Kecamatan Caringin.
    - `sekolah.json`: sekolah bernama beserta jenjang (SMP/MTs, SMA/SMK/MA, SD/MI), jarak ke Jalan Raya, dan apakah
      berada di dalam batas Kecamatan Caringin. Sekolah dari `sekolah-tambahan.json` ikut digabungkan, sekolah dari
      `sekolah-belum-dipetakan.json` ditandai belum dipetakan (bisa dicari, tidak bisa dirutekan).
@@ -34,6 +33,30 @@ data/peta/*.json ─────────┘      (dimuat saat halaman Peta d
    ("Apotek …" pasti kesehatan). Tempat dengan nama mirip dalam 80 m dianggap sama dan OpenStreetMap diutamakan. Sekolah
    tidak diambil dari sini. Di aplikasi, `poi.json` dimuat belakangan dan digambar sebagai titik kanvas mulai zoom 16.
 
+## Jalan se-Jawa Barat dalam ubin
+
+1. `npm run peta:unduh-jabar` mengunduh ekstrak OpenStreetMap Pulau Jawa dari Geofabrik (±900 MB).
+2. `npm run peta:ekstrak-jabar` (Python + pyosmium) mengambil jalan, sungai, zebra cross, dan lampu lalu lintas di
+   kotak Jawa Barat ke `.cache/jabar/jalan.ndjson`. Lokasi node disimpan di berkas sementara supaya hemat memori.
+3. `npm run peta:jabar` menyusun:
+   - `ubin/<i>_<j>.json`: semua jalan di satu ubin 0,05° (±5,5 km), `i` dan `j` = floor(derajat / 0,05). Ruas
+     dipecah di setiap simpang, simpang diberi nomor global, koordinat ditulis selisih (delta) bilangan bulat ×1e5
+     dan disederhanakan Douglas-Peucker 2 m. Jalan dibuang bila kedua ujungnya di luar kabupaten/kota Jawa Barat.
+   - `utama.json`: jalan trunk sampai tertiary se-Jawa Barat; ruas yang berurutan tanpa cabang digabung.
+   - `ikhtisar.json`: jalan utama yang disederhanakan 40 m, untuk peta ringkas saat jauh.
+   - `ubin.json`: daftar ubin yang ada.
+
+Berkas-berkas ini tidak dibundel: Vite menyalinnya ke `dist/peta/` dan aplikasi mengambilnya dengan `fetch` hanya bila
+dibutuhkan (`src/peta/ubin.ts`). Peta selalu dibuka dalam mode **Ringkas**: di bawah zoom 13,5 hanya `ikhtisar.json`
+yang digambar, di atasnya hanya ubin yang terlihat. Ubin yang sudah dimuat disimpan di memori.
+
+Untuk rute, `JaringanJabar` memilih ubin:
+
+- **Rute dekat** (paling banyak 12 ubin di antara kedua titik): semua jalan di ubin-ubin itu.
+- **Rute jauh**: `utama.json` ditambah semua jalan dalam ±2 km dari titik berangkat dan tujuan (bila gagal, ±5 km).
+  Karena nomor simpang global sama, jalan kampung di sekitar titik tersambung ke jalan utama. Ruas jalan utama tidak
+  dirapatkan dan tidak dipakai untuk menempelkan titik, supaya graf tetap ringan.
+
 ## Pencarian rute di perangkat
 
 Selain mencari jalur, `cariRute` menyusun **petunjuk arah**: ruas yang berurutan digabung bila nama atau kelas jalannya sama
@@ -41,7 +64,7 @@ dan belokannya kurang dari 40°, belokan dihitung dari arah 20 m terakhir dan 20
 belok kiri, belok kanan, masuk Jalan Raya, menyeberang (dengan atau tanpa zebra cross), dan tiba.
 
 
-`src/peta/rute.ts` membangun graf dari `jaringan.json` lalu mencari rute dengan Dijkstra (antrean prioritas biner).
+`src/peta/rute.ts` membangun graf dari ubin yang digabung lalu mencari rute dengan Dijkstra (antrean prioritas biner).
 
 - Titik berangkat dan sekolah ditempelkan ke titik jalan terdekat. Geometri dirapatkan tiap 25 m supaya tempelannya
   tepat.
@@ -71,7 +94,7 @@ didahulukan di pencarian.
 | --- | --- |
 | Runtime | .NET 8 LTS, WPF, pola MVVM (CommunityToolkit.Mvvm) |
 | Isi | Membaca folder `data/` yang sama (disalin saat build) |
-| Peta | Mapsui dengan `jaringan.json` untuk peta ringkas dan pencarian rute (logika `rute.ts` dipindahkan ke C#), ubin OSM untuk peta detail |
+| Peta | Mapsui dengan ubin jalan (`data/peta/ubin/`) untuk peta ringkas dan pencarian rute (logika `rute.ts` dipindahkan ke C#), ubin OSM untuk peta detail |
 | Video | WebView2 untuk YouTube, `MediaElement` untuk MP4 lokal di folder `video/` |
 | Gaya | Token dari `token.css` menjadi `ResourceDictionary`, huruf dibundel sebagai resource |
 | Installer | Wizard per pengguna (tanpa hak admin) ke `%LOCALAPPDATA%\Programs\iMove`, shortcut Start Menu dan desktop, terdaftar di Apps & features |

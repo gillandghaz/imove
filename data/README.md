@@ -22,7 +22,9 @@ mengubah isi tidak perlu menyentuh kode. Setelah mengubah, jalankan `npm run cek
 | `peta/poi.json` | Tempat usaha dan tempat lain (warung, minimarket, restoran, penginapan, kantor, bengkel, perumahan). Format entri: nama, indeks kategori, lintang×1e5, bujur×1e5, indeks desa, alamat, sumber (0 OSM, 1 Overture). Hasil olahan otomatis (`npm run peta:poi`). |
 | `peta/jabar.json` | Batas kabupaten/kecamatan dan nama tempat se-Jawa Barat, hanya untuk pencarian dan alamat. Hasil olahan otomatis. |
 | `peta/sekolah-belum-dipetakan.json` | Sekolah resmi (dengan NPSN) yang lokasinya belum ada di OpenStreetMap. Bisa dicari, tetapi belum bisa dirutekan. |
-| `peta/jaringan.json`, `peta/sekolah.json` | Hasil olahan otomatis dari OSM, jangan diedit manual. Jalankan `npm run peta`. |
+| `peta/ubin/*.json`, `peta/ubin.json`, `peta/utama.json`, `peta/ikhtisar.json` | Jalan se-Jawa Barat dalam ubin 0,05°, jalan utama untuk rute jauh, dan ikhtisar untuk peta ringkas. Hasil olahan otomatis (`npm run peta:unduh-jabar`, `peta:ekstrak-jabar`, `peta:jabar`). |
+| `peta/kecamatan.json` | Garis batas Kecamatan Caringin. |
+| `peta/sekolah.json` | Hasil olahan otomatis dari OSM, jangan diedit manual. Jalankan `npm run peta`. |
 
 ## Mengganti wilayah atau memperbarui data
 

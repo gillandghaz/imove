@@ -7,6 +7,8 @@ dan versinya mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ### Ditambahkan
 
+- Rute untuk seluruh Jawa Barat: jalan se-provinsi dipecah menjadi ubin 0,05° yang dimuat hanya bila dibutuhkan, ditambah jaringan jalan utama untuk rute antarkota.
+- Peta selalu dibuka dalam mode Ringkas supaya ringan; saat jauh hanya jalan utama yang digambar, saat dekat hanya ubin yang terlihat.
 - Navigasi realtime: posisi GPS diikuti di peta, petunjuk belokan berikutnya dengan jarak, suara berbahasa Indonesia, layar tetap menyala, rute dihitung ulang saat keluar jalur, dan mode Simulasi untuk mencoba tanpa berjalan.
 - Hampir 4.800 tempat usaha di sekitar Caringin (minimarket seperti Indomaret dan Alfamart, warung dan restoran, penginapan, bank dan ATM, bengkel, kantor layanan, perumahan, dan lainnya) dari OpenStreetMap dan Overture Maps, tanpa duplikat, bisa dicari dan tampil sebagai titik berwarna saat peta diperbesar.
 - Tempat tersimpan: simpan titik mana saja dengan nama dan detail alamat (blok, nomor rumah, RT/RW). Hanya disimpan di perangkat, muncul paling atas di pencarian.

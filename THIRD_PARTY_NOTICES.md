@@ -23,7 +23,7 @@ Huruf dibundel lewat paket [Fontsource](https://fontsource.org/).
 ## Data
 
 - **Data peta** © kontributor [OpenStreetMap](https://www.openstreetmap.org/copyright), tersedia di bawah
-  [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Berkas `data/peta/jaringan.json`,
+  [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Berkas `data/peta/ubin/`, `utama.json`, `ikhtisar.json`, `kecamatan.json`,
   `sekolah.json`, `tempat.json`, `wilayah.json`, dan `fasilitas.json` adalah turunan data OpenStreetMap, sehingga juga berlisensi ODbL 1.0.
 - **Data tempat usaha** (warung, minimarket, restoran, penginapan, kantor, dan lainnya) di `data/peta/poi.json` digabung dari
   OpenStreetMap (ODbL 1.0) dan [Overture Maps Foundation](https://overturemaps.org/) Places, rilis 2026-12-16.0, yang tersedia di bawah
