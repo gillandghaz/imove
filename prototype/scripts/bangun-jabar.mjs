@@ -161,6 +161,8 @@ function sederhanakan(c, toleransi) {
   return keluar;
 }
 const delta = (c) => {
+  // Daftar kosong tetap kosong (dulu menjadi [null, null] dan terbaca sebagai titik di 0,0).
+  if (c.length < 2) return [];
   const d = [c[0], c[1]];
   for (let i = 2; i < c.length; i += 2) d.push(c[i] - c[i - 2], c[i + 1] - c[i - 1]);
   return d;
