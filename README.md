@@ -26,10 +26,10 @@ Caringin, Kabupaten Bogor, yang setiap hari berangkat sekolah lewat Jalan Raya C
 
 ## Unduh
 
-[![Unduh untuk Android](https://img.shields.io/badge/Unduh-Android-2a8a60?style=for-the-badge)](https://github.com/gillandghaz/imove/releases/latest/download/iMove.apk)
-[![Unduh untuk iPhone](https://img.shields.io/badge/Unduh-iPhone-172127?style=for-the-badge)](https://github.com/gillandghaz/imove/releases/latest/download/iMove.ipa)
-[![Windows: segera hadir](https://img.shields.io/badge/Windows-segera%20hadir-9aa5a0?style=for-the-badge)](docs/peta-jalan.md#tahap-3-aplikasi-windows-dan-linux)
-[![Linux: segera hadir](https://img.shields.io/badge/Linux-segera%20hadir-9aa5a0?style=for-the-badge)](docs/peta-jalan.md#tahap-3-aplikasi-windows-dan-linux)
+[![Unduh untuk Android](https://img.shields.io/badge/Unduh-Android%20(APK)-2a8a60?logo=android&logoColor=white&style=for-the-badge)](https://github.com/gillandghaz/imove/releases/latest/download/iMove.apk)
+[![Unduh untuk iPhone](https://img.shields.io/badge/Unduh-iPhone%20(IPA)-172127?logo=apple&logoColor=white&style=for-the-badge)](https://github.com/gillandghaz/imove/releases/latest/download/iMove.ipa)
+[![Windows: segera hadir](https://img.shields.io/badge/Windows-segera%20hadir-9aa5a0?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0zIDUuNSAxMC41IDQuNXY3SDN6TTExLjUgNC40IDIxIDN2OC41aC05LjV6TTMgMTIuNWg3LjV2N0wzIDE4LjV6TTExLjUgMTIuNUgyMVYyMWwtOS41LTEuNHoiLz48L3N2Zz4=&style=for-the-badge)](docs/peta-jalan.md#tahap-3-aplikasi-windows-dan-linux)
+[![Linux: segera hadir](https://img.shields.io/badge/Linux-segera%20hadir-9aa5a0?logo=linux&logoColor=white&style=for-the-badge)](docs/peta-jalan.md#tahap-3-aplikasi-windows-dan-linux)
 
 Tombol Android dan iPhone selalu langsung mengunduh installer versi terbaru. Versi lama dan catatan perubahannya ada
 di halaman [Rilis](https://github.com/gillandghaz/imove/releases). Installer Windows dan Linux sedang disiapkan; begitu
