@@ -5,6 +5,28 @@ dan versinya mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Belum dirilis]
 
+## [0.2.0] - 2027-01-27
+
+### Ditambahkan
+
+- Akun iMove: masuk atau daftar dengan email dan kata sandi, atau langsung dengan Google. Pembaruan diperiksa dulu sebelum masuk.
+- Formulir profil tiga langkah (peran, data diri, sekolah) yang dilanjutkan dari langkah terakhir bila aplikasi ditutup di tengah jalan.
+- Sapaan setelah masuk dan tur singkat untuk akun baru: layar meredup, bagian penting disorot dengan panah dan pesan.
+- Rute ke mana saja di Jawa Barat, dengan titik berangkat dan tujuan yang bisa dipilih sendiri (cari, pilih di peta, lokasi saya).
+- Tempat tersimpan, alamat rumah, dan pintasan Rumah, Sekolahku, serta Pulang ke rumah. Hanya sekolah pilihan di profil yang disorot di peta.
+- Lebih dari 300 ribu tempat dan 34 ribu sekolah se-Jawa Barat (OpenStreetMap dan Overture Maps) yang dimuat sesuai area peta.
+- Lokasi dikirim paling sering sekali per jam saat peta dipakai, dan disimpan dulu bila sedang offline, untuk web orang tua dan sekolah.
+- Kode keluarga di Profil untuk menghubungkan akun siswa dengan orang tua di web iMove.
+
+### Diperbaiki
+
+- Pesan "Rute hanya tersedia di Provinsi Jawa Barat" tidak lagi muncul untuk titik di Jawa Barat; bila lokasi di luar Jawa Barat, aplikasi meminta titik berangkat.
+- Tombol bulat Darurat kini tepat di tengah lekukan garis menu pada semua ukuran teks, dan isi halaman tidak lagi tertutup tombol itu.
+
+### Diubah
+
+- Prototipe web tidak lagi diterbitkan di GitHub Pages. Web untuk orang tua, sekolah, dan admin kini ada di https://imove-web.vercel.app.
+
 ## [0.1.0] - 2027-01-20
 
 ### Ditambahkan

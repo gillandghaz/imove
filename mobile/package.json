@@ -1,6 +1,6 @@
 {
   "name": "imove-mobile",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "iMove untuk Android dan iPhone (Capacitor + MapLibre GL, inti Rust/WebAssembly).",
   "license": "GPL-3.0-or-later",
