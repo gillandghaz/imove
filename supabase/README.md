@@ -1,47 +1,50 @@
 # Supabase iMove
 
-Backend akun iMove: proyek Supabase **imove** (region Singapura). Aplikasi ponsel dan [web iMove](https://imove-web.vercel.app)
-memakai kunci publik; semua data dijaga oleh Row Level Security di database.
+Data iMove ada di proyek Supabase **imove** (region Singapura); **login memakai Firebase Authentication** (proyek
+Firebase `imove-jabar`). Supabase menerima token Firebase lewat *Third-Party Auth*, dan semua data dijaga oleh Row Level
+Security di database.
+
+## Alur akun
+
+1. Aplikasi atau [web iMove](https://imove-web.vercel.app) masuk dengan Firebase: email + kata sandi, atau Google.
+2. Aplikasi memanggil `https://imove-web.vercel.app/api/akun` (repo imove-web) dengan token Firebase. Fungsi ini memberi
+   klaim `role: authenticated`, yang dibutuhkan Supabase, hanya untuk akun lama atau bila pendaftaran dibuka. Bila
+   pendaftaran **ditutup**, akun Firebase yang baru langsung dihapus, jadi pendaftaran benar-benar tertutup, termasuk
+   lewat Google.
+3. Aplikasi memanggil RPC `siapkan_profil()` yang membuat baris profil sekali saja (juga ditolak bila pendaftaran ditutup).
 
 ## Tabel
 
 | Tabel        | Isi                                                                                                   |
 | ------------ | ----------------------------------------------------------------------------------------------------- |
 | `pengaturan` | Satu baris: `pendaftaran_dibuka`. Dibaca siapa saja, diubah admin lewat `atur_pendaftaran(buka)`.     |
-| `profil`     | Satu baris per akun (dibuat otomatis): nama, panggilan, username, telepon, peran, sekolah, kelas.     |
+| `profil`     | Satu baris per akun, `id` = uid Firebase: nama, panggilan, username, telepon, peran, sekolah, kelas.  |
 | `hubungan`   | Orang tua dan anak yang terhubung lewat `hubungkan_anak(username, kode_keluarga)`.                    |
 | `lokasi`     | Posisi yang dikirim aplikasi (paling sering sekali per jam saat peta dipakai). Ikut Supabase Realtime. |
 
 ## Siapa melihat apa
 
-| Peran     | Boleh melihat                                                     |
-| --------- | ----------------------------------------------------------------- |
-| Siswa     | Dirinya sendiri dan orang tua yang terhubung                      |
-| Orang tua | Dirinya sendiri dan anak yang terhubung (profil dan lokasi)       |
-| Guru      | Siswa yang `sekolah_id`-nya sama dengan sekolah guru itu          |
+| Peran     | Boleh melihat                                                        |
+| --------- | -------------------------------------------------------------------- |
+| Siswa     | Dirinya sendiri dan orang tua yang terhubung                         |
+| Orang tua | Dirinya sendiri dan anak yang terhubung (profil dan lokasi)          |
+| Guru      | Siswa yang `sekolah_id`-nya sama dengan sekolah guru itu             |
 | Admin     | Semua; bisa mengubah peran, sekolah guru, dan membuka/menutup daftar |
 
 Peran guru dan admin hanya bisa diberikan admin. Kode keluarga hanya bisa diganti lewat `kode_keluarga_baru()`.
-
-**Pendaftaran ditutup** berarti trigger `cek_pendaftaran` menolak setiap baris baru di `auth.users`. Karena itu akun
-baru tertolak dari mana pun: formulir email, Google, atau panggilan API langsung. Akun yang sudah ada tetap bisa masuk.
 
 ## Migrasi
 
 Skema lengkap: [`migrations/20270101000001_akun_dan_lokasi.sql`](migrations/20270101000001_akun_dan_lokasi.sql).
 Terapkan lewat SQL Editor di dasbor atau `supabase db push`.
 
-## Pengaturan di dasbor (tidak bisa lewat SQL)
+## Pengaturan di dasbor
 
-1. **Authentication → URL Configuration**
-   - Site URL: `https://imove-web.vercel.app`
-   - Redirect URLs: `https://imove-web.vercel.app/**`, `io.github.gillandghaz.imove://masuk`, dan untuk pengembangan
-     `http://localhost:5174/**` serta `http://localhost:5173/**`.
-2. **Authentication → Providers → Google**: aktifkan, isi Client ID dan Client Secret dari Google Cloud Console
-   (OAuth client jenis *Web application*, Authorized redirect URI
-   `https://nirawdbmatprlqnarfzh.supabase.co/auth/v1/callback`).
-3. **Authentication → Providers → Email**: pilih apakah email harus dikonfirmasi. Bila aktif, pengguna baru membuka
-   tautan di email dulu sebelum bisa masuk.
+- **Supabase → Authentication → Third-Party Auth → Add provider → Firebase**: Project ID `imove-jabar`.
+- **Firebase console → Authentication**: aktifkan *Email/Password* dan *Google*; di *Settings → Authorized domains*
+  pastikan ada `imove-web.vercel.app`.
+- **Vercel (imove-web) → Environment Variables**: `FIREBASE_SERVICE_ACCOUNT` (kunci Firebase Admin, base64),
+  `SUPABASE_URL`, `SUPABASE_KUNCI_PUBLIK`.
 
 ## Admin pertama
 
