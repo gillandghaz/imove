@@ -155,6 +155,8 @@ test.describe('Peta Aman', () => {
   test('tetap bisa dipakai tanpa internet', async ({ page, context }) => {
     await siapkan(page);
     await page.goto('./#/peta');
+    // Peta dibuka dalam mode ringkas supaya ringan; peta detail hanya bila dipilih.
+    await expect(page.locator('[data-peta]')).toHaveAttribute('data-jenis-peta', 'ringkas', { timeout: 20_000 });
     await expect(page.locator('.leaflet-overlay-pane canvas').first()).toBeAttached({ timeout: 20_000 });
     await context.setOffline(true);
     await expect(page.locator('[data-offline]')).toBeVisible();

@@ -33,17 +33,17 @@ import {
   type RuteNavigasi,
   type StatusNavigasi,
 } from '../peta/navigasi';
-import {
-  bangunGraf,
-  cariRute,
-  tempelKeJalan,
-  type DataJaringan,
-  type Graf,
-  type HasilRute,
-  type JenisPetunjuk,
-} from '../peta/rute';
+import type { HasilRute, JenisPetunjuk } from '../peta/rute';
+import { JaringanJabar, ubinDalamKotak, type Ubin } from '../peta/ubin';
 
 const atur = pengaturanPeta as unknown as PengaturanPeta;
+
+/** Jalan se-Jawa Barat dalam ubin, diambil dari folder peta/ di samping aplikasi. Tersimpan selama aplikasi terbuka. */
+const jaringan = new JaringanJabar(async (nama) => {
+  const r = await fetch(`./peta/${nama}`);
+  if (!r.ok) throw new Error(`Gagal memuat ${nama} (HTTP ${r.status})`);
+  return r.json();
+});
 const semuaTitik = titikData.titik as unknown as TitikRawan[];
 
 const NAMA_JENJANG: Record<Jenjang, string> = { smp: 'SMP/MTs', sma: 'SMA/SMK/MA', sd: 'SD/MI' };
@@ -118,7 +118,8 @@ type Lapisan = 'detail' | 'ringkas';
 const keadaan = {
   mode: 'jelajah' as Mode,
   moda: 'pejalan' as Moda,
-  lapisan: (navigator.onLine ? 'detail' : 'ringkas') as Lapisan,
+  /** Peta ringkas dulu: ringan dan tanpa internet. Peta detail bisa dipilih dari tombol lapisan. */
+  lapisan: 'ringkas' as Lapisan,
   hanyaCaringin: false,
   tempat: null as (Titik & { jenis?: JenisTempat | 'pin' }) | null,
   dari: null as Titik | null,
@@ -238,8 +239,10 @@ export function tampilPeta(wadah: HTMLElement): () => void {
   const grupPin = L.layerGroup().addTo(peta);
   let ubin: L.TileLayer | null = null;
   let gagalUbin = 0;
-  let graf: Graf | null = null;
-  let data: (DataJaringan & { sungai: number[][]; batas: number[][] }) | null = null;
+  let batasKec: number[] = [];
+  let dasarSiap = false;
+  let urutanRute = 0;
+  let menghitung = false;
   let sekolah: Sekolah[] = [];
   let fasilitas: { j: JenisFasilitas; n: string; p: number[] }[] = [];
   let indeks: Indeks | null = null;
@@ -266,11 +269,7 @@ export function tampilPeta(wadah: HTMLElement): () => void {
   // ---------- Alamat ----------
   /** Alamat lengkap tanpa internet: jalan terdekat, desa, kecamatan, kabupaten, provinsi, kode pos. */
   function alamatLengkap(p: LatLon): { utama: string; lengkap: string } {
-    let jalan: string | undefined;
-    if (graf) {
-      const t = tempelKeJalan(graf, p, 'pejalan');
-      if (t && t.selisih < 150) jalan = graf.ruas[t.ruas]!.nama;
-    }
+    const jalan = jaringan.namaJalan(p);
     let w = pencariAlamat ? cariWilayah(pencariAlamat, p) : {};
     if (!w.desa && pencariJabar) {
       // Di luar wilayah rinci: kecamatan dan kabupaten dari batas Jawa Barat, desa dari titik desa terdekat.
@@ -301,52 +300,139 @@ export function tampilPeta(wadah: HTMLElement): () => void {
   };
 
   // ---------- Lapisan dasar ----------
-  function gambarDasar() {
-    grupDasar.clearLayers();
-    grupBatas.clearLayers();
-    if (!data) return;
-    elPeta.dataset['jenisPeta'] = keadaan.lapisan;
-    if (keadaan.lapisan === 'ringkas') {
-      for (const sg of data.sungai)
-        L.polyline(titikDari(sg), {
-          renderer: kanvas,
-          color: gelap() ? '#2f5874' : '#aac9dc',
-          weight: 4,
-          interactive: false,
-        }).addTo(grupDasar);
-      const tebal = [8, 7, 5, 3, 1.5];
-      const isi = gelap()
+  /** Gaya jalan peta ringkas per kelas (raya, tol, sedang, kecil, setapak). */
+  function gayaJalan() {
+    return {
+      tebal: [8, 7, 5, 3, 1.5],
+      isi: gelap()
         ? ['#6b5f3d', '#4a5157', '#3a464c', '#2f393e', '#3a464c']
-        : ['#f6d88a', '#dadfdb', '#ffffff', '#ffffff', '#ffffff'];
-      const tepi = gelap() ? '#0c1013' : '#c3cbc6';
-      for (const kelas of [4, 3, 2, 1, 0]) {
-        const garis = data.ruas.filter((r) => r.k === kelas).map((r) => titikDari(r.c));
-        if (!garis.length) continue;
-        if (kelas !== 4)
-          L.polyline(garis, { renderer: kanvas, color: tepi, weight: tebal[kelas]! + 2, interactive: false }).addTo(
-            grupDasar,
-          );
-        L.polyline(garis, {
+        : ['#f6d88a', '#dadfdb', '#ffffff', '#ffffff', '#ffffff'],
+      tepi: gelap() ? '#0c1013' : '#c3cbc6',
+      sungai: gelap() ? '#2f5874' : '#aac9dc',
+    };
+  }
+  /** Gambar garis jalan per kelas: satu polyline untuk semua ruas sekelas supaya kanvas tetap ringan. */
+  function gambarJalan(grup: L.LayerGroup, perKelas: LatLon[][][], sungai: LatLon[][] = []) {
+    const g = gayaJalan();
+    if (sungai.length)
+      L.polyline(sungai, { renderer: kanvas, color: g.sungai, weight: 4, interactive: false }).addTo(grup);
+    for (const kelas of [4, 3, 2, 1, 0]) {
+      const garis = perKelas[kelas];
+      if (!garis?.length) continue;
+      if (kelas !== 4)
+        L.polyline(garis, { renderer: kanvas, color: g.tepi, weight: g.tebal[kelas]! + 2, interactive: false }).addTo(
+          grup,
+        );
+      L.polyline(garis, {
+        renderer: kanvas,
+        color: g.isi[kelas],
+        weight: g.tebal[kelas],
+        dashArray: kelas === 4 ? '2 5' : undefined,
+        interactive: false,
+      }).addTo(grup);
+    }
+  }
+  const lapisUbin = new Map<string, L.LayerGroup>();
+  const lapisZebra = new Map<string, L.LayerGroup>();
+  let lapisIkhtisar: { raya: L.LayerGroup; lain: L.LayerGroup } | null = null;
+  let memuatIkhtisar = false;
+  /** Mulai zoom ini peta ringkas memakai ubin berisi semua jalan; di bawahnya hanya jalan utama. */
+  const ZOOM_UBIN = 13.5;
+
+  function lapisanUbin(u: Ubin): L.LayerGroup {
+    const grup = L.layerGroup();
+    const perKelas: LatLon[][][] = [[], [], [], [], []];
+    for (const r of u.ruas) perKelas[r.f & 7]!.push(titikDari(r.c));
+    gambarJalan(grup, perKelas, u.sungai.map(titikDari));
+    return grup;
+  }
+
+  /** Gambar ulang lapisan dasar sesuai jenis peta, zoom, dan area yang terlihat. */
+  function gambarDasar(ulang = true) {
+    if (!dasarSiap) return; // posisi awal peta belum ditetapkan
+    if (ulang) {
+      for (const g of lapisUbin.values()) g.remove();
+      lapisUbin.clear();
+      lapisIkhtisar?.raya.remove();
+      lapisIkhtisar?.lain.remove();
+      lapisIkhtisar = null;
+      grupBatas.clearLayers();
+      if (keadaan.tampil.batas && batasKec.length)
+        L.polygon(titikDari(batasKec), {
           renderer: kanvas,
-          color: isi[kelas],
-          weight: tebal[kelas],
-          dashArray: kelas === 4 ? '2 5' : undefined,
+          color: gelap() ? '#e3e8e6' : '#1a2421',
+          weight: 1.5,
+          dashArray: '6 6',
+          fill: false,
           interactive: false,
-        }).addTo(grupDasar);
+        }).addTo(grupBatas);
+    }
+    elPeta.dataset['jenisPeta'] = keadaan.lapisan;
+    const ringkas = keadaan.lapisan === 'ringkas';
+    const z = peta.getZoom();
+    const area = peta.getBounds().pad(0.1);
+    const kunci = new Set(ubinDalamKotak(area.getSouth(), area.getWest(), area.getNorth(), area.getEast()));
+    const pakaiUbin = ringkas && z >= ZOOM_UBIN;
+    const pakaiZebra = keadaan.tampil.rawan && z >= 15;
+
+    // Ubin yang tidak terlihat dilepas dari peta; datanya tetap tersimpan di memori.
+    for (const [k, g] of lapisUbin) if (!pakaiUbin || !kunci.has(k)) g.remove();
+    for (const [k, g] of lapisZebra) if (!pakaiZebra || !kunci.has(k)) g.remove();
+    let semuaSiap = true;
+    if (pakaiUbin || pakaiZebra)
+      for (const k of kunci) {
+        const u = jaringan.ubinSiap(k);
+        if (u === undefined) {
+          semuaSiap = false;
+          void jaringan.ambil(k).then(() => gambarDasar(false));
+          continue;
+        }
+        if (!u) continue;
+        if (pakaiUbin) {
+          let g = lapisUbin.get(k);
+          if (!g) lapisUbin.set(k, (g = lapisanUbin(u)));
+          if (!grupDasar.hasLayer(g)) g.addTo(grupDasar);
+        }
+        if (pakaiZebra) {
+          let g = lapisZebra.get(k);
+          if (!g) {
+            g = L.layerGroup();
+            for (const p of u.zebra)
+              L.marker([p[0]! / 1e5, p[1]! / 1e5], { icon: ikonZebra, interactive: false, keyboard: false }).addTo(g);
+            lapisZebra.set(k, g);
+          }
+          if (!grupBatas.hasLayer(g)) g.addTo(grupBatas);
+        }
+      }
+
+    // Jalan utama se-Jawa Barat saat peta jauh, atau sebagai pengisi selagi ubin dimuat (hanya bila sudah ada,
+    // supaya membuka peta dari dekat tidak ikut mengunduh ikhtisar).
+    const pakaiIkhtisar = ringkas && (!pakaiUbin || !semuaSiap);
+    if (pakaiIkhtisar && !pakaiUbin && !lapisIkhtisar && !memuatIkhtisar) {
+      memuatIkhtisar = true;
+      void jaringan.ikhtisar().then((garis) => {
+        memuatIkhtisar = false;
+        const raya: LatLon[][][] = [[], [], [], [], []];
+        const lain: LatLon[][][] = [[], [], [], [], []];
+        for (const x of garis) (x.k === 0 ? raya : lain)[x.k]!.push(titikDari(x.c));
+        lapisIkhtisar = { raya: L.layerGroup(), lain: L.layerGroup() };
+        gambarJalan(lapisIkhtisar.raya, raya);
+        gambarJalan(lapisIkhtisar.lain, lain);
+        gambarDasar(false);
+      });
+    }
+    if (lapisIkhtisar) {
+      const lain = pakaiIkhtisar && z >= 10;
+      if (pakaiIkhtisar && !grupDasar.hasLayer(lapisIkhtisar.raya)) lapisIkhtisar.raya.addTo(grupDasar);
+      if (!pakaiIkhtisar) lapisIkhtisar.raya.remove();
+      if (lain && !grupDasar.hasLayer(lapisIkhtisar.lain)) lapisIkhtisar.lain.addTo(grupDasar);
+      if (!lain) lapisIkhtisar.lain.remove();
+      // Jalan utama di bawah ubin supaya tidak menutupi jalan yang lebih rinci.
+      if (pakaiIkhtisar) {
+        lapisIkhtisar.lain.eachLayer((l) => (l as L.Path).bringToBack());
+        lapisIkhtisar.raya.eachLayer((l) => (l as L.Path).bringToBack());
       }
     }
-    if (keadaan.tampil.batas)
-      L.polygon(titikDari(data.batas.flat()), {
-        renderer: kanvas,
-        color: gelap() ? '#e3e8e6' : '#1a2421',
-        weight: 1.5,
-        dashArray: '6 6',
-        fill: false,
-        interactive: false,
-      }).addTo(grupBatas);
-    if (keadaan.tampil.rawan)
-      for (const z of data.zebra)
-        L.marker([z[0]! / 1e5, z[1]! / 1e5], { icon: ikonZebra, interactive: false, keyboard: false }).addTo(grupBatas);
   }
 
   function aturLapisan() {
@@ -588,12 +674,32 @@ export function tampilPeta(wadah: HTMLElement): () => void {
   function hitungRute(geser = true) {
     hasil = null;
     keadaan.pratinjau = null;
-    diLuar = !!(keadaan.dari && keadaan.ke) && !(diWilayah(keadaan.dari!.posisi) && diWilayah(keadaan.ke!.posisi));
-    if (graf && keadaan.mode === 'arah' && keadaan.dari && keadaan.ke && !diLuar)
-      hasil = cariRute(graf, keadaan.dari.posisi, keadaan.ke.posisi, keadaan.moda, keadaan.ke.nama);
+    diLuar = false;
+    const { dari, ke, moda } = keadaan;
+    const nomor = ++urutanRute;
+    menghitung = keadaan.mode === 'arah' && !!dari && !!ke;
     gambarGarisRute(geser);
     gambarPin();
     tampilPanel();
+    if (!menghitung || !dari || !ke) return;
+    // Ubin jalan di sekitar kedua titik dimuat dulu; hasil yang sudah usang (titik berubah) diabaikan.
+    void (async () => {
+      let h: HasilRute | null = null;
+      let luar = false;
+      try {
+        luar = !(await jaringan.tersedia(dari.posisi)) || !(await jaringan.tersedia(ke.posisi));
+        if (!luar) h = await jaringan.rute(dari.posisi, ke.posisi, moda, ke.nama);
+      } catch {
+        toast('Data jalan tidak bisa dimuat. Periksa sambungan lalu coba lagi.');
+      }
+      if (nomor !== urutanRute) return;
+      menghitung = false;
+      hasil = h;
+      diLuar = luar;
+      gambarGarisRute(geser);
+      gambarPin();
+      tampilPanel();
+    })();
   }
 
   // ---------- Panel ----------
@@ -830,12 +936,16 @@ export function tampilPeta(wadah: HTMLElement): () => void {
           <span>Ketik alamat, pilih "Lokasi saya", atau ketuk peta untuk mengisi titik berangkat dan tujuan.</span>
         </p>
       </div>`;
+    if (!hasil && menghitung)
+      return html`${kepala}
+        <p class="panel-petunjuk" role="status">${ikon('rute', 16)} <span>Menghitung rute…</span></p>
+      </div>`;
     if (!hasil)
       return html`${kepala}
         <p class="pemberitahuan">
           ${
             diLuar
-              ? 'Rute aman offline hanya tersedia di Caringin dan sekitarnya. Di luar wilayah itu, peta tetap bisa dipakai untuk melihat jalan.'
+              ? 'Rute hanya tersedia di Provinsi Jawa Barat. Pilih titik berangkat dan tujuan di dalam Jawa Barat.'
               : 'Rute tidak ditemukan. Pilih titik yang lebih dekat ke jalan.'
           }
         </p>
@@ -1013,7 +1123,7 @@ export function tampilPeta(wadah: HTMLElement): () => void {
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         const p: LatLon = [pos.coords.latitude, pos.coords.longitude];
-        if (!diWilayah(p)) {
+        if (!BATAS_JABAR.contains(p)) {
           toast('Lokasimu di luar wilayah peta. Ketuk peta untuk memilih titik.');
           return;
         }
@@ -1150,17 +1260,20 @@ export function tampilPeta(wadah: HTMLElement): () => void {
     // Keluar jalur dua kali berturut-turut: hitung ulang dari posisi sekarang.
     if (st.keluarJalur && !nav.simulasi) {
       nav.keluar++;
-      if (nav.keluar >= 2 && graf) {
-        const baru = cariRute(graf, p, keadaan.ke.posisi, keadaan.moda, keadaan.ke.nama);
-        if (baru) {
-          keadaan.dari = { nama: 'Lokasi saya', posisi: p };
-          hasil = baru;
-          nav.rute = siapkanNavigasi(baru);
-          nav.diumumkan = -1;
-          nav.keluar = 0;
-          gambarGarisRute(false);
-          ucapkan('Rute dihitung ulang.');
-        }
+      if (nav.keluar === 2) {
+        const ke = keadaan.ke;
+        void jaringan.rute(p, ke.posisi, keadaan.moda, ke.nama).then((baru) => {
+          if (!nav || !baru || keadaan.ke !== ke) return;
+          {
+            keadaan.dari = { nama: 'Lokasi saya', posisi: p };
+            hasil = baru;
+            nav.rute = siapkanNavigasi(baru);
+            nav.diumumkan = -1;
+            nav.keluar = 0;
+            gambarGarisRute(false);
+            ucapkan('Rute dihitung ulang.');
+          }
+        });
       }
     } else nav.keluar = 0;
 
@@ -1310,8 +1423,8 @@ export function tampilPeta(wadah: HTMLElement): () => void {
       aturLapisan();
     } else if (d['zoom']) peta.setZoom(peta.getZoom() + Number(d['zoom']));
     else if ('lokasiSaya' in d) pakaiLokasi(keadaan.mode === 'arah' && !keadaan.dari ? 'dari' : null);
-    else if ('seluruh' in d && data)
-      peta.flyToBounds(L.latLngBounds(titikDari(data.batas.flat())), { duration: 0.6, paddingTopLeft: geserKiri() });
+    else if ('seluruh' in d && batasKec.length)
+      peta.flyToBounds(L.latLngBounds(titikDari(batasKec)), { duration: 0.6, paddingTopLeft: geserKiri() });
     else if (d['jenjang']) {
       const j = d['jenjang'] as Jenjang;
       const kini = simpanan.get().jenjangPeta;
@@ -1453,19 +1566,19 @@ export function tampilPeta(wadah: HTMLElement): () => void {
     aturPoi();
   });
 
-  const amatiTema = new MutationObserver(gambarDasar);
+  const amatiTema = new MutationObserver(() => gambarDasar());
+  peta.on('moveend', () => gambarDasar(false));
   amatiTema.observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema'] });
 
   void Promise.all([
-    import('@data/peta/jaringan.json'),
+    import('@data/peta/kecamatan.json'),
     import('@data/peta/sekolah.json'),
     import('@data/peta/fasilitas.json'),
     import('@data/peta/tempat.json'),
     import('@data/peta/wilayah.json'),
   ]).then(([j, sk, fs, tm, wl]) => {
     pencariAlamat = bangunPencariAlamat(wl.default as unknown as DataWilayah);
-    data = j.default as unknown as typeof data;
-    graf = bangunGraf(data!);
+    batasKec = (j.default as unknown as { batas: number[][] }).batas.flat();
     sekolah = (sk.default as unknown as { sekolah: Sekolah[] }).sekolah;
     fasilitas = (fs.default as unknown as { fasilitas: typeof fasilitas }).fasilitas;
     const mentah = (tm.default as unknown as { tempat: { n: string; j: JenisTempat; p: number[]; d?: string }[] })
@@ -1485,16 +1598,18 @@ export function tampilPeta(wadah: HTMLElement): () => void {
     susunIndeks();
     gambarSimpanan();
     wadah.querySelector('[data-memuat]')?.remove();
-    aturLapisan();
     gambarSekolah();
     gambarFasilitas();
     gambarRawan();
     if (keadaan.mode === 'arah' && keadaan.dari && keadaan.ke) hitungRute();
     else if (keadaan.tempat) {
-      peta.setView(keadaan.tempat.posisi, 16);
+      peta.setView(keadaan.tempat.posisi, 16, { animate: false });
       gambarPin();
       tampilPanel();
-    } else peta.fitBounds(L.latLngBounds(titikDari(data!.batas.flat())), { paddingTopLeft: geserKiri() });
+    } else peta.fitBounds(L.latLngBounds(titikDari(batasKec)), { paddingTopLeft: geserKiri(), animate: false });
+    // Lapisan dasar digambar setelah posisi awal peta tetap, supaya tidak memuat ubin yang langsung ditinggalkan.
+    dasarSiap = true;
+    aturLapisan();
     tampilPanel();
     // Nama tempat se-Jawa Barat dimuat belakangan supaya peta cepat tampil.
     void import('@data/peta/jabar.json').then((jb) => {
