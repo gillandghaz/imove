@@ -28,3 +28,4 @@ desktop.ini
 
 # Alat unduh Overture Maps (Python)
 .venv-overture/
+__pycache__/

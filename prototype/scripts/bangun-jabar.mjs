@@ -4,6 +4,7 @@
 //                                           beserta zebra cross, lampu lalu lintas, dan sungai
 //   data/peta/utama.json                  : jalan utama (trunk sampai tertiary) se-Jawa Barat untuk rute jarak jauh
 //   data/peta/ikhtisar.json               : jalan utama yang sangat disederhanakan, untuk peta ringkas saat jauh
+//   data/peta/daratan.json                : bentuk pulau (dari garis pantai) dan danau/waduk besar untuk peta ringkas
 // Ruas dipecah di setiap simpang. Simpang diberi nomor global yang sama di semua berkas, jadi ubin dan jalan utama
 // bisa digabung menjadi satu graf di aplikasi.
 //
@@ -106,8 +107,10 @@ const KELAS_JALAN = {
   cycleway: 4,
   steps: 4,
 };
-/** Jalan yang ikut jaringan jalan utama untuk rute jarak jauh. */
+/** Jalan yang ikut jaringan jalan utama (rute jarak jauh dan ikhtisar). Jalan tol ikut digambar, tetapi tidak dilewati rute. */
 const UTAMA = new Set([
+  'motorway',
+  'motorway_link',
   'trunk',
   'trunk_link',
   'primary',
@@ -211,7 +214,7 @@ const ubin = new Map();
 const ambilUbin = (k) => {
   let u = ubin.get(k);
   if (!u) {
-    u = { nama: new Map(), r: [], z: [], l: [], s: [] };
+    u = { nama: new Map(), r: [], z: [], l: [], s: [], a: [] };
     ubin.set(k, u);
   }
   return u;
@@ -280,6 +283,119 @@ for await (const e of elemen()) {
 }
 console.log(`  ${jumlahRuas} ruas di ${ubin.size} ubin, ${ruasUtama.length} ruas jalan utama.`);
 
+// ---------- Daratan dan perairan ----------
+// Garis pantai OSM digambar dengan daratan di sebelah kiri arah garis. Potongan disambung menjadi cincin pulau,
+// dipotong ke kotak di sekitar Jawa Barat, lalu disederhanakan. Laut adalah warna latar peta.
+const KOTAK_PANTAI = [-8.7e5, 105.5e5, -5.0e5, 109.7e5]; // selatan, barat, utara, timur (×1e5)
+const berkasPantai = resolve(dirname(berkasMentah), 'pantai.ndjson');
+const berkasAir = resolve(dirname(berkasMentah), 'perairan.ndjson');
+async function* barisDari(berkas) {
+  try {
+    await stat(berkas);
+  } catch {
+    return;
+  }
+  const baris = createInterface({ input: createReadStream(berkas, 'utf8'), crlfDelay: Infinity });
+  for await (const b of baris) if (b) yield JSON.parse(b);
+}
+/** Potong poligon ke persegi panjang (Sutherland–Hodgman). Masukan dan keluaran: pasangan datar lintang-bujur. */
+function potongKotak(c, [s, b, u, t]) {
+  let titik = [];
+  for (let i = 0; i < c.length; i += 2) titik.push([c[i], c[i + 1]]);
+  const sisi = [(p) => p[0] >= s, (p) => p[0] <= u, (p) => p[1] >= b, (p) => p[1] <= t];
+  const potongSisi = [
+    (p, q) => [s, p[1] + ((q[1] - p[1]) * (s - p[0])) / (q[0] - p[0])],
+    (p, q) => [u, p[1] + ((q[1] - p[1]) * (u - p[0])) / (q[0] - p[0])],
+    (p, q) => [p[0] + ((q[0] - p[0]) * (b - p[1])) / (q[1] - p[1]), b],
+    (p, q) => [p[0] + ((q[0] - p[0]) * (t - p[1])) / (q[1] - p[1]), t],
+  ];
+  for (let k = 0; k < 4 && titik.length; k++) {
+    const masuk = titik;
+    titik = [];
+    for (let i = 0; i < masuk.length; i++) {
+      const p = masuk[i];
+      const q = masuk[(i + 1) % masuk.length];
+      const pd = sisi[k](p);
+      const qd = sisi[k](q);
+      if (pd) titik.push(p);
+      if (pd !== qd) titik.push(potongSisi[k](p, q).map(Math.round));
+    }
+  }
+  return titik.flat();
+}
+const sentuhKotak = (c, [s, b, u, t]) => {
+  for (let i = 0; i < c.length; i += 2) if (c[i] >= s && c[i] <= u && c[i + 1] >= b && c[i + 1] <= t) return true;
+  return false;
+};
+
+const potonganPantai = [];
+for await (const p of barisDari(berkasPantai)) potonganPantai.push(p);
+const dariAwal = new Map();
+for (const [i, p] of potonganPantai.entries()) dariAwal.set(p.a, i);
+const pantaiTerpakai = new Uint8Array(potonganPantai.length);
+const darat = [];
+let pantaiTerbuka = 0;
+for (let i = 0; i < potonganPantai.length; i++) {
+  if (pantaiTerpakai[i]) continue;
+  pantaiTerpakai[i] = 1;
+  const awal = potonganPantai[i].a;
+  let c = potonganPantai[i].c.slice();
+  let ujung = potonganPantai[i].b;
+  let tutup = ujung === awal;
+  while (!tutup) {
+    const j = dariAwal.get(ujung);
+    if (j === undefined || pantaiTerpakai[j]) break;
+    pantaiTerpakai[j] = 1;
+    c = c.concat(potonganPantai[j].c.slice(2));
+    ujung = potonganPantai[j].b;
+    tutup = ujung === awal;
+  }
+  if (!tutup) {
+    pantaiTerbuka++;
+    continue;
+  }
+  if (!sentuhKotak(c, KOTAK_PANTAI)) continue;
+  const terpotong = potongKotak(c, KOTAK_PANTAI);
+  if (terpotong.length < 8) continue;
+  const sd = sederhanakan(terpotong.concat(terpotong.slice(0, 2)), 12).slice(0, -2);
+  if (sd.length >= 6) darat.push(delta(sd));
+}
+
+// Perairan: yang besar (lebih dari ±300 m) disimpan bersama daratan supaya selalu tampil, yang kecil ikut ubinnya.
+const airBesar = [];
+let airKecil = 0;
+for await (const a of barisDari(berkasAir)) {
+  if (!diJabar(a.o[0], a.o[1])) continue;
+  let s = Infinity,
+    u = -Infinity,
+    b = Infinity,
+    t = -Infinity;
+  for (let i = 0; i < a.o.length; i += 2) {
+    s = Math.min(s, a.o[i]);
+    u = Math.max(u, a.o[i]);
+    b = Math.min(b, a.o[i + 1]);
+    t = Math.max(t, a.o[i + 1]);
+  }
+  const besar = u - s > 270 || t - b > 270;
+  const cincin = [a.o, ...a.i].map((r) => delta(sederhanakan(r, besar ? 8 : 3))).filter((r) => r.length >= 6);
+  if (!cincin.length) continue;
+  if (besar) airBesar.push(cincin);
+  else {
+    ambilUbin(kunciUbin(a.o[0], a.o[1])).a.push(cincin);
+    airKecil++;
+  }
+}
+const teksDarat = JSON.stringify({
+  atribusi: 'Data peta © kontributor OpenStreetMap (ODbL 1.0)',
+  darat,
+  air: airBesar,
+});
+await writeFile(resolve(folderPeta, 'daratan.json'), teksDarat + '\n');
+console.log(
+  `  daratan.json: ${darat.length} pulau, ${airBesar.length} perairan besar, ${(teksDarat.length / 1e6).toFixed(1)} MB` +
+    ` (${pantaiTerbuka} garis pantai tidak tertutup dilewati); ${airKecil} perairan kecil di ubin.`,
+);
+
 // ---------- Tulis ubin ----------
 await rm(folderUbin, { recursive: true, force: true });
 await mkdir(folderUbin, { recursive: true });
@@ -290,8 +406,15 @@ const datarDelta = (titik) => {
 let total = 0;
 const daftarUbin = [];
 for (const [k, u] of ubin) {
-  if (!u.r.length) continue;
-  const teks = JSON.stringify({ n: [...u.nama.keys()], r: u.r, z: datarDelta(u.z), l: datarDelta(u.l), s: u.s });
+  if (!u.r.length && !u.a.length && !u.s.length) continue;
+  const teks = JSON.stringify({
+    n: [...u.nama.keys()],
+    r: u.r,
+    z: datarDelta(u.z),
+    l: datarDelta(u.l),
+    s: u.s,
+    a: u.a,
+  });
   total += teks.length;
   daftarUbin.push(k);
   await writeFile(resolve(folderUbin, `${k}.json`), teks + '\n');
