@@ -33,6 +33,11 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
+
+        <!-- Status sesi pemasangan pembaruan (PembaruanPlugin); hanya untuk PendingIntent milik iMove. -->
+        <receiver
+            android:name=".PenerimaPembaruan"
+            android:exported="false" />
     </application>
 
     <!-- Permissions -->
@@ -44,4 +49,10 @@
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
     <!-- Layar tetap menyala selama navigasi. -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Pembaruan di dalam aplikasi: memasang APK rilis baru (pengguna mengizinkannya sekali di Pengaturan). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Android 12+: pembaruan berikutnya terpasang tanpa konfirmasi bila iMove pemasang versi sebelumnya. -->
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
+    <!-- Android 14+: iMove meminta menjadi pemilik pembaruan (setRequestUpdateOwnership). -->
+    <uses-permission android:name="android.permission.ENFORCE_UPDATE_OWNERSHIP" />
 </manifest>

@@ -19,7 +19,7 @@ import { FormProfil } from './akun/form-profil';
 import { LANGKAH_TUR, Tur } from './akun/tutorial';
 import { esc, ik, type NamaIkon } from './ikon';
 import * as Isi from './layar/isi';
-import { pembaruan, VERSI } from './pembaruan';
+import { pembaruan, teksKemajuan, VERSI } from './pembaruan';
 import { LayarPeta } from './peta/layar-peta';
 import { simpanan } from './simpan';
 
@@ -309,8 +309,12 @@ export class Aplikasi {
       case 'cek-pembaruan':
         return void pembaruan.cek(false);
       case 'perbarui':
-        this.dialogPembaruan = false;
+        // Dialog tetap terbuka di Android untuk menampilkan kemajuan; tertutup sendiri bila tidak diperlukan.
         return void pembaruan.perbarui();
+      case 'izin-pembaruan':
+        return void pembaruan.bukaIzin();
+      case 'unduh-browser':
+        return void pembaruan.unduhBrowser();
       case 'nanti-pembaruan':
         return this.nantiPembaruan();
     }
@@ -590,9 +594,21 @@ export class Aplikasi {
           kotak('unduh', 'hijau'),
           `Membuka pembaruan ${esc(r?.versi)}`,
           'Pasang berkas yang terunduh untuk menyelesaikan',
-          'perbarui',
+          'unduh-browser',
         );
+      case 'mengunduh':
+        return `${atas(kotak('unduh', 'hijau'), `Mengunduh pembaruan ${esc(r?.versi)}`, `<span class="ket-kemajuan">${teksKemajuan(p.persen, p.diterima, p.total)}</span>`)}
+          ${bilahUnduh(p.persen)}`;
+      case 'memasang':
+        return `${atas(`<span class="ikon-kotak hijau putar-ikon">${ik('ulang')}</span>`, `Memasang pembaruan ${esc(r?.versi)}`, 'Ketuk Perbarui bila ponsel meminta. iMove tertutup sebentar.')}
+          ${bilahUnduh(null, 'Memasang')}`;
+      case 'izin':
+        return `${atas(kotak('kunci', 'hijau'), 'Izinkan iMove memasang pembaruan', 'Sekali saja: nyalakan "Izinkan dari sumber ini", lalu kembali ke iMove')}
+          <div class="baris-tombol"><button class="tombol" data-aksi="nanti-pembaruan">Nanti saja</button><button class="tombol utama" data-aksi="izin-pembaruan">Buka pengaturan</button></div>`;
       case 'gagal':
+        if (p.gagalPasang)
+          return `${atas(kotak('peringatan', 'merah-ikon'), 'Pembaruan gagal', esc(p.galat))}
+          <div class="baris-tombol"><button class="tombol" data-aksi="unduh-browser">Unduh lewat browser</button><button class="tombol utama" data-aksi="perbarui">${ik('ulang')} Coba lagi</button></div>`;
         return atas(
           kotak('peringatan', 'merah-ikon'),
           'Tidak bisa memeriksa pembaruan',
@@ -604,19 +620,87 @@ export class Aplikasi {
     }
   }
 
+  private kunciDialog = '';
   private tampilPembaruan() {
-    const r = pembaruan.rilis;
+    const p = pembaruan;
+    const r = p.rilis;
     const d = this.el.dialog!;
-    d.hidden = !(this.dialogPembaruan && pembaruan.status === 'tersedia' && r);
-    if (!d.hidden && r)
-      d.innerHTML = `<div class="kartu-pembaruan">
-        <span class="ikon-kotak hijau">${ik('unduh')}</span>
-        <h3>Pembaruan tersedia</h3>
-        <p>iMove ${esc(r.versi)} sudah bisa dipasang. Kamu memakai versi ${VERSI}.</p>
-        ${r.catatan.length ? `<ul>${r.catatan.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
-        <div class="baris-tombol"><button class="tombol" data-aksi="nanti-pembaruan">Nanti saja</button><button class="tombol utama" data-aksi="perbarui">Perbarui</button></div>
-      </div>`;
+    const status = p.status;
+    const dialogSesuai =
+      status === 'tersedia' ||
+      status === 'mengunduh' ||
+      status === 'memasang' ||
+      status === 'izin' ||
+      (status === 'gagal' && p.gagalPasang);
+    if (!(dialogSesuai && r)) this.dialogPembaruan = false;
+    d.hidden = !this.dialogPembaruan;
+    const kunci = d.hidden ? '' : `${status}${p.gagalPasang ? '!' : ''}`;
+    if (!d.hidden && r && kunci === this.kunciDialog && status === 'mengunduh') {
+      // Hanya kemajuan yang berubah: jangan gambar ulang kartu (animasinya akan berulang).
+      aturBilah(d, p.persen);
+      const ket = d.querySelector('.ket-kemajuan');
+      if (ket) ket.textContent = teksKemajuan(p.persen, p.diterima, p.total);
+    } else if (!d.hidden && r) d.innerHTML = `<div class="kartu-pembaruan">${this.isiDialogPembaruan()}</div>`;
+    this.kunciDialog = kunci;
     const baris = this.el.isi!.querySelector('.baris-pembaruan');
     if (baris) baris.innerHTML = this.barisPembaruan();
   }
+
+  /** Isi dialog pembaruan untuk status sekarang (menawarkan, mengunduh, memasang, minta izin, gagal). */
+  private isiDialogPembaruan(): string {
+    const p = pembaruan;
+    const r = p.rilis!;
+    const tombol = (kiri: string, kanan: string) => `<div class="baris-tombol">${kiri}${kanan}</div>`;
+    const nanti = (teks = 'Nanti saja') => `<button class="tombol" data-aksi="nanti-pembaruan">${teks}</button>`;
+    switch (p.status) {
+      case 'mengunduh':
+        return `<span class="ikon-kotak hijau">${ik('unduh')}</span>
+        <h3>Mengunduh pembaruan</h3>
+        <p>iMove ${esc(r.versi)} diunduh di dalam aplikasi, lalu langsung dipasang.</p>
+        ${bilahUnduh(p.persen)}
+        <p class="ket-kemajuan">${teksKemajuan(p.persen, p.diterima, p.total)}</p>
+        ${tombol(nanti('Lanjutkan di latar'), '')}`;
+      case 'memasang':
+        return `<span class="ikon-kotak hijau putar-ikon">${ik('ulang')}</span>
+        <h3>Memasang pembaruan</h3>
+        <p>Bila ponsel meminta, ketuk <strong>Perbarui</strong>. iMove akan tertutup sebentar saat versi
+        ${esc(r.versi)} dipasang; buka lagi setelahnya.</p>
+        ${bilahUnduh(null, 'Memasang')}`;
+      case 'izin':
+        return `<span class="ikon-kotak hijau">${ik('kunci')}</span>
+        <h3>Izinkan iMove memasang pembaruan</h3>
+        <p>Cukup sekali. Di Pengaturan, nyalakan <strong>Izinkan dari sumber ini</strong>, lalu kembali ke iMove.
+        Pembaruan ${esc(r.versi)} dilanjutkan sendiri.</p>
+        ${tombol(nanti(), '<button class="tombol utama" data-aksi="izin-pembaruan">Buka pengaturan</button>')}`;
+      case 'gagal':
+        return `<span class="ikon-kotak merah-ikon">${ik('peringatan')}</span>
+        <h3>Pembaruan gagal</h3>
+        <p>${esc(p.galat)}</p>
+        ${tombol(nanti(), `<button class="tombol utama" data-aksi="perbarui">${ik('ulang')} Coba lagi</button>`)}
+        <button class="tombol penuh tombol-browser" data-aksi="unduh-browser">Unduh lewat browser</button>`;
+      default:
+        return `<span class="ikon-kotak hijau">${ik('unduh')}</span>
+        <h3>Pembaruan tersedia</h3>
+        <p>iMove ${esc(r.versi)} sudah bisa dipasang. Kamu memakai versi ${VERSI}.</p>
+        ${r.catatan.length ? `<ul>${r.catatan.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
+        ${tombol(nanti(), '<button class="tombol utama" data-aksi="perbarui">Perbarui</button>')}`;
+    }
+  }
+}
+
+/** Bilah kemajuan unduhan; `null` = berjalan tanpa persen (ukuran belum diketahui, atau saat memasang). */
+function bilahUnduh(persen: number | null, label = 'Kemajuan unduhan'): string {
+  return persen === null
+    ? `<div class="bilah-unduh jalan" role="progressbar" aria-label="${label}"><i></i></div>`
+    : `<div class="bilah-unduh" role="progressbar" aria-label="${label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${persen}"><i style="width:${persen}%"></i></div>`;
+}
+
+/** Perbarui bilah yang sudah ada tanpa menggambar ulang kartunya. */
+function aturBilah(akar: Element, persen: number | null) {
+  const b = akar.querySelector('.bilah-unduh');
+  if (!b) return;
+  b.classList.toggle('jalan', persen === null);
+  if (persen === null) b.removeAttribute('aria-valuenow');
+  else b.setAttribute('aria-valuenow', String(persen));
+  b.querySelector('i')?.setAttribute('style', persen === null ? '' : `width:${persen}%`);
 }

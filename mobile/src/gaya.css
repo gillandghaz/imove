@@ -1651,6 +1651,59 @@ svg {
   background: var(--aksen);
   transition: width 0.12s linear;
 }
+/* Kemajuan unduh/pasang pembaruan di dialog dan di gerbang. */
+.kartu-pembaruan .bilah-unduh,
+.kartu-gerbang .bilah-unduh {
+  width: 100%;
+  height: 6px;
+  margin: 16px 0 8px;
+  border-radius: 3px;
+  background: var(--sisi);
+  overflow: hidden;
+}
+.kartu-pembaruan .bilah-unduh i,
+.kartu-gerbang .bilah-unduh i {
+  display: block;
+  height: 100%;
+  background: var(--aksen);
+  transition: width 0.12s linear;
+}
+.kartu-gerbang .bilah-unduh {
+  margin: 0;
+}
+.bilah-unduh.jalan i {
+  width: 40%;
+  border-radius: 3px;
+  animation: bilah-jalan 1.2s ease-in-out infinite;
+}
+@keyframes bilah-jalan {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bilah-unduh.jalan i {
+    width: 100%;
+    animation: none;
+  }
+}
+.ket-kemajuan {
+  font-variant-numeric: tabular-nums;
+}
+.kartu-pembaruan p.ket-kemajuan {
+  margin-top: 0;
+  font-size: 0.85em;
+}
+.kartu-pembaruan > .baris-tombol {
+  margin-top: 18px;
+}
+.kartu-pembaruan .tombol-browser {
+  margin-top: 8px;
+  min-height: 46px;
+}
 .putar-ikon svg {
   animation: putar 0.9s linear infinite;
 }

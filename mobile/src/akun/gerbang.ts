@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Gerbang sebelum aplikasi terbuka:
-//   1. Periksa pembaruan (sebentar; tanpa internet langsung lanjut).
+//   1. Periksa pembaruan (sebentar; tanpa internet langsung lanjut). Bila dipasang, layar menampilkan kemajuannya.
 //   2. Belum masuk: layar Masuk / Daftar (email dan kata sandi, atau akun Google) lewat Firebase Authentication.
 //      Setelah masuk, server akun iMove menyiapkan akun untuk Supabase. Pendaftaran bisa ditutup admin dari web;
 //      saat itu formulir Daftar hilang dan server menolak (dan menghapus) akun baru, termasuk akun Google yang
@@ -9,7 +9,7 @@
 // Hasilnya memberi tahu aplikasi apakah pengguna baru saja masuk (untuk sapaan dan tutorial).
 
 import { esc, ik } from '../ikon';
-import { pembaruan, VERSI } from '../pembaruan';
+import { pembaruan, teksKemajuan, VERSI } from '../pembaruan';
 import { akun } from './akun';
 import { FormProfil } from './form-profil';
 import { PESAN_DITUTUP, PESAN_DITUTUP_GOOGLE, pesanGalat } from './galat';
@@ -110,29 +110,92 @@ export class Gerbang {
     this.tutup();
   }
 
+  /**
+   * Tawarkan pembaruan. Layar mengikuti status pembaruan (unduh, pasang, minta izin, gagal). Hasil true bila
+   * pengguna memilih lanjut ke aplikasi; tidak pernah selesai bila pembaruan dibuka lewat browser (seperti dulu).
+   */
   private tanyaPembaruan(): Promise<boolean> {
-    const r = pembaruan.rilis!;
-    this.el.innerHTML = `<div class="kartu-gerbang tengah">
-      ${LOGO}
-      <span class="ikon-kotak hijau">${ik('unduh')}</span>
-      <h1>Pembaruan tersedia</h1>
-      <p class="ket-akun">iMove ${esc(r.versi)} sudah bisa dipasang. Kamu memakai versi ${VERSI}.</p>
-      ${r.catatan.length ? `<ul class="catatan-rilis">${r.catatan.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
-      <div class="baris-tombol-akun"><button class="tombol" data-g="nanti">Nanti saja</button><button class="tombol utama" data-g="perbarui">${ik('unduh')} Perbarui</button></div>
-    </div>`;
+    let kunci = '';
+    const gambar = () => {
+      const p = pembaruan;
+      const r = p.rilis!;
+      const k = `${p.status}${p.gagalPasang ? '!' : ''}`;
+      if (k === kunci && p.status === 'mengunduh') {
+        const b = this.el.querySelector('.bilah-unduh');
+        b?.classList.toggle('jalan', p.persen === null);
+        b?.querySelector('i')?.setAttribute('style', p.persen === null ? '' : `width:${p.persen}%`);
+        const ket = this.el.querySelector('.ket-kemajuan');
+        if (ket) ket.textContent = teksKemajuan(p.persen, p.diterima, p.total);
+        return;
+      }
+      kunci = k;
+      const kartu = (ikon: string, judul: string, isi: string) =>
+        `<div class="kartu-gerbang tengah">${LOGO}${ikon}<h1>${judul}</h1>${isi}</div>`;
+      const tombol = (kiri: string, kanan: string) => `<div class="baris-tombol-akun">${kiri}${kanan}</div>`;
+      const nanti = '<button class="tombol" data-g="nanti">Nanti saja</button>';
+      const bilah = (persen: number | null) =>
+        `<div class="bilah-unduh${persen === null ? ' jalan' : ''}" role="progressbar"><i${persen === null ? '' : ` style="width:${persen}%"`}></i></div>`;
+      switch (p.status) {
+        case 'membuka':
+          return this.layarTunggu('Membuka pembaruan… Pasang berkasnya untuk menyelesaikan.');
+        case 'mengunduh':
+          this.el.innerHTML = kartu(
+            `<span class="ikon-kotak hijau">${ik('unduh')}</span>`,
+            'Mengunduh pembaruan',
+            `<p class="ket-akun">iMove ${esc(r.versi)} diunduh lalu langsung dipasang.</p>${bilah(p.persen)}
+            <p class="ket-akun ket-kemajuan">${teksKemajuan(p.persen, p.diterima, p.total)}</p>
+            ${tombol('<button class="tombol" data-g="nanti">Pakai iMove dulu</button>', '')}`,
+          );
+          return;
+        case 'memasang':
+          this.el.innerHTML = kartu(
+            `<span class="ikon-kotak hijau putar-ikon">${ik('ulang')}</span>`,
+            'Memasang pembaruan',
+            `<p class="ket-akun">Bila ponsel meminta, ketuk <strong>Perbarui</strong>. iMove tertutup sebentar saat
+            versi ${esc(r.versi)} dipasang; buka lagi setelahnya.</p>${bilah(null)}`,
+          );
+          return;
+        case 'izin':
+          this.el.innerHTML = kartu(
+            `<span class="ikon-kotak hijau">${ik('kunci')}</span>`,
+            'Izinkan iMove memasang pembaruan',
+            `<p class="ket-akun">Cukup sekali. Di Pengaturan, nyalakan <strong>Izinkan dari sumber ini</strong>, lalu
+            kembali ke iMove. Pembaruan dilanjutkan sendiri.</p>
+            ${tombol(nanti, '<button class="tombol utama" data-g="izin">Buka pengaturan</button>')}`,
+          );
+          return;
+        case 'gagal':
+          if (!p.gagalPasang) break;
+          this.el.innerHTML = kartu(
+            `<span class="ikon-kotak merah-ikon">${ik('peringatan')}</span>`,
+            'Pembaruan gagal',
+            `<p class="ket-akun">${esc(p.galat)}</p>
+            ${tombol(nanti, `<button class="tombol utama" data-g="perbarui">${ik('ulang')} Coba lagi</button>`)}
+            <button class="tombol lebar" data-g="browser">Unduh lewat browser</button>`,
+          );
+          return;
+      }
+      this.el.innerHTML = kartu(
+        `<span class="ikon-kotak hijau">${ik('unduh')}</span>`,
+        'Pembaruan tersedia',
+        `<p class="ket-akun">iMove ${esc(r.versi)} sudah bisa dipasang. Kamu memakai versi ${VERSI}.</p>
+        ${r.catatan.length ? `<ul class="catatan-rilis">${r.catatan.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
+        ${tombol(nanti, `<button class="tombol utama" data-g="perbarui">${ik('unduh')} Perbarui</button>`)}`,
+      );
+    };
+    const berhenti = pembaruan.dengar(gambar);
+    gambar();
     return new Promise((ok) => {
       const f = (e: Event) => {
         const g = (e.target as HTMLElement).closest<HTMLElement>('[data-g]')?.dataset['g'];
-        if (g !== 'nanti' && g !== 'perbarui') return;
+        if (g === 'perbarui') return void pembaruan.perbarui();
+        if (g === 'izin') return void pembaruan.bukaIzin();
+        if (g === 'browser') return void pembaruan.unduhBrowser();
+        if (g !== 'nanti') return;
         this.el.removeEventListener('click', f, true);
-        if (g === 'perbarui') {
-          void pembaruan.perbarui();
-          this.layarTunggu('Membuka pembaruan… Pasang berkasnya untuk menyelesaikan.');
-          ok(false);
-        } else {
-          pembaruan.nanti();
-          ok(true);
-        }
+        berhenti();
+        pembaruan.nanti();
+        ok(true);
       };
       this.el.addEventListener('click', f, true);
     });

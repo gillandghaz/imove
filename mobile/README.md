@@ -98,8 +98,28 @@ pembuka dari logo iMove. Versi APK dan iPhone diambil dari `package.json`.
 ## Pembaruan
 
 Setiap kali aplikasi dibuka, aplikasi memeriksa rilis terbaru di GitHub (sekali, tanpa mengunduh apa pun). Bila ada
-versi baru muncul dialog **Perbarui** / **Nanti saja**; di Lainnya ada baris **Periksa pembaruan**. Di Android,
-Perbarui membuka berkas APK rilis; di iPhone membuka halaman rilis.
+versi baru muncul dialog **Perbarui** / **Nanti saja**; di Lainnya ada baris **Periksa pembaruan**. Di iPhone
+Perbarui membuka halaman rilis; di browser halaman dimuat ulang.
+
+Di Android pembaruan dipasang dari dalam aplikasi, tanpa mencari berkas di browser:
+
+1. Plugin lokal `Pembaruan` (`android/app/src/main/java/io/github/gillandghaz/imove/PembaruanPlugin.java`) mengunduh
+   `iMove-<versi>.apk` dari rilis ke cache aplikasi (dengan bilah kemajuan di dialog dan di baris **Periksa
+   pembaruan**), memeriksa ukuran dan SHA-256 dari `SHA256SUMS.txt` rilis yang sama, lalu memasangnya lewat
+   PackageInstaller. Berkas unduhan selalu dihapus; berkas yang sidiknya tidak cocok tidak pernah dipasang.
+2. **Pembaruan pertama** butuh izin sekali: iMove meminta **Izinkan dari sumber ini** (tombol **Buka pengaturan**).
+   Setelah kembali ke iMove pembaruan dilanjutkan sendiri (juga bila Android menutup iMove saat izin diberikan).
+   Lalu ponsel biasanya meminta satu ketukan **Perbarui** di layar konfirmasi sistem.
+3. **Setelah itu**, di Android 12 ke atas pembaruan terpasang tanpa konfirmasi, asalkan versi yang terpasang
+   dipasang oleh iMove sendiri (iMove menjadi pemasang tercatat; di Android 14+ juga pemilik pembaruan). Di Android
+   8–11 setiap pembaruan tetap meminta satu ketukan **Perbarui**. Saat dipasang, iMove tertutup sebentar; buka lagi
+   untuk memakai versi baru.
+4. Bila gagal (misalnya internet putus), dialog menampilkan alasannya dengan **Coba lagi** dan **Unduh lewat
+   browser** (cara lama: membuka APK rilis di browser).
+
+APK baru harus ditandatangani dengan **kunci yang sama** dengan aplikasi yang terpasang; Android menolak pembaruan
+dengan kunci lain. Jadi APK uji (`assembleDebug`, kunci debug) tidak bisa memperbarui APK rilis, dan sebaliknya;
+hapus dulu aplikasinya bila perlu berganti.
 
 ## Uji paritas
 
