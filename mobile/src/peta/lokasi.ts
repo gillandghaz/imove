@@ -21,6 +21,8 @@ export interface Posisi {
   laju: number | null;
   /** Dari mana arah didapat, untuk keterangan akurasi. */
   sumberArah: 'gps' | 'gerak' | 'kompas' | null;
+  /** Waktu posisi diambil (ms sejak epoch). */
+  waktu: number;
 }
 
 /** Selisih sudut terpendek dari a ke b, -180..180. */
@@ -49,6 +51,29 @@ export class Lokasi {
     return () => this.pendengarArah.delete(f);
   }
 
+  /**
+   * Posisi pertama setelah GPS dinyalakan bisa butuh beberapa detik. Tunggu sampai ada (paling lama `ms`), atau
+   * langsung null bila izin lokasi ditolak.
+   */
+  async tungguPosisi(ms = 8000): Promise<Posisi | null> {
+    if (this.terakhir) return this.terakhir;
+    if (!(await this.mulai())) return null;
+    if (this.terakhir) return this.terakhir;
+    return new Promise((ok) => {
+      const selesai = (p: Posisi | null) => {
+        clearTimeout(batas);
+        clearInterval(cek);
+        lepas();
+        ok(p);
+      };
+      const lepas = this.dengar((p) => selesai(p));
+      const batas = setTimeout(() => selesai(this.terakhir), ms);
+      const cek = setInterval(() => {
+        if (this.izin === 'ditolak') selesai(null);
+      }, 250);
+    });
+  }
+
   async mulai(): Promise<boolean> {
     if (this.idPantau) return true;
     try {
@@ -72,6 +97,8 @@ export class Lokasi {
             pos.coords.accuracy,
             pos.coords.heading ?? null,
             pos.coords.speed ?? null,
+            undefined,
+            pos.timestamp,
           );
         },
       );
@@ -89,7 +116,14 @@ export class Lokasi {
   }
 
   /** Masukkan posisi (dari GPS, atau dari simulasi perjalanan). */
-  terima(p: LatLon, akurasi: number, arahGps: number | null, laju: number | null, paksaArah?: number) {
+  terima(
+    p: LatLon,
+    akurasi: number,
+    arahGps: number | null,
+    laju: number | null,
+    paksaArah?: number,
+    waktu = Date.now(),
+  ) {
     let arah: number | null = this.terakhir?.arah ?? null;
     let sumber: Posisi['sumberArah'] = this.terakhir?.sumberArah ?? null;
     const bergerak = laju !== null ? laju > 0.8 : this.sebelum ? jarak(this.sebelum, p) > 4 : false;
@@ -110,7 +144,7 @@ export class Lokasi {
     // Haluskan perubahan arah.
     if (arah !== null && this.terakhir?.arah !== null && this.terakhir?.arah !== undefined && paksaArah === undefined)
       arah = (this.terakhir.arah + selisihSudut(this.terakhir.arah, arah) * 0.6 + 360) % 360;
-    this.terakhir = { p, akurasi, arah, laju, sumberArah: sumber };
+    this.terakhir = { p, akurasi, arah, laju, sumberArah: sumber, waktu };
     for (const f of this.pendengar) f(this.terakhir);
   }
 

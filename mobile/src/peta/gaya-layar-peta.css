@@ -617,6 +617,10 @@
 .lapisan-cari[hidden] {
   display: none;
 }
+.isi-cari {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
 .bilah-cari {
   display: flex;
   align-items: center;
@@ -637,7 +641,6 @@
 }
 .daftar-hasil {
   list-style: none;
-  overflow-y: auto;
 }
 .baris-hasil {
   display: flex;
@@ -734,8 +737,12 @@ a.tombol-112 {
 }
 
 /* Ruang untuk lekukan tombol Darurat di atas menu bawah. */
-.layar:not(.tanpa-menu) .wadah-peta .lembar-peta {
-  padding-bottom: 38px;
+.layar:not(.tanpa-menu) .wadah-peta .lembar-peta,
+.layar:not(.tanpa-menu) .wadah-peta .panel-lapisan {
+  padding-bottom: 46px;
+}
+.layar:not(.tanpa-menu) .wadah-peta .isi-cari {
+  padding-bottom: 46px;
 }
 
 /* Tombol Lapisan dan kompas: kanan atas di bawah kotak cari (seperti peta pada umumnya). Saat rute dan navigasi,
@@ -905,4 +912,182 @@ a.tombol-112 {
   font-size: 0.75em;
   line-height: 1.4;
   color: var(--tinta-3);
+}
+
+/* Chip cepat di bawah kotak cari (Rumah, Sekolahku, Tersimpan) dan di pencarian. */
+.chip-cepat {
+  display: flex;
+  gap: 8px;
+  margin: 10px -12px 0;
+  padding: 0 12px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chip-cepat::-webkit-scrollbar {
+  display: none;
+}
+.chip-aksi {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--garis);
+  background: var(--lembar);
+  color: var(--tinta-2);
+  font-weight: 600;
+  font-size: 0.9em;
+}
+.chip-cepat .chip-aksi {
+  border-color: transparent;
+  box-shadow:
+    0 1px 3px rgb(0 0 0 / 0.22),
+    0 3px 8px -4px rgb(0 0 0 / 0.25);
+}
+.chip-aksi svg {
+  color: var(--biru-gm-teks);
+}
+/* Kotak cari dengan chip lebih tinggi: tombol Lapisan dan atribusi turun di bawah chip. */
+.wadah-peta[data-mode='jelajah'] .alat-peta-atas {
+  top: calc(env(safe-area-inset-top, 0px) + 122px);
+}
+.wadah-peta[data-mode='jelajah'] .maplibregl-ctrl-top-left {
+  top: calc(env(safe-area-inset-top, 0px) + 114px);
+}
+.chip-cari {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--garis);
+}
+.chip-cari[hidden] {
+  display: none;
+}
+.judul-kelola {
+  flex: 1;
+  font-size: 1.1em;
+  font-weight: 700;
+}
+.baris-kelola {
+  border-bottom: 1px solid var(--garis);
+}
+.baris-kelola .baris-hasil {
+  border-bottom: 0;
+  padding-bottom: 2px;
+}
+.baris-kelola .form-simpan {
+  margin: 10px 12px;
+}
+.aksi-kelola {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 0 10px 8px 66px;
+}
+.wadah-peta .tombol-teks {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9em;
+  color: var(--biru-gm-teks);
+}
+.wadah-peta .tombol-teks.bahaya {
+  background: color-mix(in oklab, #d93025 14%, transparent);
+  color: var(--merah-teks, #d93025);
+}
+
+/* Kartu tempat: lencana Sekolahku / Rumah kamu dan baris aksi kedua. */
+.lencana-sekolahku {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--biru-gm) 16%, transparent);
+  color: var(--biru-gm-teks);
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.aksi-kedua {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.tombol-gm[aria-pressed='true'] {
+  background: color-mix(in oklab, var(--biru-gm) 14%, var(--lembar));
+}
+
+/* Petunjuk arah yang tidak bisa dihitung: pesan dan pilihan titik berangkat. */
+.masalah-arah .ket-arah {
+  align-items: flex-start;
+  line-height: 1.45;
+}
+.masalah-arah .ket-arah svg {
+  flex: none;
+  margin-top: 2px;
+}
+.aksi-arah.bungkus {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+/* Pilih di peta: penanda tetap di tengah area peta (di atas lembar bawah), peta digeser di bawahnya. */
+.bidik-peta {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: calc((100% - var(--tinggi-lembar, 0px)) / 2);
+  width: 40px;
+  height: 52px;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.3));
+}
+.bidik-peta[hidden] {
+  display: none;
+}
+.bidik-peta svg {
+  width: 40px;
+  height: 52px;
+}
+.bidik-peta i {
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 8px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.35);
+  transform: translateX(-50%);
+}
+.isi-pilih {
+  display: grid;
+  gap: 6px;
+}
+.judul-pilih {
+  font-size: 1.15em;
+  font-weight: 700;
+}
+.alamat-pilih {
+  color: var(--tinta-2);
+  font-size: 0.92em;
+  line-height: 1.4;
+}
+.ket-pilih {
+  color: var(--tinta-3);
+  font-size: 0.82em;
+}
+.aksi-pilih {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
 }

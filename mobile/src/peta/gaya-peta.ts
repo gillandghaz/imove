@@ -25,6 +25,7 @@ const WARNA = {
     tepiRute: '#0d5bc6',
     waspada: '#f29900',
     sorot: '#d93025',
+    sekolahku: '#0b57d0',
   },
   gelap: {
     laut: '#17263c',
@@ -42,6 +43,7 @@ const WARNA = {
     tepiRute: '#3b78e7',
     waspada: '#f6b74a',
     sorot: '#f28b82',
+    sekolahku: '#8ab4f8',
   },
 } as const;
 
@@ -172,6 +174,7 @@ export function buatGaya(tema: Tema, dasar: string): StyleSpecification {
       luas: sumber(),
       sorot: sumber(),
       rute: sumber(),
+      sekolahku: sumber(),
       satelit: {
         type: 'raster',
         tiles: ['satelit://{z}/{x}/{y}'],
@@ -366,6 +369,56 @@ export function buatGaya(tema: Tema, dasar: string): StyleSpecification {
           'symbol-sort-key': ['get', 'prioritas'],
         },
         paint: { 'text-color': ['get', 'warnaTeks'], 'text-halo-color': w.halo, 'text-halo-width': 1.6 },
+      },
+      // Sekolah pilihan pengguna: satu-satunya sekolah yang disorot (lingkaran besar dan label "Sekolahku").
+      // Ditaruh paling atas supaya labelnya didahulukan daripada label lain.
+      {
+        id: 'sekolahku-cincin',
+        type: 'circle',
+        source: 'sekolahku',
+        minzoom: 8,
+        paint: {
+          'circle-color': w.sekolahku,
+          'circle-opacity': 0.18,
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 7, 14, 16, 18, 24],
+        },
+      },
+      {
+        id: 'sekolahku-titik',
+        type: 'circle',
+        source: 'sekolahku',
+        minzoom: 8,
+        paint: {
+          'circle-color': w.sekolahku,
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 4, 14, 8, 18, 11],
+          'circle-stroke-color': '#ffffff',
+          'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 8, 1.5, 14, 2.5],
+        },
+      },
+      {
+        id: 'sekolahku-label',
+        type: 'symbol',
+        source: 'sekolahku',
+        minzoom: 10,
+        layout: {
+          'text-field': [
+            'format',
+            'SEKOLAHKU',
+            { 'font-scale': 0.78 },
+            '\n',
+            {},
+            ['get', 'nama'],
+            { 'font-scale': 1 },
+          ] as unknown as ExpressionSpecification,
+          'text-font': HURUF_TEBAL,
+          'text-size': ['interpolate', ['linear'], ['zoom'], 10, 11, 16, 13.5],
+          'text-anchor': 'top',
+          'text-offset': [0, 1.1],
+          'text-max-width': 10,
+          'text-letter-spacing': 0.02,
+          'text-allow-overlap': true,
+        },
+        paint: { 'text-color': w.sekolahku, 'text-halo-color': w.halo, 'text-halo-width': 2 },
       },
     ],
   };

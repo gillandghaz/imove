@@ -6,9 +6,20 @@ import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 
 const folderPeta = fileURLToPath(new URL('../data/peta', import.meta.url));
-/** Berkas peta se-Jawa Barat yang dimuat saat dibutuhkan, bukan dibundel. */
-const BERKAS_PETA = /\/peta\/((?:ubin\/-?\d+_\d+)|ubin|utama|ikhtisar|daratan|pulau)\.json$/;
-const SALIN = ['ubin.json', 'utama.json', 'ikhtisar.json', 'daratan.json', 'pulau.json'];
+/** Berkas peta se-Jawa Barat yang dimuat saat dibutuhkan, bukan dibundel (jalan dan tempat per ubin 0,05°). */
+const BERKAS_PETA =
+  /\/peta\/((?:ubin\/-?\d+_\d+)|(?:tempat\/-?\d+_\d+)|ubin|utama|ikhtisar|daratan|pulau|tempat-jabar|sekolah-jabar|tempat-penting)\.json$/;
+const SALIN = [
+  'ubin.json',
+  'utama.json',
+  'ikhtisar.json',
+  'daratan.json',
+  'pulau.json',
+  'tempat-jabar.json',
+  'sekolah-jabar.json',
+  'tempat-penting.json',
+];
+const SALIN_FOLDER = ['ubin', 'tempat'];
 
 function petaJabar(): Plugin {
   let keluaran = '';
@@ -33,7 +44,7 @@ function petaJabar(): Plugin {
     async writeBundle() {
       const tujuan = resolve(keluaran, 'peta');
       await mkdir(tujuan, { recursive: true });
-      await cp(resolve(folderPeta, 'ubin'), resolve(tujuan, 'ubin'), { recursive: true });
+      for (const d of SALIN_FOLDER) await cp(resolve(folderPeta, d), resolve(tujuan, d), { recursive: true });
       for (const f of SALIN) await cp(resolve(folderPeta, f), resolve(tujuan, f));
     },
   };

@@ -135,7 +135,7 @@ self.onmessage = async (e: MessageEvent<Permintaan>) => {
     let hasil: unknown;
     switch (m.jenis) {
       case 'rute':
-        hasil = await (await jaringan).rute(m.dari, m.ke, m.moda, m.nama);
+        hasil = await (await jaringan).ruteLentur(m.dari, m.ke, m.moda, m.nama);
         break;
       case 'tersedia':
         hasil = await (await jaringan).tersedia(m.p);
