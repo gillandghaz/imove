@@ -284,8 +284,9 @@ for await (const e of elemen()) {
 console.log(`  ${jumlahRuas} ruas di ${ubin.size} ubin, ${ruasUtama.length} ruas jalan utama.`);
 
 // ---------- Daratan dan perairan ----------
-// Garis pantai OSM digambar dengan daratan di sebelah kiri arah garis. Potongan disambung menjadi cincin pulau,
-// dipotong ke kotak di sekitar Jawa Barat, lalu disederhanakan. Laut adalah warna latar peta.
+// Garis pantai OSM digambar dengan daratan di sebelah kiri arah garis. Potongan disambung menjadi cincin pulau
+// (seluruh ekstrak Jawa), disederhanakan rinci di sekitar Jawa Barat dan lebih kasar di luarnya. Laut adalah warna
+// latar peta.
 const KOTAK_PANTAI = [-8.7e5, 105.5e5, -5.0e5, 109.7e5]; // selatan, barat, utara, timur (×1e5)
 const berkasPantai = resolve(dirname(berkasMentah), 'pantai.ndjson');
 const berkasAir = resolve(dirname(berkasMentah), 'perairan.ndjson');
@@ -298,30 +299,22 @@ async function* barisDari(berkas) {
   const baris = createInterface({ input: createReadStream(berkas, 'utf8'), crlfDelay: Infinity });
   for await (const b of baris) if (b) yield JSON.parse(b);
 }
-/** Potong poligon ke persegi panjang (Sutherland–Hodgman). Masukan dan keluaran: pasangan datar lintang-bujur. */
-function potongKotak(c, [s, b, u, t]) {
-  let titik = [];
-  for (let i = 0; i < c.length; i += 2) titik.push([c[i], c[i + 1]]);
-  const sisi = [(p) => p[0] >= s, (p) => p[0] <= u, (p) => p[1] >= b, (p) => p[1] <= t];
-  const potongSisi = [
-    (p, q) => [s, p[1] + ((q[1] - p[1]) * (s - p[0])) / (q[0] - p[0])],
-    (p, q) => [u, p[1] + ((q[1] - p[1]) * (u - p[0])) / (q[0] - p[0])],
-    (p, q) => [p[0] + ((q[0] - p[0]) * (b - p[1])) / (q[1] - p[1]), b],
-    (p, q) => [p[0] + ((q[0] - p[0]) * (t - p[1])) / (q[1] - p[1]), t],
-  ];
-  for (let k = 0; k < 4 && titik.length; k++) {
-    const masuk = titik;
-    titik = [];
-    for (let i = 0; i < masuk.length; i++) {
-      const p = masuk[i];
-      const q = masuk[(i + 1) % masuk.length];
-      const pd = sisi[k](p);
-      const qd = sisi[k](q);
-      if (pd) titik.push(p);
-      if (pd !== qd) titik.push(potongSisi[k](p, q).map(Math.round));
-    }
+/** Sederhanakan cincin dengan dua tingkat: rinci (±13 m) di dalam kotak Jawa Barat, kasar (±130 m) di luarnya. */
+function sederhanakanBertingkat(c, kotak) {
+  const [s, b, u, t] = kotak;
+  const dalam = (i) => c[i] >= s && c[i] <= u && c[i + 1] >= b && c[i + 1] <= t;
+  const hasil = [];
+  let mulai = 0;
+  for (let i = 2; i <= c.length; i += 2) {
+    const ganti = i === c.length || dalam(i) !== dalam(mulai);
+    if (!ganti) continue;
+    // Potongan dari titik mulai sampai titik i (titik i dipakai bersama potongan berikutnya).
+    const ujung = Math.min(i, c.length - 2);
+    const potongan = sederhanakan(c.slice(mulai, ujung + 2), dalam(mulai) ? 12 : 120);
+    hasil.push(...(hasil.length ? potongan.slice(2) : potongan));
+    mulai = ujung;
   }
-  return titik.flat();
+  return hasil;
 }
 const sentuhKotak = (c, [s, b, u, t]) => {
   for (let i = 0; i < c.length; i += 2) if (c[i] >= s && c[i] <= u && c[i + 1] >= b && c[i + 1] <= t) return true;
@@ -354,10 +347,22 @@ for (let i = 0; i < potonganPantai.length; i++) {
     pantaiTerbuka++;
     continue;
   }
-  if (!sentuhKotak(c, KOTAK_PANTAI)) continue;
-  const terpotong = potongKotak(c, KOTAK_PANTAI);
-  if (terpotong.length < 8) continue;
-  const sd = sederhanakan(terpotong.concat(terpotong.slice(0, 2)), 12).slice(0, -2);
+  const rinci = sentuhKotak(c, KOTAK_PANTAI);
+  if (!rinci) {
+    // Pulau kecil jauh dari Jawa Barat (kurang dari ±1 km) tidak terlihat saat peta diperkecil.
+    let s = Infinity,
+      u = -Infinity,
+      b = Infinity,
+      t = -Infinity;
+    for (let i = 0; i < c.length; i += 2) {
+      s = Math.min(s, c[i]);
+      u = Math.max(u, c[i]);
+      b = Math.min(b, c[i + 1]);
+      t = Math.max(t, c[i + 1]);
+    }
+    if (u - s < 900 && t - b < 900) continue;
+  }
+  const sd = rinci ? sederhanakanBertingkat(c, KOTAK_PANTAI) : sederhanakan(c, 120);
   if (sd.length >= 6) darat.push(delta(sd));
 }
 

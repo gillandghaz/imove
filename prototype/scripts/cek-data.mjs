@@ -34,6 +34,7 @@ const [
   jabar,
   utama,
   daratan,
+  pulau,
 ] = await Promise.all(
   [
     'video',
@@ -52,6 +53,7 @@ const [
     'peta/jabar',
     'peta/utama',
     'peta/daratan',
+    'peta/pulau',
   ].map((n) => baca(`${n}.json`)),
 );
 
@@ -146,6 +148,7 @@ for (const k of daftarUbin.ubin) {
 }
 cek(daftarUbin.ubin.length > 0, 'ubin: daftar ubin kosong');
 cek(daratan.darat.length > 0, 'daratan: tidak ada bentuk pulau');
+cek(pulau.p.length > 0, 'pulau: tidak ada pulau di luar Jawa');
 for (const r of daratan.darat) cek(r.length >= 6 && r.length % 2 === 0, 'daratan: cincin pulau rusak');
 for (const r of utama.r) cekRuas(r, utama.n, 'utama');
 // Wilayah peta sekolah harus tercakup ubin supaya rute ke sekolah bisa dihitung.
