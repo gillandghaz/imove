@@ -5,6 +5,13 @@ dan versinya mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Belum dirilis]
 
+## [0.2.2] - 2027-02-01
+
+### Ditambahkan
+
+- Pembaruan langsung di dalam aplikasi Android: APK baru diunduh dengan bilah kemajuan, diperiksa SHA-256-nya, lalu dipasang tanpa membuka browser. Di Android 12 ke atas, setelah izin pertama, pembaruan berikutnya bisa terpasang tanpa konfirmasi.
+- Masuk dengan Google di Android dan iPhone.
+
 ## [0.2.1] - 2027-01-29
 
 ### Diubah
