@@ -4,7 +4,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', 'android', 'ios', 'src/inti/*.wasm'] },
+  { ignores: ['dist', 'dist-uji', 'android', 'ios', 'src/inti/*.wasm'] },
   js.configs.recommended,
   ...tseslint.configs.strict,
   {

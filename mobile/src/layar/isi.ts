@@ -132,7 +132,46 @@ export function avatar(k: Readonly<Keadaan>, ukuran = 44) {
     : `<span class="avatar" style="width:${ukuran}px;height:${ukuran}px;font-size:${Math.round(ukuran * 0.4)}px">${esc(nama[0]!.toUpperCase())}</span>`;
 }
 
-export function profil(k: Readonly<Keadaan>) {
+/** Ringkasan akun untuk halaman Profil (diisi dari akun yang sedang masuk). */
+export interface InfoAkun {
+  email: string | null;
+  username: string | null;
+  peran: 'siswa' | 'orangtua' | 'guru' | 'admin';
+  kode: string;
+  sekolah: string | null;
+}
+
+const NAMA_PERAN = { siswa: 'Siswa', orangtua: 'Orang tua', guru: 'Guru', admin: 'Admin' };
+
+export function profil(k: Readonly<Keadaan>, a: InfoAkun | null) {
+  if (!a) return profilLokal(k);
+  return `<div class="kartu-profil pelat">
+      ${avatar(k, 112)}
+      <div class="tombol-foto">
+        <label class="tombol">${ik('tambah', 18)} ${k.foto ? 'Ganti foto' : 'Pilih foto'}<input type="file" accept="image/*" data-input="foto" hidden /></label>
+        ${k.foto ? `<button class="tombol" data-aksi="hapus-foto">${ik('tutup', 18)} Hapus foto</button>` : ''}
+      </div>
+      <p class="catatan-profil tengah">${ik('info', 16)} Foto hanya disimpan di ponsel ini.</p>
+    </div>
+    <div class="pelat wadah-form-profil"></div>
+    ${
+      a.peran === 'siswa'
+        ? `<p class="judul-bagian">Kode keluarga</p>
+      <div class="pelat kartu-kode">
+        <p>Orang tua memasukkan <b>@${esc(a.username)}</b> dan kode ini di web iMove untuk melihat lokasi dan perjalananmu.</p>
+        <div class="kode-keluarga" aria-label="Kode keluarga">${esc(a.kode)}</div>
+        <div class="baris-tombol"><button class="tombol" data-aksi="salin-kode">${ik('bagikan', 18)} Bagikan</button><button class="tombol" data-aksi="kode-baru">${ik('ulang', 18)} Kode baru</button></div>
+      </div>`
+        : ''
+    }
+    <p class="judul-bagian">Akun</p>
+    <div class="grup-daftar">
+      <div class="baris-daftar"><span class="ikon-kotak">${ik('surel')}</span><span class="teks"><strong>${esc(a.email ?? '-')}</strong><small>${NAMA_PERAN[a.peran]}</small></span></div>
+      <button class="baris-daftar" data-aksi="keluar-akun"><span class="ikon-kotak merah-ikon">${ik('keluar')}</span><span class="teks"><strong>Keluar dari akun</strong><small>Data di ponsel ini tetap tersimpan</small></span></button>
+    </div>`;
+}
+
+function profilLokal(k: Readonly<Keadaan>) {
   return `<div class="kartu-profil pelat">
       ${avatar(k, 112)}
       <div class="tombol-foto">
@@ -228,7 +267,7 @@ const baris = (layar: string, ikon: NamaIkon, warna: string, nama: string, ket: 
 
 export function lainnya(k: Readonly<Keadaan>, gelap: boolean, barisPembaruan: string, versi: string) {
   return `<button class="baris-profil pelat" data-aksi="buka" data-layar="profil">
-      ${avatar(k, 56)}<span class="teks"><strong>${esc(k.nama || 'Atur profil')}</strong><small>Ubah nama dan foto profil</small></span>${ik('lanjut')}
+      ${avatar(k, 56)}<span class="teks"><strong>${esc(k.nama || 'Atur profil')}</strong><small>${esc(k.sekolahPilihan?.nama ?? 'Profil, sekolah, dan kode keluarga')}</small></span>${ik('lanjut')}
     </button>
     <p class="judul-bagian">Belajar</p>
     <div class="grup-daftar">
@@ -241,6 +280,7 @@ export function lainnya(k: Readonly<Keadaan>, gelap: boolean, barisPembaruan: st
     <div class="grup-daftar">${baris('kontak', 'keluarga', 'merah-ikon', 'Kontak Keluarga', `${k.kontak.length} kontak, tampil di Darurat`)}</div>
     <p class="judul-bagian">Pengaturan</p>
     <div class="grup-daftar">
+      <button class="baris-daftar" data-aksi="buka" data-layar="profil"><span class="ikon-kotak hijau">${ik('sekolah')}</span><span class="teks"><strong>Sekolahku</strong><small>${esc(k.sekolahPilihan?.nama ?? 'Belum dipilih')} · ketuk untuk mengganti</small></span>${ik('lanjut')}</button>
       <button class="baris-daftar" data-aksi="tema" role="switch" aria-checked="${gelap}">
         <span class="teks"><strong>Tema gelap</strong><small>Lebih nyaman di malam hari</small></span><span class="saklar" aria-checked="${gelap}"></span>
       </button>

@@ -6,3 +6,4 @@ package-lock.json
 android
 ios
 src/inti/*.wasm
+dist-uji

@@ -30,6 +30,7 @@
     "@capacitor/status-bar": "^9.0.4",
     "@fontsource/amiri": "^6.0.1",
     "@fontsource/plus-jakarta-sans": "^6.0.2",
+    "@supabase/supabase-js": "^2.121.0",
     "maplibre-gl": "^6.23.1"
   },
   "devDependencies": {

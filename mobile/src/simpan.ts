@@ -2,6 +2,7 @@
 // Penyimpanan lokal. Semua data hanya ada di perangkat ini dan tidak pernah dikirim.
 
 import type { LatLon } from '@proto/data/tipe';
+import type { SekolahRingkas } from './peta/sekolah-jabar';
 
 export interface KontakKeluarga {
   nama: string;
@@ -31,6 +32,10 @@ export interface Keadaan {
   tempatKu: TempatKu[];
   riwayatCari: Riwayat[];
   sekolahKu: string | null;
+  /** Sekolah yang dipilih di profil (bisa diganti di Pengaturan); hanya sekolah ini yang disorot di peta. */
+  sekolahPilihan: SekolahRingkas | null;
+  /** Alamat rumah untuk tombol "Pulang ke rumah". */
+  rumah: { nama: string; posisi: LatLon } | null;
   /** Jenis peta: peta jalan atau satelit dengan jalan dan nama tempat di atasnya. */
   jenisPeta: 'jalan' | 'satelit';
 }
@@ -46,6 +51,8 @@ const AWAL: Keadaan = {
   tempatKu: [],
   riwayatCari: [],
   sekolahKu: null,
+  sekolahPilihan: null,
+  rumah: null,
   jenisPeta: 'jalan',
 };
 const KUNCI = 'imove-mobile:keadaan';

@@ -15,13 +15,22 @@ export default defineConfig({
     geolocation: { latitude: -6.7155, longitude: 106.8215, accuracy: 12 },
     permissions: ['geolocation'],
     ...(saluran ? { channel: saluran } : {}),
+    // Uji tampilan melewati gerbang akun (hanya berlaku di build uji, lihat akun.lewati); uji akun sendiri
+    // memakai konteks kosong.
+    storageState: {
+      cookies: [],
+      origins: [{ origin: 'http://127.0.0.1:4174', localStorage: [{ name: 'imove-uji:lewati-akun', value: '1' }] }],
+    },
   },
   projects: [
     { name: 'iphone', use: { ...devices['iPhone 13'], browserName: 'chromium' } },
     { name: 'android', use: { ...devices['Pixel 7'] } },
   ],
   webServer: {
-    command: 'npx vite build && npx vite preview --port 4174 --strictPort --host 127.0.0.1',
+    // Build uji di folder terpisah (dist-uji), jadi tidak pernah tercampur dengan build rilis di dist/.
+    command:
+      'npx vite build --outDir dist-uji && npx vite preview --outDir dist-uji --port 4174 --strictPort --host 127.0.0.1',
+    env: { VITE_UJI: '1' },
     url: 'http://127.0.0.1:4174',
     reuseExistingServer: !diCI,
     timeout: 240_000,

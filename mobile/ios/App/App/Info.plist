@@ -10,6 +10,17 @@
 	<false/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>io.github.gillandghaz.imove</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>io.github.gillandghaz.imove</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleDisplayName</key>
         <string>iMove</string>
 	<key>CFBundleExecutable</key>

@@ -4,3 +4,4 @@ dist/
 src/inti/*.wasm
 test-results/
 playwright-report/
+dist-uji
