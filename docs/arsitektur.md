@@ -9,8 +9,8 @@ data/peta/*.json ─────────┘      (dimuat saat halaman Peta d
 ```
 
 - **Tanpa framework.** Setiap halaman adalah fungsi `tampil(wadah, param)` yang mengisi elemen dan mengembalikan fungsi
-  pembersih. Router berbasis hash (`#/peta`, `#/panduan/sepeda`) sehingga bisa jalan dari berkas lokal maupun GitHub
-  Pages.
+  pembersih. Router berbasis hash (`#/peta`, `#/panduan/sepeda`) sehingga bisa jalan dari berkas lokal maupun server
+  statis mana pun.
 - **HTML aman.** Semua teks disisipkan lewat tagged template `html` yang meng-escape nilai. HTML mentah hanya untuk SVG
   buatan sendiri.
 - **Penyimpanan** memakai `localStorage` lewat kelas `Simpanan` yang bertipe dan tahan data rusak.

@@ -6,7 +6,7 @@
 - [x] Panduan Lalu Lintas, Kamus Rambu, Kuis Seru, Doa Perjalanan, Darurat
 - [x] Peta OpenStreetMap seluruh Kecamatan Caringin: 73 sekolah, rute dihitung di perangkat, mode offline
 - [x] Ukuran teks, tema gelap, kurangi gerak
-- [x] CI lengkap dan penerbitan ke GitHub Pages
+- [x] CI lengkap (prototipe web kini hanya dijalankan lokal; web orang tua dan sekolah ada di repo imove-web, Vercel)
 - [ ] Uji coba dengan siswa dan orang tua, lalu kumpulkan masukan
 - [ ] Ganti titik rawan contoh dengan hasil survei lapangan, dan lengkapi sekolah yang belum ada di OpenStreetMap
 - [ ] Pemeriksaan teks doa oleh guru Pendidikan Agama Islam

@@ -53,6 +53,16 @@ Proyek Xcode ada di `ios/`. Membangun dan memasang ke iPhone butuh Mac dengan Xc
 npm run ios && npx cap open ios
 ```
 
+## Akun dan lokasi
+
+- `src/akun/gerbang.ts`: sebelum aplikasi terbuka, periksa pembaruan, lalu Masuk/Daftar (email + kata sandi atau
+  Google lewat skema URL `io.github.gillandghaz.imove://masuk`), lalu formulir profil bila belum lengkap.
+- `src/akun/form-profil.ts`: profil tiga langkah (peran, data diri, sekolah); setiap langkah langsung disimpan.
+- `src/akun/tutorial.ts`: tur singkat untuk akun baru.
+- `src/peta/pelacak.ts`: kirim lokasi ke tabel `lokasi` paling sering sekali per jam saat peta dipakai; saat offline
+  hanya posisi terakhir yang disimpan lalu dikirim saat online lagi.
+- Uji otomatis melewati gerbang akun hanya di build uji (`VITE_UJI=1`, folder `dist-uji`); build rilis selalu meminta masuk.
+
 ## Rilis dan installer
 
 Installer dibangun oleh workflow [Rilis ponsel](../.github/workflows/rilis-ponsel.yml):

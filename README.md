@@ -10,7 +10,7 @@
 [![CodeQL](https://github.com/gillandghaz/imove/actions/workflows/codeql.yml/badge.svg)](https://github.com/gillandghaz/imove/actions/workflows/codeql.yml)
 [![Lisensi: GPL-3.0-or-later](https://img.shields.io/badge/lisensi-GPL--3.0--or--later-2a8a60)](LICENSE)
 
-[Unduh](#unduh) · [Coba prototipe di browser](https://gillandghaz.github.io/imove/) · [Peta jalan](docs/peta-jalan.md) · [Panduan kontribusi](CONTRIBUTING.md)
+[Unduh](#unduh) · [Web orang tua dan sekolah](https://imove-web.vercel.app) · [Peta jalan](docs/peta-jalan.md) · [Panduan kontribusi](CONTRIBUTING.md)
 
 </div>
 
@@ -147,8 +147,13 @@ kode.
 
 ## Privasi
 
-iMove tidak punya akun dan tidak mengirim data ke server. Nama panggilan, kontak keluarga, dan kemajuan belajar hanya
-disimpan di perangkat, termasuk foto profil dan citra satelit offline. Video diputar dari YouTube dalam mode privasi (`youtube-nocookie.com`).
+Akun iMove (email atau Google) disimpan di Supabase: profil (nama, username, nomor HP, sekolah, kelas) dan lokasi yang
+dikirim aplikasi **paling sering sekali per jam, hanya saat peta dipakai**. Aturan database (Row Level Security) membatasi
+siapa yang bisa melihat: pengguna sendiri, orang tua yang terhubung lewat username dan kode keluarga, guru di sekolah yang
+sama, dan admin. Pendaftaran akun bisa ditutup admin dari [web iMove](https://imove-web.vercel.app); saat ditutup, database
+menolak akun baru, termasuk lewat Google. Kontak keluarga, tempat tersimpan, alamat rumah, foto profil, dan citra satelit
+offline tetap hanya di perangkat. Video diputar dari YouTube dalam mode privasi (`youtube-nocookie.com`). Skema dan aturan
+akses ada di [`supabase/`](supabase/README.md).
 
 ## Lisensi dan atribusi
 
