@@ -19,7 +19,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "peta:unduh": "node scripts/unduh-peta.mjs",
-    "peta": "node scripts/bangun-peta.mjs",
+    "peta": "node scripts/bangun-peta.mjs && node scripts/bangun-poi.mjs",
+    "peta:poi": "node scripts/bangun-poi.mjs",
     "cek-data": "node scripts/cek-data.mjs",
     "cek-privasi": "node scripts/cek-privasi.mjs"
   },

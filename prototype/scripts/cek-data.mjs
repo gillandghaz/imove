@@ -17,21 +17,25 @@ const unik = (daftar, nama) => {
   }
 };
 
-const [video, kuis, rambu, panduan, doa, darurat, tips, titik, sekolah, jaringan, atur] = await Promise.all(
-  [
-    'video',
-    'kuis',
-    'rambu',
-    'panduan',
-    'doa',
-    'darurat',
-    'tips',
-    'peta/titik',
-    'peta/sekolah',
-    'peta/jaringan',
-    'peta/pengaturan',
-  ].map((n) => baca(`${n}.json`)),
-);
+const [video, kuis, rambu, panduan, doa, darurat, tips, titik, sekolah, jaringan, atur, poi, belum, jabar] =
+  await Promise.all(
+    [
+      'video',
+      'kuis',
+      'rambu',
+      'panduan',
+      'doa',
+      'darurat',
+      'tips',
+      'peta/titik',
+      'peta/sekolah',
+      'peta/jaringan',
+      'peta/pengaturan',
+      'peta/poi',
+      'peta/sekolah-belum-dipetakan',
+      'peta/jabar',
+    ].map((n) => baca(`${n}.json`)),
+  );
 
 const simbolGambar =
   (await readFile(resolve(folder, '../prototype/src/rambu/gambar.ts'), 'utf8'))
@@ -104,10 +108,23 @@ for (const r of jaringan.ruas) {
   cek(r.c.length >= 4 && r.c.length % 2 === 0, 'jaringan: geometri ruas rusak');
 }
 
+// Tempat usaha: kategori dikenal, desa dalam jangkauan, posisi di dalam kotak peta.
+cek(Array.isArray(poi.kategori) && poi.kategori.length > 0, 'poi: daftar kategori kosong');
+for (const e of poi.poi) {
+  const [nama, k, la, lo, ds] = e;
+  cek(typeof nama === 'string' && nama.length >= 3, `poi: nama tidak layak "${nama}"`);
+  cek(Number.isInteger(k) && k >= 0 && k < poi.kategori.length, `poi ${nama}: kategori ${k} tidak ada`);
+  cek(diDalam([la / 1e5, lo / 1e5]), `poi ${nama}: di luar batas peta`);
+  cek(Number.isInteger(ds) && ds >= -1 && ds < poi.desa.length, `poi ${nama}: indeks desa rusak`);
+}
+unik(belum.sekolah, 'sekolah-belum-dipetakan');
+for (const x of belum.sekolah) cek(/^[0-9]{8}$/.test(String(x.npsn)), `sekolah ${x.id}: NPSN harus 8 angka`);
+cek(jabar.batas.length > 0 && jabar.tempat.length > 0, 'jabar: batas atau tempat kosong');
+
 if (salah.length) {
   console.error(`Data tidak valid (${salah.length}):\n  ${salah.join('\n  ')}`);
   process.exit(1);
 }
 console.log(
-  `Data valid: ${video.video.length} video, ${rambu.rambu.length} rambu, ${kuis.soal.length} soal, ${panduan.bab.length} bab, ${doa.doa.length} doa, ${sekolah.sekolah.length} sekolah, ${jaringan.ruas.length} ruas jalan.`,
+  `Data valid: ${video.video.length} video, ${rambu.rambu.length} rambu, ${kuis.soal.length} soal, ${panduan.bab.length} bab, ${doa.doa.length} doa, ${sekolah.sekolah.length} sekolah, ${jaringan.ruas.length} ruas jalan, ${poi.poi.length} tempat usaha.`,
 );

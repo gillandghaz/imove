@@ -5,7 +5,9 @@
 //   osm-fasilitas.json : masjid, fasilitas kesehatan, polisi, pasar, SPBU, dan halte
 //   osm-tempat.json  : nama desa, kampung, dan lingkungan (untuk pencarian alamat)
 //   osm-wilayah.json : batas kabupaten, kecamatan, dan desa (untuk alamat lengkap)
+//   osm-semua.json   : semua tempat bernama dan beralamat (toko, warung, restoran, kantor, perumahan, dll.)
 //   osm-batas.json   : garis batas kecamatan
+// Tempat dari Overture Maps (opsional, lihat data/README.md) diunduh terpisah ke .cache/overture-place.geojson.
 // Data OpenStreetMap © kontributor OpenStreetMap, lisensi ODbL 1.0.
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -36,7 +38,15 @@ const KUERI = {
     node["place"~"^(village|hamlet|neighbourhood|suburb|locality|isolated_dwelling|town)$"]${kotak};
     rel["boundary"="administrative"]["admin_level"="7"]${kotak};
   );out tags center;`,
+  'osm-semua.json': `[out:json][timeout:300];(
+    nwr["name"][!"highway"][!"boundary"][!"route"][!"waterway"][!"type"]${kotak};
+    nwr["addr:housenumber"]${kotak};
+    nwr["addr:street"]${kotak};
+  );out tags center;`,
   'osm-wilayah.json': `[out:json][timeout:180];rel["boundary"="administrative"]["admin_level"~"^(5|6|7)$"]${kotak};out geom;`,
+  // Seluruh Jawa Barat: hanya untuk pencarian nama tempat dan alamat, bukan untuk rute.
+  'osm-jabar-batas.json': `[out:json][timeout:400];area["name"="Jawa Barat"]["admin_level"="4"]->.a;rel(area.a)["boundary"="administrative"]["admin_level"~"^(5|6)$"];out geom;`,
+  'osm-jabar-tempat.json': `[out:json][timeout:300];area["name"="Jawa Barat"]["admin_level"="4"]->.a;node(area.a)["place"~"^(city|town|village|suburb)$"]["name"];out;`,
   'osm-batas.json': `[out:json][timeout:60];rel(${atur.relasiOsm});out geom;`,
 };
 
