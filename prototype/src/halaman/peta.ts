@@ -301,41 +301,115 @@ export function tampilPeta(wadah: HTMLElement): () => void {
 
   // ---------- Lapisan dasar ----------
   /** Gaya jalan peta ringkas per kelas (raya, tol, sedang, kecil, setapak). */
+  // ---------- Gaya peta jalan (mode ringkas) ----------
+  // Seperti peta jalan pada umumnya: daratan terang, jalan kecil putih bergaris tepi abu-abu, jalan raya kuning,
+  // jalan tol oranye, sungai biru. Garis tepi semua jalan ada di lapisan sendiri di bawah isi jalan, supaya
+  // persimpangan dan sambungan antarubin terlihat menyatu.
+  for (const [nama, z] of [
+    ['jalan-darat', 240],
+    ['jalan-air', 245],
+    ['jalan-sungai', 250],
+    ['jalan-tepi', 260],
+    ['jalan-isi-kecil', 270],
+    ['jalan-isi-besar', 280],
+  ] as const) {
+    const p = peta.createPane(nama);
+    p.style.zIndex = String(z);
+    p.style.pointerEvents = 'none';
+  }
+  const kanvasJalan = {
+    darat: L.canvas({ pane: 'jalan-darat', padding: 0.3 }),
+    air: L.canvas({ pane: 'jalan-air', padding: 0.3 }),
+    sungai: L.canvas({ pane: 'jalan-sungai', padding: 0.3 }),
+    tepi: L.canvas({ pane: 'jalan-tepi', padding: 0.3 }),
+    kecil: L.canvas({ pane: 'jalan-isi-kecil', padding: 0.3 }),
+    besar: L.canvas({ pane: 'jalan-isi-besar', padding: 0.3 }),
+  };
+  /** Warna per kelas: raya, tol, sedang, kecil, setapak. */
   function gayaJalan() {
-    return {
-      tebal: [8, 7, 5, 3, 1.5],
-      isi: gelap()
-        ? ['#6b5f3d', '#4a5157', '#3a464c', '#2f393e', '#3a464c']
-        : ['#f6d88a', '#dadfdb', '#ffffff', '#ffffff', '#ffffff'],
-      tepi: gelap() ? '#0c1013' : '#c3cbc6',
-      sungai: gelap() ? '#2f5874' : '#aac9dc',
-    };
+    return gelap()
+      ? {
+          isi: ['#8c7634', '#a8692c', '#4a5258', '#3b4247', '#5b646a'],
+          tepi: ['#4d411c', '#5e3a17', '#15191b', '#15191b', '#15191b'],
+          sungai: '#2c4f6b',
+          darat: '#1d2226',
+        }
+      : {
+          isi: ['#fdd969', '#f6a94b', '#ffffff', '#ffffff', '#b9bec4'],
+          tepi: ['#e2b23c', '#d8862c', '#c9cdd1', '#d5d8dc', '#d5d8dc'],
+          sungai: '#9fcbee',
+          darat: '#f2f0eb',
+        };
+  }
+  /** Lebar garis isi jalan menurut zoom, dalam piksel. Jalan kecil menyempit lebih cepat saat peta menjauh. */
+  const LEBAR_Z16 = [11, 12, 9, 6, 2];
+  const LEBAR_MIN = [2, 2.2, 1.4, 0.8, 0.6];
+  function lebarJalan(kelas: number, z: number) {
+    const turun = kelas >= 3 ? 0.75 : 0.55;
+    return Math.max(LEBAR_MIN[kelas]!, LEBAR_Z16[kelas]! * 2 ** ((z - 16) * turun));
+  }
+  const tebalTepi = (kelas: number, z: number) => lebarJalan(kelas, z) + (z >= 14 ? 2 : z >= 11 ? 1.2 : 0.6);
+  /** Semua garis jalan yang pernah dibuat, supaya lebarnya bisa disesuaikan saat zoom berubah. */
+  const garisJalan: { garis: L.Polyline; kelas: number; peran: 'isi' | 'tepi' | 'sungai' }[] = [];
+  function aturLebarJalan() {
+    const z = peta.getZoom();
+    for (const x of garisJalan)
+      x.garis.setStyle({
+        weight:
+          x.peran === 'sungai'
+            ? Math.max(1.5, 5 * 2 ** ((z - 16) * 0.5))
+            : x.peran === 'tepi'
+              ? tebalTepi(x.kelas, z)
+              : lebarJalan(x.kelas, z),
+      });
   }
   /** Gambar garis jalan per kelas: satu polyline untuk semua ruas sekelas supaya kanvas tetap ringan. */
   function gambarJalan(grup: L.LayerGroup, perKelas: LatLon[][][], sungai: LatLon[][] = []) {
     const g = gayaJalan();
-    if (sungai.length)
-      L.polyline(sungai, { renderer: kanvas, color: g.sungai, weight: 4, interactive: false }).addTo(grup);
-    for (const kelas of [4, 3, 2, 1, 0]) {
-      const garis = perKelas[kelas];
-      if (!garis?.length) continue;
-      if (kelas !== 4)
-        L.polyline(garis, { renderer: kanvas, color: g.tepi, weight: g.tebal[kelas]! + 2, interactive: false }).addTo(
-          grup,
-        );
-      L.polyline(garis, {
-        renderer: kanvas,
-        color: g.isi[kelas],
-        weight: g.tebal[kelas],
-        dashArray: kelas === 4 ? '2 5' : undefined,
+    const z = peta.getZoom();
+    if (sungai.length) {
+      const garis = L.polyline(sungai, {
+        renderer: kanvasJalan.sungai,
+        color: g.sungai,
+        weight: Math.max(1.5, 5 * 2 ** ((z - 16) * 0.5)),
+        lineCap: 'round',
         interactive: false,
       }).addTo(grup);
+      garisJalan.push({ garis, kelas: 0, peran: 'sungai' });
+    }
+    // Urutan gambar: jalan kecil dulu, jalan besar terakhir supaya berada di atas.
+    for (const kelas of [4, 3, 2, 0, 1]) {
+      const daftar = perKelas[kelas];
+      if (!daftar?.length) continue;
+      if (kelas !== 4) {
+        const tepi = L.polyline(daftar, {
+          renderer: kanvasJalan.tepi,
+          color: g.tepi[kelas],
+          weight: tebalTepi(kelas, z),
+          lineCap: 'round',
+          lineJoin: 'round',
+          interactive: false,
+        }).addTo(grup);
+        garisJalan.push({ garis: tepi, kelas, peran: 'tepi' });
+      }
+      const isi = L.polyline(daftar, {
+        renderer: kelas >= 3 ? kanvasJalan.kecil : kanvasJalan.besar,
+        color: g.isi[kelas],
+        weight: lebarJalan(kelas, z),
+        dashArray: kelas === 4 ? '3 4' : undefined,
+        lineCap: kelas === 4 ? 'butt' : 'round',
+        lineJoin: 'round',
+        interactive: false,
+      }).addTo(grup);
+      garisJalan.push({ garis: isi, kelas, peran: 'isi' });
     }
   }
   const lapisUbin = new Map<string, L.LayerGroup>();
   const lapisZebra = new Map<string, L.LayerGroup>();
   let lapisIkhtisar: { raya: L.LayerGroup; lain: L.LayerGroup } | null = null;
   let memuatIkhtisar = false;
+  let lapisDaratan: L.LayerGroup | null = null;
+  let memuatDaratan = false;
   /** Mulai zoom ini peta ringkas memakai ubin berisi semua jalan; di bawahnya hanya jalan utama. */
   const ZOOM_UBIN = 13.5;
 
@@ -343,6 +417,11 @@ export function tampilPeta(wadah: HTMLElement): () => void {
     const grup = L.layerGroup();
     const perKelas: LatLon[][][] = [[], [], [], [], []];
     for (const r of u.ruas) perKelas[r.f & 7]!.push(titikDari(r.c));
+    if (u.air.length)
+      L.polygon(
+        u.air.map((p) => p.map(titikDari)),
+        { renderer: kanvasJalan.air, stroke: false, fillColor: gayaJalan().sungai, fillOpacity: 1, interactive: false },
+      ).addTo(grup);
     gambarJalan(grup, perKelas, u.sungai.map(titikDari));
     return grup;
   }
@@ -351,10 +430,14 @@ export function tampilPeta(wadah: HTMLElement): () => void {
   function gambarDasar(ulang = true) {
     if (!dasarSiap) return; // posisi awal peta belum ditetapkan
     if (ulang) {
-      for (const g of lapisUbin.values()) g.remove();
+      for (const g of lapisUbin.values()) grupDasar.removeLayer(g);
       lapisUbin.clear();
-      lapisIkhtisar?.raya.remove();
-      lapisIkhtisar?.lain.remove();
+      garisJalan.length = 0;
+      if (lapisIkhtisar) {
+        grupDasar.removeLayer(lapisIkhtisar.raya);
+        grupDasar.removeLayer(lapisIkhtisar.lain);
+      }
+      lapisZebra.clear();
       lapisIkhtisar = null;
       grupBatas.clearLayers();
       if (keadaan.tampil.batas && batasKec.length)
@@ -369,6 +452,37 @@ export function tampilPeta(wadah: HTMLElement): () => void {
     }
     elPeta.dataset['jenisPeta'] = keadaan.lapisan;
     const ringkas = keadaan.lapisan === 'ringkas';
+    // Bentuk pulau dan danau besar: latar peta menjadi laut, daratan digambar di atasnya.
+    if (ulang && lapisDaratan) {
+      grupDasar.removeLayer(lapisDaratan);
+      lapisDaratan = null;
+    }
+    if (ringkas && !lapisDaratan && !memuatDaratan) {
+      memuatDaratan = true;
+      void jaringan
+        .daratan()
+        .then((d) => {
+          memuatDaratan = false;
+          const g = gayaJalan();
+          lapisDaratan = L.layerGroup();
+          L.polygon(
+            d.darat.map((r) => [titikDari(r)]),
+            { renderer: kanvasJalan.darat, stroke: false, fillColor: g.darat, fillOpacity: 1, interactive: false },
+          ).addTo(lapisDaratan);
+          if (d.air.length)
+            L.polygon(
+              d.air.map((p) => p.map(titikDari)),
+              { renderer: kanvasJalan.air, stroke: false, fillColor: g.sungai, fillOpacity: 1, interactive: false },
+            ).addTo(lapisDaratan);
+          elPeta.classList.add('ada-daratan');
+          gambarDasar(false);
+        })
+        .catch(() => (memuatDaratan = false));
+    }
+    if (lapisDaratan) {
+      if (ringkas && !grupDasar.hasLayer(lapisDaratan)) lapisDaratan.addTo(grupDasar);
+      if (!ringkas) grupDasar.removeLayer(lapisDaratan);
+    }
     const z = peta.getZoom();
     const area = peta.getBounds().pad(0.1);
     const kunci = new Set(ubinDalamKotak(area.getSouth(), area.getWest(), area.getNorth(), area.getEast()));
@@ -376,8 +490,8 @@ export function tampilPeta(wadah: HTMLElement): () => void {
     const pakaiZebra = keadaan.tampil.rawan && z >= 15;
 
     // Ubin yang tidak terlihat dilepas dari peta; datanya tetap tersimpan di memori.
-    for (const [k, g] of lapisUbin) if (!pakaiUbin || !kunci.has(k)) g.remove();
-    for (const [k, g] of lapisZebra) if (!pakaiZebra || !kunci.has(k)) g.remove();
+    for (const [k, g] of lapisUbin) if (!pakaiUbin || !kunci.has(k)) grupDasar.removeLayer(g);
+    for (const [k, g] of lapisZebra) if (!pakaiZebra || !kunci.has(k)) grupBatas.removeLayer(g);
     let semuaSiap = true;
     if (pakaiUbin || pakaiZebra)
       for (const k of kunci) {
@@ -414,7 +528,7 @@ export function tampilPeta(wadah: HTMLElement): () => void {
         memuatIkhtisar = false;
         const raya: LatLon[][][] = [[], [], [], [], []];
         const lain: LatLon[][][] = [[], [], [], [], []];
-        for (const x of garis) (x.k === 0 ? raya : lain)[x.k]!.push(titikDari(x.c));
+        for (const x of garis) (x.k <= 1 ? raya : lain)[x.k]!.push(titikDari(x.c));
         lapisIkhtisar = { raya: L.layerGroup(), lain: L.layerGroup() };
         gambarJalan(lapisIkhtisar.raya, raya);
         gambarJalan(lapisIkhtisar.lain, lain);
@@ -424,14 +538,9 @@ export function tampilPeta(wadah: HTMLElement): () => void {
     if (lapisIkhtisar) {
       const lain = pakaiIkhtisar && z >= 10;
       if (pakaiIkhtisar && !grupDasar.hasLayer(lapisIkhtisar.raya)) lapisIkhtisar.raya.addTo(grupDasar);
-      if (!pakaiIkhtisar) lapisIkhtisar.raya.remove();
+      if (!pakaiIkhtisar) grupDasar.removeLayer(lapisIkhtisar.raya);
       if (lain && !grupDasar.hasLayer(lapisIkhtisar.lain)) lapisIkhtisar.lain.addTo(grupDasar);
-      if (!lain) lapisIkhtisar.lain.remove();
-      // Jalan utama di bawah ubin supaya tidak menutupi jalan yang lebih rinci.
-      if (pakaiIkhtisar) {
-        lapisIkhtisar.lain.eachLayer((l) => (l as L.Path).bringToBack());
-        lapisIkhtisar.raya.eachLayer((l) => (l as L.Path).bringToBack());
-      }
+      if (!lain) grupDasar.removeLayer(lapisIkhtisar.lain);
     }
   }
 
@@ -1388,6 +1497,7 @@ export function tampilPeta(wadah: HTMLElement): () => void {
   });
   const aturJarak = () => elPeta.classList.toggle('jauh', peta.getZoom() < 14.5);
   peta.on('zoomend', () => {
+    aturLebarJalan();
     aturFasilitas();
     aturPoi();
     aturJarak();

@@ -17,6 +17,8 @@ export interface BerkasUbin {
   z: number[];
   l: number[];
   s: number[][];
+  /** Perairan kecil: poligon berupa cincin luar lalu cincin dalam, koordinat delta. */
+  a?: number[][][];
 }
 export interface BerkasUtama {
   n: string[];
@@ -38,6 +40,13 @@ export interface Ubin {
   zebra: number[][];
   lampu: number[][];
   sungai: number[][];
+  air: number[][][];
+}
+export interface Daratan {
+  /** Cincin pulau, koordinat mutlak ×1e5. */
+  darat: number[][];
+  /** Perairan besar: cincin luar lalu cincin dalam. */
+  air: number[][][];
 }
 
 const mutlak = (d: number[], dari: number): number[] => {
@@ -69,6 +78,7 @@ export function uraiUbin(kunci: string, b: BerkasUbin): Ubin {
     zebra: pasangan(mutlak(b.z, 0)),
     lampu: pasangan(mutlak(b.l, 0)),
     sungai: b.s.map((s) => mutlak(s, 0)),
+    air: (b.a ?? []).map((p) => p.map((r) => mutlak(r, 0))),
   };
 }
 
@@ -119,6 +129,7 @@ export class JaringanJabar {
   private utama: Promise<RuasUbin[]> | null = null;
   private grafTerakhir: { kunci: string; graf: Graf } | null = null;
   private ikh: Promise<{ k: number; c: number[] }[]> | null = null;
+  private dar: Promise<Daratan> | null = null;
 
   constructor(private readonly muat: Pemuat) {}
 
@@ -138,6 +149,16 @@ export class JaringanJabar {
         (d as { r: number[][] }).r.map((r) => ({ k: r[0]!, c: mutlak(r, 1) })),
       );
     return this.ikh;
+  }
+
+  /** Bentuk pulau dan perairan besar untuk peta ringkas. */
+  daratan(): Promise<Daratan> {
+    if (!this.dar)
+      this.dar = this.muat('daratan.json').then((d) => {
+        const b = d as { darat: number[][]; air: number[][][] };
+        return { darat: b.darat.map((r) => mutlak(r, 0)), air: b.air.map((p) => p.map((r) => mutlak(r, 0))) };
+      });
+    return this.dar;
   }
 
   /** Ubin yang sudah selesai dimuat (untuk penggambaran dan nama jalan tanpa menunggu). */

@@ -13,11 +13,19 @@
   .peta {
     position: absolute;
     inset: 0;
-    background: #e8ece9;
+    /* Warna daratan peta jalan. */
+    background: #f2f0eb;
     font-family: var(--huruf);
   }
   :root[data-tema='gelap'] .peta {
-    background: #1b2225;
+    background: #1d2226;
+  }
+  /* Peta ringkas dengan bentuk pulau: latar menjadi laut, daratan digambar di atasnya. */
+  .peta[data-jenis-peta='ringkas'].ada-daratan {
+    background: #9fcbee;
+  }
+  :root[data-tema='gelap'] .peta[data-jenis-peta='ringkas'].ada-daratan {
+    background: #2c4f6b;
   }
   :root[data-tema='gelap'] .peta[data-jenis-peta='detail'] .leaflet-tile-pane {
     filter: brightness(0.72) contrast(1.1) saturate(0.7);
