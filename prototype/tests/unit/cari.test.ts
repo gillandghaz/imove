@@ -83,3 +83,33 @@ describe('alamat lengkap', () => {
     expect(susunAlamat(a).lengkap).toContain('Jawa Barat');
   });
 });
+
+describe('tempat usaha dan tempat tersimpan', () => {
+  const indeks = bangunIndeks([
+    { nama: 'Indomaret Caringin', jenis: 'belanja', posisi: [0, 0], kata: 'toko belanja minimarket' },
+    { nama: 'Warung Sate Pak Kumis', jenis: 'makan', posisi: [0, 0], kata: 'tempat makan warung' },
+    { nama: 'Rumah Makan Sederhana', jenis: 'makan', posisi: [0, 0], alamat: 'Jalan Raya Sukabumi No. 12' },
+    { nama: 'Rumah', jenis: 'simpanan', posisi: [0, 0], alamat: 'Perum Griya Blok C No. 5' },
+  ]);
+
+  it('menemukan minimarket lewat jenisnya', () => {
+    expect(cariTempat(indeks, 'minimarket')[0]!.nama).toBe('Indomaret Caringin');
+  });
+
+  it('mencari lewat alamat, termasuk blok dan nomor', () => {
+    expect(cariTempat(indeks, 'blok c').map((t) => t.nama)).toContain('Rumah');
+    expect(cariTempat(indeks, 'raya sukabumi 12')[0]!.nama).toBe('Rumah Makan Sederhana');
+  });
+
+  it('tempat tersimpan didahulukan', () => {
+    expect(cariTempat(indeks, 'rumah')[0]!.jenis).toBe('simpanan');
+  });
+
+  it('data tempat berisi minimarket dan restoran di sekitar Caringin', async () => {
+    const { default: d } = await import('@data/peta/poi.json');
+    const nama = (d.poi as unknown[][]).map((e) => String(e[0]));
+    expect(nama.filter((n) => /indomaret/i.test(n)).length).toBeGreaterThan(10);
+    expect(nama.filter((n) => /alfamart/i.test(n)).length).toBeGreaterThan(10);
+    expect(d.poi.length).toBeGreaterThan(3000);
+  });
+});

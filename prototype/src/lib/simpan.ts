@@ -9,6 +9,14 @@ export interface KontakKeluarga {
   nomor: string;
 }
 
+/** Tempat yang disimpan pengguna, misalnya rumah dengan blok dan nomornya. Hanya ada di perangkat ini. */
+export interface TempatKu {
+  id: string;
+  nama: string;
+  catatan: string;
+  posisi: [number, number];
+}
+
 export interface Keadaan {
   versi: 1;
   nama: string;
@@ -26,6 +34,8 @@ export interface Keadaan {
   sekolahKu: string | null;
   /** Jenjang yang ditampilkan di daftar sekolah. */
   jenjangPeta: ('smp' | 'sma' | 'sd')[];
+  /** Tempat tersimpan di Peta Aman. */
+  tempatKu: TempatKu[];
 }
 
 export const AWAL: Keadaan = {
@@ -43,6 +53,7 @@ export const AWAL: Keadaan = {
   kontak: [],
   sekolahKu: null,
   jenjangPeta: ['smp', 'sma'],
+  tempatKu: [],
 };
 
 const KUNCI = 'imove:keadaan';
