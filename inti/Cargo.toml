@@ -1,0 +1,21 @@
+[package]
+name = "imove-inti"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "Inti iMove: graf jalan dari ubin, pencarian rute aman, dan petunjuk arah. Dipakai aplikasi mobile (WebAssembly) dan nanti aplikasi Windows."
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
