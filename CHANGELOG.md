@@ -5,6 +5,13 @@ dan versinya mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Belum dirilis]
 
+## [0.2.1] - 2027-01-29
+
+### Diubah
+
+- Login kini memakai Firebase Authentication (email + kata sandi, atau Google langsung di ponsel); data tetap di Supabase.
+- Pendaftaran yang ditutup admin dijaga oleh fungsi server di web iMove: akun baru, termasuk akun Google, langsung ditolak dan dihapus.
+
 ## [0.2.0] - 2027-01-27
 
 ### Ditambahkan
