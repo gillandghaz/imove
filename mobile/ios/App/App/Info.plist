@@ -17,6 +17,7 @@
 			<string>io.github.gillandghaz.imove</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
+				<string>com.googleusercontent.apps.1056378873518-q885gnc46h2o910r1ia5vdabsjvq6ota</string>
 				<string>io.github.gillandghaz.imove</string>
 			</array>
 		</dict>

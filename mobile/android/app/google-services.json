@@ -12,7 +12,28 @@
           "package_name": "io.github.gillandghaz.imove"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "1056378873518-3e6771phpgapn16tjtbdfvugoio2mptg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "io.github.gillandghaz.imove",
+            "certificate_hash": "aa69a354c499d571e682fb4adcdbd8341f90050e"
+          }
+        },
+        {
+          "client_id": "1056378873518-e4gcdac98m07a15j856lt6euln2376jg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "io.github.gillandghaz.imove",
+            "certificate_hash": "7e0c2864945f8f0645e05e6636727bb4339a2c24"
+          }
+        },
+        {
+          "client_id": "1056378873518-lf145omv6v0lnsd5juh80ijh6vvs0b7h.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyAyq9nQ-oiCUoQ0Dbwu4EOvaWKW7HutLfY"
@@ -20,7 +41,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1056378873518-lf145omv6v0lnsd5juh80ijh6vvs0b7h.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1056378873518-q885gnc46h2o910r1ia5vdabsjvq6ota.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "io.github.gillandghaz.imove"
+              }
+            }
+          ]
         }
       }
     }
