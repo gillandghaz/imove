@@ -16,7 +16,23 @@ import { ikon, type NamaIkon } from '../lib/ikon';
 import { simpanan } from '../lib/simpan';
 import { formatJarak } from '../lib/waktu';
 import { bangunPencariAlamat, cariWilayah, susunAlamat, type DataWilayah, type Pencari } from '../peta/alamat';
-import { bangunIndeks, cariTempat, NAMA_JENIS, type Indeks, type JenisTempat, type Tempat } from '../peta/cari';
+import {
+  bangunIndeks,
+  cariTempat,
+  KATA_JENIS,
+  NAMA_JENIS,
+  type Indeks,
+  type JenisTempat,
+  type Tempat,
+} from '../peta/cari';
+import {
+  arahGerak,
+  siapkanNavigasi,
+  statusNavigasi,
+  titikPadaJarak,
+  type RuteNavigasi,
+  type StatusNavigasi,
+} from '../peta/navigasi';
 import {
   bangunGraf,
   cariRute,
@@ -40,7 +56,7 @@ const IKON_JENIS: Record<JenisTempat | 'pin' | 'lokasi', NamaIkon> = {
   jalan: 'rute',
   desa: 'pin',
   kampung: 'pin',
-  perumahan: 'beranda',
+  perumahan: 'perumahan',
   pesantren: 'ibadah',
   ibadah: 'ibadah',
   kesehatan: 'kesehatan',
@@ -48,6 +64,23 @@ const IKON_JENIS: Record<JenisTempat | 'pin' | 'lokasi', NamaIkon> = {
   pasar: 'pasar',
   spbu: 'spbu',
   halte: 'halte',
+  kota: 'pin',
+  kecamatan: 'pin',
+  kabupaten: 'pin',
+  makan: 'makan',
+  belanja: 'belanja',
+  penginapan: 'penginapan',
+  keuangan: 'keuangan',
+  pemerintahan: 'pemerintahan',
+  pendidikan: 'pendidikan',
+  wisata: 'wisata',
+  otomotif: 'otomotif',
+  jasa: 'jasa',
+  olahraga: 'olahraga',
+  transportasi: 'kereta',
+  alam: 'alam',
+  lain: 'gedung',
+  simpanan: 'simpan',
   pin: 'pin',
   lokasi: 'lokasi',
 };
@@ -68,7 +101,14 @@ interface Titik {
   posisi: LatLon;
   keterangan?: string;
   sekolahId?: string;
+  /** Alamat dari sumber data atau catatan pengguna (blok, nomor rumah). */
+  alamat?: string;
+  simpananId?: string;
+  sumber?: number;
 }
+
+/** Kotak kira-kira Provinsi Jawa Barat, batas geser peta detail. */
+const BATAS_JABAR = L.latLngBounds([-7.9, 106.3], [-5.8, 108.9]);
 
 type Mode = 'jelajah' | 'tempat' | 'arah';
 type Kolom = 'dari' | 'ke';
@@ -85,7 +125,9 @@ const keadaan = {
   ke: null as Titik | null,
   pilihDiPeta: null as Kolom | null,
   pratinjau: null as number | null,
-  tampil: { sekolah: true, rawan: true, fasilitas: true, batas: true },
+  tampil: { sekolah: true, rawan: true, fasilitas: true, tempat: true, batas: true },
+  /** Formulir simpan tempat sedang terbuka di kartu tempat. */
+  menyimpan: false,
 };
 
 const divIkon = (isi: string, ukuran: number, jangkar?: [number, number]) =>
@@ -133,6 +175,7 @@ export function tampilPeta(wadah: HTMLElement): () => void {
               ['sekolah', 'Sekolah'],
               ['rawan', 'Titik rawan dan zebra cross'],
               ['fasilitas', 'Fasilitas umum'],
+              ['tempat', 'Toko, warung, dan tempat lain'],
               ['batas', 'Batas kecamatan'],
             ] as const
           ).map(
@@ -164,13 +207,15 @@ export function tampilPeta(wadah: HTMLElement): () => void {
         <button class="tombol-alat" data-zoom="1" aria-label="Perbesar">${ikon('tambah', 20)}</button>
         <button class="tombol-alat" data-zoom="-1" aria-label="Perkecil">${ikon('kurang', 20)}</button>
       </div>
+      <div class="nav-atas" data-nav-atas hidden aria-live="polite"></div>
+      <div class="nav-bawah" data-nav-bawah hidden></div>
       <p class="memuat" data-memuat>Memuat peta…</p>
     </div>`,
   );
 
   const elPeta = wadah.querySelector<HTMLElement>('[data-peta]')!;
   const elPanel = wadah.querySelector<HTMLElement>('[data-panel-kiri]')!;
-  const peta = L.map(elPeta, { zoomControl: false, minZoom: 12, maxZoom: 19, zoomSnap: 0.5 }).setView(
+  const peta = L.map(elPeta, { zoomControl: false, minZoom: 8, maxZoom: 19, zoomSnap: 0.5 }).setView(
     atur.pusat,
     atur.zoom,
   );
@@ -178,13 +223,15 @@ export function tampilPeta(wadah: HTMLElement): () => void {
   peta.attributionControl.addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>');
   L.control.scale({ imperial: false, position: 'bottomright' }).addTo(peta);
   const [s, b, u, t] = atur.batas;
-  peta.setMaxBounds(L.latLngBounds([s - 0.01, b - 0.01], [u + 0.01, t + 0.01]));
+  peta.setMaxBounds(BATAS_JABAR);
   const diWilayah = (p: LatLon) => p[0] >= s && p[0] <= u && p[1] >= b && p[1] <= t;
 
   const kanvas = L.canvas({ padding: 0.3 });
   const grupDasar = L.layerGroup().addTo(peta);
   const grupBatas = L.layerGroup().addTo(peta);
   const grupFasilitas = L.layerGroup();
+  const grupPoi = L.layerGroup();
+  const grupSimpanan = L.layerGroup().addTo(peta);
   const grupSekolah = L.layerGroup().addTo(peta);
   const grupRawan = L.layerGroup().addTo(peta);
   const grupRute = L.layerGroup().addTo(peta);
@@ -197,8 +244,15 @@ export function tampilPeta(wadah: HTMLElement): () => void {
   let fasilitas: { j: JenisFasilitas; n: string; p: number[] }[] = [];
   let indeks: Indeks | null = null;
   let pencariAlamat: Pencari | null = null;
+  let pencariJabar: Pencari | null = null;
+  let desaJabar: { n: string; p: number[]; d?: string }[] = [];
+  let tempatLokal: Tempat[] = [];
+  let tempatLuar: Tempat[] = [];
+  let poi: Tempat[] = [];
+  const susunIndeks = () => (indeks = bangunIndeks([...tempatLokal, ...poi, ...tempatLuar]));
   let hasil: HasilRute | null = null;
   let lokasiSaya: LatLon | null = null;
+  let diLuar = false;
 
   const titikDari = (c: number[]): LatLon[] => {
     const h: LatLon[] = [];
@@ -217,7 +271,21 @@ export function tampilPeta(wadah: HTMLElement): () => void {
       const t = tempelKeJalan(graf, p, 'pejalan');
       if (t && t.selisih < 150) jalan = graf.ruas[t.ruas]!.nama;
     }
-    const w = pencariAlamat ? cariWilayah(pencariAlamat, p) : {};
+    let w = pencariAlamat ? cariWilayah(pencariAlamat, p) : {};
+    if (!w.desa && pencariJabar) {
+      // Di luar wilayah rinci: kecamatan dan kabupaten dari batas Jawa Barat, desa dari titik desa terdekat.
+      const jb = cariWilayah(pencariJabar, p);
+      let dekat: (typeof desaJabar)[number] | null = null;
+      let min = 0.03;
+      for (const d of desaJabar) {
+        const x = Math.hypot(d.p[0]! / 1e5 - p[0], d.p[1]! / 1e5 - p[1]);
+        if (x < min) {
+          min = x;
+          dekat = d;
+        }
+      }
+      w = { ...jb, ...(dekat ? { desa: `Desa ${dekat.n}` } : {}) };
+    }
     const hasil = susunAlamat({ ...w, jalan });
     return { utama: hasil.utama, lengkap: hasil.lengkap || `${p[0].toFixed(5)}, ${p[1].toFixed(5)}` };
   }
@@ -324,7 +392,7 @@ export function tampilPeta(wadah: HTMLElement): () => void {
   function gambarSekolah() {
     grupSekolah.clearLayers();
     if (!keadaan.tampil.sekolah) return;
-    for (const x of sekolahTerlihat())
+    for (const x of sekolahTerlihat().filter((y) => !y.belumDipetakan))
       L.marker(x.posisi, { icon: ikonSekolah(x), title: x.nama, alt: x.nama, keyboard: false })
         .bindTooltip(escape(x.nama), { direction: 'top', offset: [0, -10] })
         .on('click', (e) => {
@@ -347,6 +415,89 @@ export function tampilPeta(wadah: HTMLElement): () => void {
     const tampil = keadaan.tampil.fasilitas && peta.getZoom() >= 15;
     if (tampil && !peta.hasLayer(grupFasilitas)) grupFasilitas.addTo(peta);
     if (!tampil && peta.hasLayer(grupFasilitas)) grupFasilitas.remove();
+  }
+
+  // ---------- Toko, warung, dan tempat lain ----------
+  /** Warna titik per kategori; kanvas tidak bisa membaca variabel CSS, jadi ditulis langsung. */
+  const WARNA_POI: Partial<Record<JenisTempat, string>> = {
+    makan: '#c2410c',
+    belanja: '#2a5ea8',
+    penginapan: '#7c3aed',
+    ibadah: '#23794b',
+    kesehatan: '#c0392f',
+    keuangan: '#0f766e',
+    pemerintahan: '#475569',
+    pendidikan: '#a16207',
+    wisata: '#15803d',
+    otomotif: '#57534e',
+    perumahan: '#9a3412',
+  };
+  const keTitikTempat = (x: Tempat): Titik & { jenis: JenisTempat } => ({
+    nama: x.nama,
+    posisi: x.posisi,
+    keterangan: x.desa,
+    sekolahId: x.sekolahId,
+    alamat: x.alamat,
+    simpananId: x.simpananId,
+    sumber: x.sumber,
+    jenis: x.jenis,
+  });
+
+  function gambarPoi() {
+    grupPoi.clearLayers();
+    for (const x of poi)
+      L.circleMarker(x.posisi, {
+        renderer: kanvas,
+        radius: 5,
+        weight: 1.5,
+        color: '#ffffff',
+        fillColor: WARNA_POI[x.jenis] ?? '#6b7280',
+        fillOpacity: 0.95,
+      })
+        .bindTooltip(escape(x.nama), { direction: 'top', offset: [0, -6] })
+        .on('click', (e) => {
+          L.DomEvent.stopPropagation(e);
+          if (nav) return;
+          if (keadaan.mode === 'arah') {
+            const kolom = keadaan.pilihDiPeta ?? (!keadaan.dari ? 'dari' : 'ke');
+            keadaan[kolom] = keTitikTempat(x);
+            keadaan.pilihDiPeta = null;
+            hitungRute();
+          } else pilihTempat(keTitikTempat(x));
+        })
+        .addTo(grupPoi);
+    aturPoi();
+  }
+  /** Ribuan tempat hanya tampil saat peta cukup dekat, seperti peta digital pada umumnya. */
+  function aturPoi() {
+    const tampil = keadaan.tampil.tempat && peta.getZoom() >= 16;
+    if (tampil && !peta.hasLayer(grupPoi)) grupPoi.addTo(peta);
+    if (!tampil && peta.hasLayer(grupPoi)) grupPoi.remove();
+  }
+
+  // ---------- Tempat tersimpan milik pengguna ----------
+  const ikonSimpanan = divIkon(
+    `<span class="penanda-simpanan" aria-hidden="true">${ikon('simpan', 13).isi}</span>`,
+    24,
+  );
+  const tempatTersimpan = (): Tempat[] =>
+    simpanan.get().tempatKu.map((x) => ({
+      nama: x.nama,
+      jenis: 'simpanan' as const,
+      posisi: x.posisi,
+      alamat: x.catatan || undefined,
+      simpananId: x.id,
+    }));
+  function gambarSimpanan() {
+    grupSimpanan.clearLayers();
+    for (const x of tempatTersimpan())
+      L.marker(x.posisi, { icon: ikonSimpanan, title: x.nama, keyboard: false, zIndexOffset: 500 })
+        .bindTooltip(escape(x.nama), { direction: 'top', offset: [0, -12] })
+        .on('click', (e) => {
+          L.DomEvent.stopPropagation(e);
+          if (!nav) pilihTempat(keTitikTempat(x));
+        })
+        .addTo(grupSimpanan);
   }
 
   function gambarRawan() {
@@ -396,52 +547,51 @@ export function tampilPeta(wadah: HTMLElement): () => void {
     hitungRute(false);
   }
 
-  function hitungRute(geser = true) {
+  function gambarGarisRute(geser: boolean) {
     grupRute.clearLayers();
+    if (!hasil || !keadaan.dari || !keadaan.ke) return;
+    L.polyline(
+      hasil.segmen.map((sg) => sg.c),
+      { color: '#ffffff', weight: 10, opacity: 0.95, lineCap: 'round', lineJoin: 'round', interactive: false },
+    ).addTo(grupRute);
+    for (const sg of hasil.segmen)
+      L.polyline(sg.c, {
+        color: sg.status === 'aman' ? '#23794b' : '#e9b63b',
+        weight: 6,
+        lineCap: 'round',
+        lineJoin: 'round',
+        dashArray: sg.status === 'waspada' ? '1 10' : undefined,
+        interactive: false,
+      }).addTo(grupRute);
+    // Garis putus-putus dari titik yang dipilih ke jalan terdekat, seperti aplikasi peta pada umumnya.
+    for (const [x, z] of [
+      [keadaan.dari.posisi, hasil.awal],
+      [hasil.akhir, keadaan.ke.posisi],
+    ] as [LatLon, LatLon][])
+      L.polyline([x, z], { color: '#5f6d68', weight: 3, dashArray: '2 8', lineCap: 'round', interactive: false }).addTo(
+        grupRute,
+      );
+    for (const p of hasil.penyeberangan)
+      if (p.jenis !== 'zebra')
+        L.marker(p.posisi, {
+          icon: ikonRawan(p.jenis === 'tanpa-zebra' ? 'bahaya' : 'waspada'),
+          keyboard: false,
+          interactive: false,
+        }).addTo(grupRute);
+    if (geser)
+      peta.flyToBounds(L.latLngBounds(hasil.segmen.flatMap((sg) => sg.c)).pad(0.12), {
+        duration: 0.6,
+        paddingTopLeft: geserKiri(),
+      });
+  }
+
+  function hitungRute(geser = true) {
     hasil = null;
     keadaan.pratinjau = null;
-    if (graf && keadaan.mode === 'arah' && keadaan.dari && keadaan.ke) {
+    diLuar = !!(keadaan.dari && keadaan.ke) && !(diWilayah(keadaan.dari!.posisi) && diWilayah(keadaan.ke!.posisi));
+    if (graf && keadaan.mode === 'arah' && keadaan.dari && keadaan.ke && !diLuar)
       hasil = cariRute(graf, keadaan.dari.posisi, keadaan.ke.posisi, keadaan.moda, keadaan.ke.nama);
-      if (hasil) {
-        L.polyline(
-          hasil.segmen.map((sg) => sg.c),
-          { color: '#ffffff', weight: 10, opacity: 0.95, lineCap: 'round', lineJoin: 'round', interactive: false },
-        ).addTo(grupRute);
-        for (const sg of hasil.segmen)
-          L.polyline(sg.c, {
-            color: sg.status === 'aman' ? '#23794b' : '#e9b63b',
-            weight: 6,
-            lineCap: 'round',
-            lineJoin: 'round',
-            dashArray: sg.status === 'waspada' ? '1 10' : undefined,
-            interactive: false,
-          }).addTo(grupRute);
-        // Garis putus-putus dari titik yang dipilih ke jalan terdekat, seperti aplikasi peta pada umumnya.
-        for (const [a, z] of [
-          [keadaan.dari.posisi, hasil.awal],
-          [hasil.akhir, keadaan.ke.posisi],
-        ] as [LatLon, LatLon][])
-          L.polyline([a, z], {
-            color: '#5f6d68',
-            weight: 3,
-            dashArray: '2 8',
-            lineCap: 'round',
-            interactive: false,
-          }).addTo(grupRute);
-        for (const p of hasil.penyeberangan)
-          if (p.jenis !== 'zebra')
-            L.marker(p.posisi, {
-              icon: ikonRawan(p.jenis === 'tanpa-zebra' ? 'bahaya' : 'waspada'),
-              keyboard: false,
-              interactive: false,
-            }).addTo(grupRute);
-        if (geser)
-          peta.flyToBounds(L.latLngBounds(hasil.segmen.flatMap((sg) => sg.c)).pad(0.12), {
-            duration: 0.6,
-            paddingTopLeft: geserKiri(),
-          });
-      }
-    }
+    gambarGarisRute(geser);
     gambarPin();
     tampilPanel();
   }
@@ -462,7 +612,8 @@ export function tampilPeta(wadah: HTMLElement): () => void {
       <button class="baris-saran ${i === aktif ? 'aktif' : ''}" data-saran="${i}" role="option">
         <span class="saran-ikon j-${t.jenis}">${ikon(IKON_JENIS[t.jenis], 16)}</span>
         <span class="saran-teks"
-          ><strong>${t.nama}</strong><span>${NAMA_JENIS[t.jenis]}${t.desa ? `, ${t.desa}` : ''}</span></span
+          ><strong>${t.nama}</strong
+          ><span>${t.jenis === 'simpanan' ? (t.alamat ?? NAMA_JENIS.simpanan) : NAMA_JENIS[t.jenis]}${t.desa ? `, ${t.desa}` : ''}</span></span
         >
       </button>
     </li>`;
@@ -470,12 +621,12 @@ export function tampilPeta(wadah: HTMLElement): () => void {
 
   const kotakCari = () => html`<div class="kotak-cari" role="combobox" aria-expanded="false" aria-haspopup="listbox">
       ${ikon('cari', 18)}
-      <label class="sr" for="cari-tempat">Cari sekolah, jalan, atau desa</label>
+      <label class="sr" for="cari-tempat">Cari sekolah, toko, jalan, atau desa</label>
       <input
         id="cari-tempat"
         data-input="cari"
         type="search"
-        placeholder="Cari sekolah, jalan, atau desa"
+        placeholder="Cari sekolah, toko, jalan, atau desa"
         autocomplete="off"
         value="${keadaan.mode === 'tempat' ? (keadaan.tempat?.nama ?? '') : ''}"
       />
@@ -530,7 +681,45 @@ export function tampilPeta(wadah: HTMLElement): () => void {
               >${tp.jenis !== 'pin' && tp.jenis !== 'jalan' ? html`<strong>${alamatLengkap(tp.posisi).utama}</strong><br />` : ''}${alamatLengkap(tp.posisi).lengkap}</span
             >
           </div>
+          ${
+            tp.alamat
+              ? html`<p class="tempat-catatan">
+                ${ikon(tp.simpananId ? 'beranda' : 'info', 16)}<span>${tp.alamat}</span>
+              </p>`
+              : ''
+          }
           <p class="tempat-koordinat">${tp.posisi[0].toFixed(5)}, ${tp.posisi[1].toFixed(5)}</p>
+          ${
+            tp.sumber === 1
+              ? html`<p class="catatan-panel">
+                Data tempat dari Overture Maps. Tempat usaha bisa sudah tutup atau pindah, cek ulang di lapangan.
+              </p>`
+              : ''
+          }
+          ${
+            keadaan.menyimpan
+              ? html`<form class="form-simpan" data-form-simpan>
+                <label class="isian"
+                  ><span>Nama tempat</span
+                  ><input name="nama" required maxlength="60" value="${tp.jenis === 'pin' ? '' : tp.nama}"
+                    placeholder="Contoh: Rumah"
+                /></label>
+                <label class="isian"
+                  ><span>Detail alamat (blok, nomor, RT/RW)</span
+                  ><input
+                    name="catatan"
+                    maxlength="120"
+                    value="${tp.simpananId ? (tp.alamat ?? '') : ''}"
+                    placeholder="Contoh: Perum Griya Blok C No. 5, RT 02/RW 03"
+                /></label>
+                <p class="catatan-panel">Hanya disimpan di perangkat ini, tidak dikirim ke mana pun.</p>
+                <div class="baris-tombol">
+                  <button type="button" class="tombol" data-batal-simpan>Batal</button>
+                  <button type="submit" class="tombol hijau">Simpan</button>
+                </div>
+              </form>`
+              : ''
+          }
           ${
             x
               ? html`<div class="baris-lencana">
@@ -550,16 +739,39 @@ export function tampilPeta(wadah: HTMLElement): () => void {
                 ${x.sumber ? html`<p class="catatan-panel">Lokasi dari data sekolah. Cek ulang di lapangan.</p>` : ''}`
               : ''
           }
-          <div class="aksi-tempat">
+          ${
+            x?.belumDipetakan
+              ? html`<p class="peringatan-rute bahaya">
+                  ${ikon('peringatan', 16)}
+                  <span
+                    >Lokasi sekolah ini belum dipetakan, jadi belum bisa dibuatkan rute. Alamat resmi: ${x.alamat}
+                    (NPSN ${x.npsn}). Penanda hanya menunjukkan perkiraan wilayahnya.</span
+                  >
+                </p>
+                <div class="aksi-tempat satu">
+                  <button class="aksi-bulat" data-dekati><span>${ikon('pin', 20)}</span>Lihat perkiraan wilayah</button>
+                </div>`
+              : ''
+          }
+          <div class="aksi-tempat" ${x?.belumDipetakan ? 'hidden' : ''}>
             <button class="aksi-bulat utama" data-rute-ke>
               <span>${ikon('rute', 20)}</span>Rute
             </button>
             <button class="aksi-bulat" data-berangkat-dari>
               <span>${ikon('titik', 20)}</span>Berangkat dari sini
             </button>
-            <button class="aksi-bulat" data-dekati>
-              <span>${ikon('pin', 20)}</span>Dekati
-            </button>
+            ${
+              tp.simpananId
+                ? html`<button class="aksi-bulat" data-ubah-simpanan>
+                    <span>${ikon('simpan', 20)}</span>Ubah
+                  </button>
+                  <button class="aksi-bulat" data-hapus-simpanan>
+                    <span>${ikon('lepas', 20)}</span>Hapus
+                  </button>`
+                : html`<button class="aksi-bulat" data-simpan-tempat aria-expanded="${keadaan.menyimpan}">
+                  <span>${ikon('simpan', 20)}</span>Simpan
+                </button>`
+            }
           </div>
         </div>
       </div>`;
@@ -620,7 +832,13 @@ export function tampilPeta(wadah: HTMLElement): () => void {
       </div>`;
     if (!hasil)
       return html`${kepala}
-        <p class="pemberitahuan">Rute tidak ditemukan. Pilih titik yang lebih dekat ke jalan.</p>
+        <p class="pemberitahuan">
+          ${
+            diLuar
+              ? 'Rute aman offline hanya tersedia di Caringin dan sekitarnya. Di luar wilayah itu, peta tetap bisa dipakai untuk melihat jalan.'
+              : 'Rute tidak ditemukan. Pilih titik yang lebih dekat ke jalan.'
+          }
+        </p>
       </div>`;
     const bahaya = hasil.penyeberangan.filter((p) => p.jenis === 'tanpa-zebra').length;
     if (keadaan.pratinjau !== null) {
@@ -675,7 +893,11 @@ export function tampilPeta(wadah: HTMLElement): () => void {
               ? html`<p class="peringatan-rute aman">${ikon('aman', 16)} <span>Rute tidak melewati Jalan Raya.</span></p>`
               : ''
         }
-        <button class="tombol hijau" data-mulai-pratinjau>${ikon('putar', 16)} Pratinjau langkah</button>
+        <div class="aksi-rute">
+          <button class="tombol hijau" data-mulai-navigasi>${ikon('lurus', 16)} Mulai navigasi</button>
+          <button class="tombol" data-mulai-pratinjau>${ikon('putar', 16)} Pratinjau</button>
+          <button class="tombol" data-simulasi>${ikon('pejalan', 16)} Simulasi</button>
+        </div>
       </div>
       <ol role="list" class="petunjuk">
         ${hasil.petunjuk.map(
@@ -715,7 +937,12 @@ export function tampilPeta(wadah: HTMLElement): () => void {
     const daftar = elPanel.querySelector<HTMLElement>(`[data-saran-untuk="${untuk}"]`)!;
     const kueri = el.value.trim();
     const pusat = peta.getCenter();
-    const temu = indeks ? cariTempat(indeks, kueri, 7, [pusat.lat, pusat.lng]) : [];
+    const milik = tempatTersimpan();
+    const temuMilik = kueri ? cariTempat(bangunIndeks(milik), kueri, 3) : untuk === 'cari' ? milik.slice(0, 5) : [];
+    const temu = [
+      ...temuMilik,
+      ...(indeks ? cariTempat(indeks, kueri, 8 - temuMilik.length, [pusat.lat, pusat.lng]) : []),
+    ];
     saran = untuk === 'cari' ? temu : [{ khusus: 'lokasi' }, { khusus: 'peta' }, ...temu];
     saranAktif = kueri && temu.length ? (untuk === 'cari' ? 0 : 2) : -1;
     const kosong = kueri && !temu.length;
@@ -747,8 +974,8 @@ export function tampilPeta(wadah: HTMLElement): () => void {
       }
       return;
     }
-    const titik: Titik = { nama: x.nama, posisi: x.posisi, keterangan: x.desa, sekolahId: x.sekolahId };
-    if (untuk === 'cari') pilihTempat({ ...titik, jenis: x.jenis });
+    const { jenis, ...titik } = keTitikTempat(x);
+    if (untuk === 'cari') pilihTempat({ ...titik, jenis });
     else {
       keadaan[untuk] = titik;
       hitungRute();
@@ -759,6 +986,7 @@ export function tampilPeta(wadah: HTMLElement): () => void {
   function pilihTempat(tp: Titik & { jenis?: JenisTempat | 'pin' }) {
     keadaan.mode = 'tempat';
     keadaan.tempat = tp;
+    keadaan.menyimpan = false;
     if (tp.sekolahId) simpanan.ubah({ sekolahKu: tp.sekolahId });
     peta.flyTo(tp.posisi, Math.max(peta.getZoom(), 16), { duration: 0.6 });
     gambarPin();
@@ -822,8 +1050,213 @@ export function tampilPeta(wadah: HTMLElement): () => void {
     tampilPanel();
   }
 
+  // ---------- Navigasi realtime ----------
+  interface Navigasi {
+    rute: RuteNavigasi;
+    simulasi: boolean;
+    pantau: number | null;
+    detak: number | null;
+    jarakSimulasi: number;
+    posisi: LatLon | null;
+    arah: number;
+    suara: boolean;
+    ikuti: boolean;
+    diumumkan: number;
+    dekatDiumumkan: number;
+    keluar: number;
+    penanda: L.Marker | null;
+    kunciLayar: { release(): Promise<void> } | null;
+    status: StatusNavigasi | null;
+  }
+  let nav: Navigasi | null = null;
+  const elNavAtas = wadah.querySelector<HTMLElement>('[data-nav-atas]')!;
+  const elNavBawah = wadah.querySelector<HTMLElement>('[data-nav-bawah]')!;
+  const KECEPATAN_DETIK = { pejalan: 1.25, sepeda: 4 };
+
+  function ucapkan(teks: string) {
+    if (!nav?.suara || !('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(teks);
+    u.lang = 'id-ID';
+    u.rate = 1;
+    speechSynthesis.speak(u);
+  }
+
+  const ikonPosisi = (arah: number) =>
+    divIkon(`<span class="penanda-posisi" style="--arah:${arah}deg" aria-hidden="true"><i></i></span>`, 36);
+
+  function tampilNavigasi() {
+    if (!nav || !hasil || !nav.status) return;
+    const st = nav.status;
+    const p = hasil.petunjuk[st.langkah]!;
+    const menit = Math.max(1, Math.round(st.sisaJarak / (KECEPATAN_DETIK[keadaan.moda] * 60)));
+    pasang(
+      elNavAtas,
+      html`<div class="nav-kartu j-${p.jenis}">
+        <span class="nav-ikon">${ikon(IKON_PETUNJUK[p.jenis], 30)}</span>
+        <div>
+          <p class="nav-jarak">${p.jenis === 'tiba' && st.jarakKeLangkah < 30 ? 'Hampir sampai' : `${formatJarak(st.jarakKeLangkah)} lagi`}</p>
+          <p class="nav-teks">${p.teks}</p>
+        </div>
+      </div>
+      ${
+        hasil.petunjuk[st.langkah + 1] && p.jenis !== 'tiba'
+          ? html`<p class="nav-lalu">Lalu: ${hasil.petunjuk[st.langkah + 1]!.teks}</p>`
+          : ''
+      }`,
+    );
+    pasang(
+      elNavBawah,
+      html`<div class="nav-ringkas">
+          <strong>${menit} menit</strong>
+          <span>${formatJarak(st.sisaJarak)} lagi${nav.simulasi ? ', simulasi' : ''}</span>
+        </div>
+        <button class="tombol-ikon" data-suara aria-pressed="${nav.suara}" aria-label="${nav.suara ? 'Matikan suara' : 'Nyalakan suara'}">
+          ${ikon(nav.suara ? 'suara' : 'bisu', 20)}
+        </button>
+        ${nav.ikuti ? '' : html`<button class="tombol kecil" data-ikuti>${ikon('lokasi', 16)} Ikuti</button>`}
+        <button class="tombol merah kecil" data-henti-navigasi>Selesai</button>`,
+    );
+  }
+
+  function perbaruiNavigasi(p: LatLon) {
+    if (!nav || !hasil || !keadaan.ke) return;
+    if (nav.posisi && Math.hypot(p[0] - nav.posisi[0], p[1] - nav.posisi[1]) > 0.000005)
+      nav.arah = arahGerak(nav.posisi, p);
+    nav.posisi = p;
+    lokasiSaya = p;
+    const st = statusNavigasi(nav.rute, p, keadaan.ke.posisi);
+    nav.status = st;
+    if (!nav.penanda)
+      nav.penanda = L.marker(p, {
+        icon: ikonPosisi(nav.arah),
+        keyboard: false,
+        interactive: false,
+        zIndexOffset: 2000,
+      }).addTo(peta);
+    else {
+      nav.penanda.setLatLng(p);
+      nav.penanda.setIcon(ikonPosisi(nav.arah));
+    }
+    if (nav.ikuti) peta.setView(p, Math.max(peta.getZoom(), 17.5), { animate: true });
+
+    if (st.tiba) {
+      ucapkan(`Kamu sudah tiba di ${keadaan.ke.nama}.`);
+      const tujuan = keadaan.ke.nama;
+      hentikanNavigasi();
+      toast(`Tiba di ${tujuan}`);
+      return;
+    }
+    // Keluar jalur dua kali berturut-turut: hitung ulang dari posisi sekarang.
+    if (st.keluarJalur && !nav.simulasi) {
+      nav.keluar++;
+      if (nav.keluar >= 2 && graf) {
+        const baru = cariRute(graf, p, keadaan.ke.posisi, keadaan.moda, keadaan.ke.nama);
+        if (baru) {
+          keadaan.dari = { nama: 'Lokasi saya', posisi: p };
+          hasil = baru;
+          nav.rute = siapkanNavigasi(baru);
+          nav.diumumkan = -1;
+          nav.keluar = 0;
+          gambarGarisRute(false);
+          ucapkan('Rute dihitung ulang.');
+        }
+      }
+    } else nav.keluar = 0;
+
+    const petunjuk = hasil.petunjuk[st.langkah]!;
+    if (nav.diumumkan !== st.langkah) {
+      nav.diumumkan = st.langkah;
+      nav.dekatDiumumkan = -1;
+      ucapkan(
+        `${petunjuk.jenis === 'tiba' ? '' : `Dalam ${formatJarak(st.jarakKeLangkah).replace(' m', ' meter').replace(' km', ' kilometer')}, `}${petunjuk.teks}`,
+      );
+    } else if (st.jarakKeLangkah < 30 && nav.dekatDiumumkan !== st.langkah && petunjuk.jenis !== 'tiba') {
+      nav.dekatDiumumkan = st.langkah;
+      ucapkan(`Sekarang, ${petunjuk.teks}`);
+    }
+    tampilNavigasi();
+  }
+
+  async function mulaiNavigasi(simulasi: boolean) {
+    if (!hasil || !keadaan.ke) return;
+    nav = {
+      rute: siapkanNavigasi(hasil),
+      simulasi,
+      pantau: null,
+      detak: null,
+      jarakSimulasi: 0,
+      posisi: null,
+      arah: 0,
+      suara: 'speechSynthesis' in window,
+      ikuti: true,
+      diumumkan: -1,
+      dekatDiumumkan: -1,
+      keluar: 0,
+      penanda: null,
+      kunciLayar: null,
+      status: null,
+    };
+    elPanel.hidden = true;
+    elNavAtas.hidden = false;
+    elNavBawah.hidden = false;
+    wadah.querySelector('.layar-peta')!.classList.add('sedang-navigasi');
+    try {
+      const kunci = (
+        navigator as Navigator & { wakeLock?: { request(t: 'screen'): Promise<{ release(): Promise<void> }> } }
+      ).wakeLock;
+      if (kunci) nav.kunciLayar = await kunci.request('screen');
+    } catch {
+      // Layar boleh tetap mati sendiri bila perangkat tidak mengizinkan.
+    }
+    if (simulasi) {
+      const awal = nav;
+      awal.detak = window.setInterval(() => {
+        if (!nav) return;
+        nav.jarakSimulasi += KECEPATAN_DETIK[keadaan.moda] * 4;
+        perbaruiNavigasi(titikPadaJarak(nav.rute, Math.min(nav.jarakSimulasi, nav.rute.total)));
+      }, 1000);
+      perbaruiNavigasi(titikPadaJarak(nav.rute, 0));
+    } else if ('geolocation' in navigator) {
+      nav.pantau = navigator.geolocation.watchPosition(
+        (pos) => perbaruiNavigasi([pos.coords.latitude, pos.coords.longitude]),
+        () => {
+          toast('Lokasi tidak bisa dibaca. Izinkan akses lokasi, atau coba Simulasi.');
+          hentikanNavigasi();
+        },
+        { enableHighAccuracy: true, maximumAge: 1000, timeout: 15000 },
+      );
+    } else {
+      toast('Perangkat ini tidak punya GPS. Coba Simulasi.');
+      hentikanNavigasi();
+    }
+  }
+
+  function hentikanNavigasi() {
+    if (!nav) return;
+    if (nav.pantau !== null) navigator.geolocation.clearWatch(nav.pantau);
+    if (nav.detak !== null) clearInterval(nav.detak);
+    void nav.kunciLayar?.release().catch(() => undefined);
+    nav.penanda?.remove();
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    nav = null;
+    elPanel.hidden = false;
+    elNavAtas.hidden = true;
+    elNavBawah.hidden = true;
+    wadah.querySelector('.layar-peta')?.classList.remove('sedang-navigasi');
+    tampilPanel();
+  }
+
+  peta.on('dragstart', () => {
+    if (nav?.ikuti) {
+      nav.ikuti = false;
+      tampilNavigasi();
+    }
+  });
+
   // ---------- Peristiwa peta ----------
   peta.on('click', (e: L.LeafletMouseEvent) => {
+    if (nav) return;
     tutupPopover();
     tutupSaran();
     const posisi: LatLon = [e.latlng.lat, e.latlng.lng];
@@ -843,6 +1276,7 @@ export function tampilPeta(wadah: HTMLElement): () => void {
   const aturJarak = () => elPeta.classList.toggle('jauh', peta.getZoom() < 14.5);
   peta.on('zoomend', () => {
     aturFasilitas();
+    aturPoi();
     aturJarak();
   });
   aturJarak();
@@ -852,7 +1286,18 @@ export function tampilPeta(wadah: HTMLElement): () => void {
     const el = (e.target as HTMLElement).closest<HTMLElement>('button');
     if (!el || !wadah.contains(el)) return;
     const d = el.dataset;
-    if (d['saran']) pilihSaran(Number(d['saran']));
+    if ('mulaiNavigasi' in d) void mulaiNavigasi(false);
+    else if ('simulasi' in d) void mulaiNavigasi(true);
+    else if ('hentiNavigasi' in d) hentikanNavigasi();
+    else if ('suara' in d && nav) {
+      nav.suara = !nav.suara;
+      if (!nav.suara && 'speechSynthesis' in window) speechSynthesis.cancel();
+      tampilNavigasi();
+    } else if ('ikuti' in d && nav) {
+      nav.ikuti = true;
+      if (nav.posisi) peta.setView(nav.posisi, 18);
+      tampilNavigasi();
+    } else if (d['saran']) pilihSaran(Number(d['saran']));
     else if (d['buka']) {
       const p = wadah.querySelector<HTMLElement>(`[data-popover="${d['buka']}"]`)!;
       const buka = p.hidden;
@@ -897,6 +1342,22 @@ export function tampilPeta(wadah: HTMLElement): () => void {
         dari: { ...tp, nama: tp.nama === 'Titik dipilih' ? alamat(tp.posisi) : tp.nama },
         ke: keadaan.ke ?? (pilihan && pilihan.id !== tp.sekolahId ? keTitikSekolah(pilihan) : null),
       });
+    } else if (('simpanTempat' in d || 'ubahSimpanan' in d) && keadaan.tempat) {
+      keadaan.menyimpan = !keadaan.menyimpan;
+      tampilPanel();
+      if (keadaan.menyimpan) elPanel.querySelector<HTMLInputElement>('[data-form-simpan] input')?.focus();
+    } else if ('batalSimpan' in d) {
+      keadaan.menyimpan = false;
+      tampilPanel();
+    } else if ('hapusSimpanan' in d && keadaan.tempat?.simpananId) {
+      const id = keadaan.tempat.simpananId;
+      simpanan.ubah((k) => ({ tempatKu: k.tempatKu.filter((x) => x.id !== id) }));
+      toast(`${keadaan.tempat.nama} dihapus dari tempat tersimpan.`);
+      keadaan.mode = 'jelajah';
+      keadaan.tempat = null;
+      gambarSimpanan();
+      gambarPin();
+      tampilPanel();
     } else if ('dekati' in d && keadaan.tempat) peta.flyTo(keadaan.tempat.posisi, 18, { duration: 0.6 });
     else if ('tutupArah' in d) {
       keadaan.mode = keadaan.tempat ? 'tempat' : 'jelajah';
@@ -921,6 +1382,28 @@ export function tampilPeta(wadah: HTMLElement): () => void {
       keadaan.pratinjau = null;
       hitungRute();
     } else if (d['petunjuk']) tampilkanLangkah(Number(d['petunjuk']));
+  });
+
+  elPanel.addEventListener('submit', (e) => {
+    const form = e.target as HTMLFormElement;
+    if (!form.matches('[data-form-simpan]') || !keadaan.tempat) return;
+    e.preventDefault();
+    const isi = new FormData(form);
+    const nama = String(isi.get('nama') ?? '').trim();
+    const catatan = String(isi.get('catatan') ?? '').trim();
+    if (!nama) return;
+    const tp = keadaan.tempat;
+    const id = tp.simpananId ?? `t${Date.now().toString(36)}`;
+    const baru = { id, nama, catatan, posisi: [tp.posisi[0], tp.posisi[1]] as [number, number] };
+    simpanan.ubah((k) => ({
+      tempatKu: tp.simpananId ? k.tempatKu.map((x) => (x.id === id ? baru : x)) : [...k.tempatKu, baru],
+    }));
+    toast(`${nama} tersimpan. Cari namanya kapan saja di kotak cari.`);
+    keadaan.menyimpan = false;
+    keadaan.tempat = { nama, posisi: tp.posisi, alamat: catatan || undefined, simpananId: id, jenis: 'simpanan' };
+    gambarSimpanan();
+    gambarPin();
+    tampilPanel();
   });
 
   elPanel.addEventListener('focusin', (e) => {
@@ -967,6 +1450,7 @@ export function tampilPeta(wadah: HTMLElement): () => void {
     gambarSekolah();
     gambarRawan();
     aturFasilitas();
+    aturPoi();
   });
 
   const amatiTema = new MutationObserver(gambarDasar);
@@ -997,7 +1481,9 @@ export function tampilPeta(wadah: HTMLElement): () => void {
       ...mentah.map((x) => ({ nama: x.n, jenis: x.j, posisi: [x.p[0]! / 1e5, x.p[1]! / 1e5] as LatLon, desa: x.d })),
     ];
     for (const x of tempat) x.desa = wilayahSingkat(x.posisi) ?? x.desa;
-    indeks = bangunIndeks(tempat);
+    tempatLokal = tempat;
+    susunIndeks();
+    gambarSimpanan();
     wadah.querySelector('[data-memuat]')?.remove();
     aturLapisan();
     gambarSekolah();
@@ -1010,6 +1496,44 @@ export function tampilPeta(wadah: HTMLElement): () => void {
       tampilPanel();
     } else peta.fitBounds(L.latLngBounds(titikDari(data!.batas.flat())), { paddingTopLeft: geserKiri() });
     tampilPanel();
+    // Nama tempat se-Jawa Barat dimuat belakangan supaya peta cepat tampil.
+    void import('@data/peta/jabar.json').then((jb) => {
+      const d = jb.default as unknown as {
+        batas: DataWilayah['wilayah'];
+        tempat: { n: string; j: JenisTempat; p: number[]; d?: string }[];
+      };
+      pencariJabar = bangunPencariAlamat({ provinsi: 'Jawa Barat', wilayah: d.batas });
+      desaJabar = d.tempat.filter((x) => x.j === 'desa');
+      const lokal = new Set(tempatLokal.map((x) => x.nama.toLowerCase()));
+      const luar = d.tempat
+        .filter((x) => !(lokal.has(x.n.toLowerCase()) && diWilayah([x.p[0]! / 1e5, x.p[1]! / 1e5])))
+        .map((x) => ({ nama: x.n, jenis: x.j, posisi: [x.p[0]! / 1e5, x.p[1]! / 1e5] as LatLon, desa: x.d }));
+      tempatLuar = luar;
+      susunIndeks();
+    });
+    // Toko, warung, restoran, dan tempat lain (ribuan titik) juga dimuat belakangan.
+    void import('@data/peta/poi.json').then((pm) => {
+      const d = pm.default as unknown as { kategori: JenisTempat[]; desa: string[]; poi: (string | number)[][] };
+      poi = d.poi.map(([n, k, la, lo, ds, al, sb]) => {
+        const nama = String(n);
+        const jenis = d.kategori[Number(k)]!;
+        return {
+          nama,
+          jenis,
+          posisi: [Number(la) / 1e5, Number(lo) / 1e5] as LatLon,
+          desa: Number(ds) >= 0 ? d.desa[Number(ds)] : undefined,
+          alamat: al ? String(al) : undefined,
+          sumber: sb ? Number(sb) : undefined,
+          kata: [
+            KATA_JENIS[jenis],
+            /indomaret|alfamart|alfamidi|minimart|swalayan/i.test(nama) ? 'minimarket' : '',
+          ].join(' '),
+        };
+      });
+      peta.attributionControl.addAttribution('Tempat: <a href="https://overturemaps.org">Overture Maps</a>');
+      susunIndeks();
+      gambarPoi();
+    });
   });
 
   const ukur = new ResizeObserver(() => peta.invalidateSize());
@@ -1017,6 +1541,7 @@ export function tampilPeta(wadah: HTMLElement): () => void {
   tampilPanel();
 
   return () => {
+    hentikanNavigasi();
     ukur.disconnect();
     amatiTema.disconnect();
     peta.remove();

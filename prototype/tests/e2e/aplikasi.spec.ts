@@ -95,7 +95,7 @@ test.describe('Peta Aman', () => {
     await page.getByRole('button', { name: 'SD/MI' }).click();
     await expect(petunjuk).not.toHaveText(awal!, { timeout: 15_000 });
 
-    const cari = page.getByLabel('Cari sekolah, jalan, atau desa');
+    const cari = page.getByLabel('Cari sekolah, toko, jalan, atau desa');
     await cari.fill('jalan 2');
     await expect(page.locator('.baris-saran').first()).toContainText(/II/);
     await cari.fill('smpn 1 caringin');
@@ -111,9 +111,45 @@ test.describe('Peta Aman', () => {
     await expect(page.locator('.baris-petunjuk').last()).toContainText('Tiba di');
     await page.getByRole('button', { name: 'Sepeda' }).click();
     await expect(page.locator('.ringkasan-rute')).toContainText('bersepeda', { timeout: 15_000 });
-    await page.getByRole('button', { name: 'Pratinjau langkah' }).click();
+    await page.getByRole('button', { name: 'Pratinjau', exact: true }).click();
     await expect(page.locator('.pratinjau-kendali')).toContainText('Langkah 1 dari');
     await cekAksesibilitas(page);
+    await page.locator('[data-tutup-pratinjau]').click();
+
+    // Navigasi realtime, disimulasikan tanpa GPS.
+    await page.getByRole('button', { name: 'Simulasi' }).click();
+    await expect(page.locator('[data-nav-atas]')).toContainText('lagi', { timeout: 10_000 });
+    await expect(page.locator('[data-nav-bawah]')).toContainText('simulasi');
+    await cekAksesibilitas(page);
+    await page.getByRole('button', { name: 'Selesai' }).click();
+    await expect(page.locator('[data-nav-atas]')).toBeHidden();
+  });
+
+  test('menemukan toko dan menyimpan tempat dengan blok dan nomor rumah', async ({ page }) => {
+    test.setTimeout(90_000);
+    await siapkan(page);
+    await page.goto('./#/peta');
+    const cari = page.getByLabel('Cari sekolah, toko, jalan, atau desa');
+    await expect(page.locator('.panel-petunjuk')).toContainText(/sekolah ditampilkan/, { timeout: 30_000 });
+    await expect(async () => {
+      await cari.fill('');
+      await cari.fill('indomaret');
+      await expect(page.locator('.baris-saran').first()).toContainText('Indomaret', { timeout: 2_000 });
+    }).toPass({ timeout: 30_000 });
+    await cari.press('Enter');
+    await expect(page.locator('.kartu-tempat h2')).toContainText('Indomaret');
+    await page.getByRole('button', { name: 'Simpan' }).click();
+    await page.getByLabel('Nama tempat').fill('Rumah Nenek');
+    await page.getByLabel('Detail alamat (blok, nomor, RT/RW)').fill('Perum Griya Blok C No. 5');
+    await cekAksesibilitas(page);
+    await page.locator('[data-form-simpan] button[type="submit"]').click();
+    await expect(page.locator('.kartu-tempat')).toContainText('Perum Griya Blok C No. 5');
+    await page.getByRole('button', { name: 'Tutup', exact: true }).click();
+    await cari.fill('blok c');
+    await expect(page.locator('.baris-saran').first()).toContainText('Rumah Nenek');
+    // Tersimpan di perangkat (localStorage), bukan dikirim ke mana pun.
+    const tersimpan = await page.evaluate(() => localStorage.getItem('imove:keadaan') ?? '');
+    expect(tersimpan).toContain('Perum Griya Blok C No. 5');
   });
 
   test('tetap bisa dipakai tanpa internet', async ({ page, context }) => {
