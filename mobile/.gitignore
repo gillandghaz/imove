@@ -1,0 +1,6 @@
+node_modules/
+dist/
+# Hasil kompilasi inti Rust (dibuat ulang oleh npm run inti)
+src/inti/*.wasm
+test-results/
+playwright-report/
