@@ -17,6 +17,35 @@ updates:
       aplikasi:
         dependency-type: production
         update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: /mobile
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Jakarta
+    commit-message:
+      prefix: build
+      include: scope
+    labels: [dependensi]
+    groups:
+      capacitor:
+        patterns: ['@capacitor/*', '@capacitor-community/*']
+      alat-pengembangan:
+        dependency-type: development
+        update-types: [minor, patch]
+      aplikasi:
+        dependency-type: production
+        update-types: [minor, patch]
+  - package-ecosystem: cargo
+    directory: /inti
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Jakarta
+    commit-message:
+      prefix: build
+      include: scope
+    labels: [dependensi]
   - package-ecosystem: github-actions
     directory: /
     schedule:

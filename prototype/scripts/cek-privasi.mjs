@@ -24,6 +24,8 @@ const EMAIL_BOLEH = [
   /@example\.(?:com|org|net)$/i,
   /^noreply@/i,
   /^git@github\.com$/i,
+  // Nama berkas gambar retina iOS (AppIcon-512@2x.png), bukan email.
+  /@[1-3]x\.(?:png|jpe?g)$/i,
 ];
 const LEWATI = [
   /^LICENSE$/,
@@ -49,7 +51,13 @@ function berkasFolder(folder) {
   return hasil;
 }
 
-const daftar = [...new Set([...berkasGit(), ...berkasFolder(join(akarRepo, 'prototype/dist'))])];
+const daftar = [
+  ...new Set([
+    ...berkasGit(),
+    ...berkasFolder(join(akarRepo, 'prototype/dist')),
+    ...berkasFolder(join(akarRepo, 'mobile/dist')),
+  ]),
+];
 const temuan = [];
 
 for (const berkas of daftar) {

@@ -75,6 +75,67 @@ jobs:
           path: prototype/playwright-report
           retention-days: 7
 
+  inti:
+    name: Inti Rust
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: inti
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Siapkan Rust
+        run: rustup update stable --no-self-update && rustup default stable && rustup component add rustfmt clippy
+      - name: Format
+        run: cargo fmt --check
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Uji
+        run: cargo test
+
+  ponsel:
+    name: Aplikasi ponsel
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: mobile/.nvmrc
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - name: Siapkan Rust (WebAssembly)
+        run: rustup update stable --no-self-update && rustup default stable && rustup target add wasm32-unknown-unknown
+      - run: npm ci
+      - name: Format
+        run: npm run format:check
+      - name: Lint
+        run: npm run lint
+      - name: Uji unit, paritas Rust dan TypeScript, privasi inti
+        run: npm test
+      - name: Build
+        run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Uji tampilan (profil iPhone dan Android)
+        run: npx playwright test
+        env:
+          TZ: Asia/Jakarta
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: laporan-playwright-ponsel
+          path: mobile/playwright-report
+          retention-days: 7
+      - name: Audit dependensi
+        run: npm audit --audit-level=moderate
+
   commit:
     name: Aturan commit
     if: github.event_name == 'pull_request'
