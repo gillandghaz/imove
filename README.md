@@ -29,7 +29,7 @@ Caringin, Kabupaten Bogor, yang setiap hari berangkat sekolah lewat Jalan Raya C
 | Halaman | Isi |
 | --- | --- |
 | **Beranda** | Dasbor satu layar: sapaan dan pengingat keselamatan harian, video hari ini, kemajuan belajar, menu Panduan, Kamus Rambu, Kuis Seru, Doa Perjalanan, dan video berikutnya. |
-| **Peta Aman** | Peta layar penuh Kecamatan Caringin dan sekitarnya dengan 439 sekolah (termasuk MILBoS), fasilitas umum, dan zebra cross. Alurnya seperti Google Maps: cari sekolah, jalan, atau desa ("jalan 2" pun dikenali), lihat alamat lengkap sampai kode pos, isi Dari dan Ke, lalu ikuti petunjuk arah dengan pratinjau langkah. Rute dihitung di perangkat lewat jalan yang lebih tenang dan menandai penyeberangan Jalan Raya tanpa zebra cross. Peta ringkas tetap jalan tanpa internet. |
+| **Peta Aman** | Peta layar penuh Kecamatan Caringin dan sekitarnya dengan 439 sekolah (termasuk MILBoS), fasilitas umum, dan zebra cross. Alurnya seperti Google Maps: cari sekolah, jalan, atau desa ("jalan 2" pun dikenali), lihat alamat lengkap sampai kode pos, isi Dari dan Ke, lalu ikuti petunjuk arah dengan pratinjau langkah. Rute dihitung di perangkat lewat jalan yang lebih tenang dan menandai penyeberangan Jalan Raya tanpa zebra cross. Ada navigasi realtime yang mengikuti posisi saat berjalan, hampir 4.800 toko, warung, dan tempat lain (OpenStreetMap dan Overture Maps), tempat tersimpan dengan blok dan nomor rumah, serta pencarian se-Jawa Barat. Peta ringkas tetap jalan tanpa internet. |
 | **Edukasi** | Video animasi dikelompokkan per topik (Cara Menyeberang, Memahami Rambu, Etika Berkendara, Bersepeda & Helm) dengan durasi di setiap kartu. |
 | **Lainnya** | Tujuan Community Project, cara memakai aplikasi, pengaturan ukuran teks, tema, dan pengurangan gerak. |
 | **Darurat** | Selalu ada di navigasi: nomor 112, 110, 119, 118, 113, 115, langkah saat melihat kecelakaan, dan kontak keluarga. |
@@ -69,6 +69,7 @@ npm run dev        # buka alamat yang muncul di terminal
 | `npm run cek-data` | Memeriksa konsistensi isi folder `data/` |
 | `npm run cek-privasi` | Memastikan tidak ada path pengguna atau email pribadi di repo dan hasil build |
 | `npm run peta:unduh` lalu `npm run peta` | Mengunduh ulang data OpenStreetMap dan mengolah jaringan jalan serta daftar sekolah |
+| `npm run peta:poi` | Menggabungkan tempat usaha dari OpenStreetMap dan Overture Maps menjadi `data/peta/poi.json` |
 
 ## Struktur
 

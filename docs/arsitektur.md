@@ -25,7 +25,14 @@ data/peta/*.json ─────────┘      (dimuat saat halaman Peta d
    - `jaringan.json`: ruas jalan yang dipecah di setiap simpang, dengan kelas jalan (raya, tol, sedang, kecil,
      setapak). Koordinat disimpan sebagai bilangan bulat derajat × 100000 supaya berkas kecil (±470 KB setelah gzip).
    - `sekolah.json`: sekolah bernama beserta jenjang (SMP/MTs, SMA/SMK/MA, SD/MI), jarak ke Jalan Raya, dan apakah
-     berada di dalam batas Kecamatan Caringin. Sekolah dari `sekolah-tambahan.json` ikut digabungkan.
+     berada di dalam batas Kecamatan Caringin. Sekolah dari `sekolah-tambahan.json` ikut digabungkan, sekolah dari
+     `sekolah-belum-dipetakan.json` ditandai belum dipetakan (bisa dicari, tidak bisa dirutekan).
+   - `tempat.json`, `wilayah.json`, `jabar.json`: nama jalan, desa, kampung, dan batas wilayah untuk pencarian dan alamat
+     lengkap. Kode pos yang dua angka depannya tidak cocok dengan kabupatennya diganti kode pos kecamatannya.
+3. `npm run peta:poi` menggabungkan semua tempat bernama dari OpenStreetMap (`osm-semua.json`) dan Overture Maps Places
+   (keyakinan ≥ 0,55) menjadi `poi.json`. Kategori diambil dari tag atau taksonomi sumber lalu dikoreksi dari nama
+   ("Apotek …" pasti kesehatan). Tempat dengan nama mirip dalam 80 m dianggap sama dan OpenStreetMap diutamakan. Sekolah
+   tidak diambil dari sini. Di aplikasi, `poi.json` dimuat belakangan dan digambar sebagai titik kanvas mulai zoom 16.
 
 ## Pencarian rute di perangkat
 
@@ -42,6 +49,21 @@ belok kiri, belok kanan, masuk Jalan Raya, menyeberang (dengan atau tanpa zebra 
   boleh dilewati, dan pesepeda tidak lewat tangga atau melawan arah jalan satu arah.
 - Simpang di Jalan Raya yang dilewati lurus dihitung sebagai penyeberangan. Bila tidak ada zebra cross dalam 50 m,
   ditandai merah. Titik masuk atau keluar Jalan Raya ditandai kuning.
+
+## Navigasi realtime
+
+`src/peta/navigasi.ts` tidak menyentuh tampilan sehingga mudah diuji. Setiap posisi GPS (`watchPosition`) diproyeksikan
+ke garis rute dalam koordinat datar lokal (meter): hasilnya jarak yang sudah ditempuh, simpangan dari rute, petunjuk
+berikutnya, jarak ke belokan, dan sisa jarak. Lebih dari 40 m dari rute dua kali berturut-turut berarti keluar jalur dan
+rute dihitung ulang dari posisi sekarang; kurang dari 25 m dari tujuan berarti tiba. Petunjuk dibacakan dengan
+`speechSynthesis` (id-ID) dan layar dijaga tetap menyala dengan Wake Lock bila didukung. Mode Simulasi menggerakkan
+posisi di sepanjang rute dengan kecepatan berjalan atau bersepeda untuk mencoba tanpa GPS.
+
+## Tempat tersimpan
+
+Pengguna bisa menyimpan titik mana saja dengan nama dan detail alamat (blok, nomor, RT/RW) karena data terbuka hampir
+tidak pernah memuat nomor rumah. Data ini hanya ada di `localStorage` (`tempatKu`), tidak pernah dikirim, dan selalu
+didahulukan di pencarian.
 
 ## Tahap 2: aplikasi Windows (C# + WPF)
 

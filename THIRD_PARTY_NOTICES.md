@@ -25,6 +25,10 @@ Huruf dibundel lewat paket [Fontsource](https://fontsource.org/).
 - **Data peta** © kontributor [OpenStreetMap](https://www.openstreetmap.org/copyright), tersedia di bawah
   [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Berkas `data/peta/jaringan.json`,
   `sekolah.json`, `tempat.json`, `wilayah.json`, dan `fasilitas.json` adalah turunan data OpenStreetMap, sehingga juga berlisensi ODbL 1.0.
+- **Data tempat usaha** (warung, minimarket, restoran, penginapan, kantor, dan lainnya) di `data/peta/poi.json` digabung dari
+  OpenStreetMap (ODbL 1.0) dan [Overture Maps Foundation](https://overturemaps.org/) Places, rilis 2026-12-16.0, yang tersedia di bawah
+  [CDLA Permissive 2.0](https://cdla.dev/permissive-2-0/). Entri dari Overture ditandai sumber 1 di berkas tersebut.
+- **Nama tempat dan batas kabupaten/kecamatan se-Jawa Barat** di `data/peta/jabar.json` juga turunan OpenStreetMap (ODbL 1.0).
 - **Ubin peta detail** dari [tile.openstreetmap.org](https://operations.osmfoundation.org/policies/tiles/), dimuat hanya saat online dan memakai peta Detail.
 - **Aturan lalu lintas** merujuk Undang-Undang No. 22 Tahun 2009 tentang Lalu Lintas dan Angkutan Jalan dan Peraturan
   Menteri Perhubungan No. PM 13 Tahun 2014 tentang Rambu Lalu Lintas.

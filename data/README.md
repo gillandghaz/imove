@@ -19,6 +19,9 @@ mengubah isi tidak perlu menyentuh kode. Setelah mengubah, jalankan `npm run cek
 | `peta/tempat.json` | Daftar tempat untuk pencarian alamat: jalan bernama, desa, kampung, perumahan, dan fasilitas. Hasil olahan otomatis. |
 | `peta/wilayah.json` | Batas desa/kelurahan, kecamatan, dan kabupaten/kota (disederhanakan) beserta kode pos, untuk alamat lengkap. Hasil olahan otomatis. |
 | `peta/fasilitas.json` | Fasilitas umum dari OSM: tempat ibadah, kesehatan, polisi, pasar, SPBU, dan halte. Hasil olahan otomatis. |
+| `peta/poi.json` | Tempat usaha dan tempat lain (warung, minimarket, restoran, penginapan, kantor, bengkel, perumahan). Format entri: nama, indeks kategori, lintang×1e5, bujur×1e5, indeks desa, alamat, sumber (0 OSM, 1 Overture). Hasil olahan otomatis (`npm run peta:poi`). |
+| `peta/jabar.json` | Batas kabupaten/kecamatan dan nama tempat se-Jawa Barat, hanya untuk pencarian dan alamat. Hasil olahan otomatis. |
+| `peta/sekolah-belum-dipetakan.json` | Sekolah resmi (dengan NPSN) yang lokasinya belum ada di OpenStreetMap. Bisa dicari, tetapi belum bisa dirutekan. |
 | `peta/jaringan.json`, `peta/sekolah.json` | Hasil olahan otomatis dari OSM, jangan diedit manual. Jalankan `npm run peta`. |
 
 ## Mengganti wilayah atau memperbarui data
@@ -26,7 +29,14 @@ mengubah isi tidak perlu menyentuh kode. Setelah mengubah, jalankan `npm run cek
 1. Untuk wilayah lain, ganti `relasiOsm`, `pusat`, dan `batas` di `peta/pengaturan.json`. Nomor relasi bisa dicari di
    [openstreetmap.org](https://www.openstreetmap.org).
 2. Jalankan `npm run peta:unduh` lalu `npm run peta` di folder `prototype`.
-3. Sekolah yang belum ada atau salah letak sebaiknya diperbaiki langsung di OpenStreetMap, supaya ikut bermanfaat
+3. Tempat dari Overture Maps (opsional) diunduh dengan alat Python resmi, lalu jalankan `npm run peta:poi`:
+   ```
+   py -m venv .venv-overture
+   .venv-overture/Scripts/pip install overturemaps
+   .venv-overture/Scripts/overturemaps download --bbox=<barat>,<selatan>,<timur>,<utara> -f geojson -t place -o prototype/.cache/overture-place.geojson
+   ```
+   Kotak batasnya sama dengan `batas` di `peta/pengaturan.json` (urutan di sana: selatan, barat, utara, timur).
+4. Sekolah yang belum ada atau salah letak sebaiknya diperbaiki langsung di OpenStreetMap, supaya ikut bermanfaat
    bagi orang lain, lalu unduh ulang.
 
-Data peta © kontributor OpenStreetMap, lisensi ODbL 1.0.
+Data peta © kontributor OpenStreetMap, lisensi ODbL 1.0. Data tempat sebagian dari Overture Maps Foundation, lisensi CDLA Permissive 2.0.

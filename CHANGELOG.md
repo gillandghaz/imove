@@ -5,6 +5,19 @@ dan versinya mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Belum dirilis]
 
+### Ditambahkan
+
+- Navigasi realtime: posisi GPS diikuti di peta, petunjuk belokan berikutnya dengan jarak, suara berbahasa Indonesia, layar tetap menyala, rute dihitung ulang saat keluar jalur, dan mode Simulasi untuk mencoba tanpa berjalan.
+- Hampir 4.800 tempat usaha di sekitar Caringin (minimarket seperti Indomaret dan Alfamart, warung dan restoran, penginapan, bank dan ATM, bengkel, kantor layanan, perumahan, dan lainnya) dari OpenStreetMap dan Overture Maps, tanpa duplikat, bisa dicari dan tampil sebagai titik berwarna saat peta diperbesar.
+- Tempat tersimpan: simpan titik mana saja dengan nama dan detail alamat (blok, nomor rumah, RT/RW). Hanya disimpan di perangkat, muncul paling atas di pencarian.
+- Pencarian nama tempat, kecamatan, dan kabupaten/kota se-Jawa Barat, lengkap dengan alamatnya.
+- 16 MTs resmi di Kec. Caringin yang belum ada di OpenStreetMap kini bisa dicari, dengan tanda "lokasi belum dipetakan".
+
+### Diperbaiki
+
+- Kode pos yang salah di OpenStreetMap (Desa Caringin, Desa Ciawi, Kelurahan Cisarua) diganti kode pos kecamatannya.
+- Titik di jalan kecil yang terputus kini menempel ke jaringan jalan utama sehingga rute tetap ditemukan.
+
 ### Diubah
 
 - Peta Aman memakai alur seperti Google Maps: pencarian tempat dengan saran otomatis (sekolah, jalan, desa, kampung, fasilitas; mengerti singkatan, angka Romawi, dan salah ketik), kartu tempat dengan alamat lengkap sampai kode pos, kolom Dari/Ke dengan Lokasi saya dan Pilih di peta, tombol tukar, pin yang dijatuhkan, dan pratinjau langkah. Semua berjalan offline.
