@@ -24,6 +24,7 @@ mengubah isi tidak perlu menyentuh kode. Setelah mengubah, jalankan `npm run cek
 | `peta/sekolah-belum-dipetakan.json` | Sekolah resmi (dengan NPSN) yang lokasinya belum ada di OpenStreetMap. Bisa dicari, tetapi belum bisa dirutekan. |
 | `peta/ubin/*.json`, `peta/ubin.json`, `peta/utama.json`, `peta/ikhtisar.json` | Jalan se-Jawa Barat dalam ubin 0,05°, jalan utama untuk rute jauh, dan ikhtisar untuk peta ringkas. Hasil olahan otomatis (`npm run peta:unduh-jabar`, `peta:ekstrak-jabar`, `peta:jabar`). |
 | `peta/daratan.json` | Bentuk pulau (dari garis pantai OSM) dan danau/waduk besar untuk peta ringkas. Hasil olahan otomatis (`npm run peta:jabar`). |
+| `peta/pulau.json` | Pulau-pulau di luar Jawa (sangat disederhanakan) untuk peta yang diperkecil. Hasil olahan otomatis (`npm run peta:pulau`). |
 | `peta/kecamatan.json` | Garis batas Kecamatan Caringin. |
 | `peta/sekolah.json` | Hasil olahan otomatis dari OSM, jangan diedit manual. Jalankan `npm run peta`. |
 

@@ -47,6 +47,13 @@ data/peta/*.json ─────────┘      (dimuat saat halaman Peta d
    - `daratan.json`: bentuk pulau dari garis pantai (potongan disambung menjadi cincin, dipotong ke kotak sekitar
      Jawa Barat) dan danau/waduk lebih dari ±300 m. Perairan yang lebih kecil ikut ubinnya.
    - `ubin.json`: daftar ubin yang ada.
+4. `npm run peta:pulau` menyusun `pulau.json`: pulau-pulau di luar Jawa dari poligon daratan sederhana OSM
+   (disederhanakan ±1 km), hanya dimuat saat peta diperkecil di bawah zoom 10.
+
+Label nama di peta ringkas (`src/peta/label.ts`) digambar di satu kanvas: nama laut dan pulau, provinsi, kabupaten/kota,
+kecamatan, desa, kampung, perumahan, sekolah, toko, dan nama jalan yang ditulis mengikuti potongan jalan terpanjang
+yang terlihat. Setiap jenis punya zoom minimum dan prioritas; label yang bertabrakan dilewati, dan nama jalan yang sama
+tidak diulang dalam 260 piksel.
 
 Berkas-berkas ini tidak dibundel: Vite menyalinnya ke `dist/peta/` dan aplikasi mengambilnya dengan `fetch` hanya bila
 dibutuhkan (`src/peta/ubin.ts`). Peta selalu dibuka dalam mode **Ringkas**, bergaya peta jalan: latar laut biru, daratan terang, jalan kecil putih bergaris tepi abu-abu, jalan raya kuning, jalan tol oranye, sungai dan danau biru. Lebar jalan mengikuti zoom, dan garis tepi semua jalan ada di lapisan kanvas tersendiri di bawah isi jalan supaya sambungan antarubin menyatu. di bawah zoom 13,5 hanya `ikhtisar.json`

@@ -7,6 +7,8 @@ dan versinya mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ### Ditambahkan
 
+- Peta ringkas kini bisa diperkecil sampai seluruh Indonesia: Sumatra, Kalimantan, Sulawesi, Bali, Nusa Tenggara, dan pulau lain ikut tergambar.
+- Label nama di peta ringkas seperti di peta detail: laut, pulau, provinsi, kabupaten/kota, kecamatan, desa, kampung, perumahan, sekolah, toko, dan nama jalan, muncul sesuai zoom tanpa saling menumpuk.
 - Peta ringkas bergaya peta jalan: laut biru dengan bentuk pulau dari garis pantai, danau, waduk, dan sungai biru, jalan kecil putih bergaris tepi, jalan raya kuning, dan jalan tol oranye. Lebar jalan mengikuti zoom.
 - Rute untuk seluruh Jawa Barat: jalan se-provinsi dipecah menjadi ubin 0,05° yang dimuat hanya bila dibutuhkan, ditambah jaringan jalan utama untuk rute antarkota.
 - Peta selalu dibuka dalam mode Ringkas supaya ringan; saat jauh hanya jalan utama yang digambar, saat dekat hanya ubin yang terlihat.
