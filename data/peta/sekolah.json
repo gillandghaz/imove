@@ -56,6 +56,118 @@
    "caringin": false
   },
   {
+   "id": "npsn-20280511",
+   "nama": "MTs Al Aziziyyah",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.72901,
+    106.87559
+   ],
+   "jarakRaya": 0,
+   "caringin": true,
+   "belumDipetakan": true,
+   "alamat": "Kp. Legok Nyenang Rt.01/09",
+   "npsn": "20280511"
+  },
+  {
+   "id": "npsn-20280512",
+   "nama": "MTs Al Istiqomah",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.71022,
+    106.82647
+   ],
+   "jarakRaya": 0,
+   "caringin": true,
+   "belumDipetakan": true,
+   "alamat": "Jl. HR Edi Sukma Km 17 Kp. Caringin Rt.03/01, Desa Caringin",
+   "npsn": "20280512"
+  },
+  {
+   "id": "npsn-20280513",
+   "nama": "MTs Al Muawanah",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.72901,
+    106.87559
+   ],
+   "jarakRaya": 0,
+   "caringin": true,
+   "belumDipetakan": true,
+   "alamat": "Kp. Babakan",
+   "npsn": "20280513"
+  },
+  {
+   "id": "npsn-20280520",
+   "nama": "MTs Al-Khoeriyah",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.72901,
+    106.87559
+   ],
+   "jarakRaya": 0,
+   "caringin": true,
+   "belumDipetakan": true,
+   "alamat": "Jl. Snakma Km.03",
+   "npsn": "20280520"
+  },
+  {
+   "id": "npsn-69983152",
+   "nama": "MTs An-Naba",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.72901,
+    106.87559
+   ],
+   "jarakRaya": 0,
+   "caringin": true,
+   "belumDipetakan": true,
+   "alamat": "Jl. Raya HE Sukma Km.14 Kp. Cukanggaleh Rt.04/05",
+   "npsn": "69983152"
+  },
+  {
+   "id": "npsn-69886387",
+   "nama": "MTs Ar-Rum Al-Islamy",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.72901,
+    106.87559
+   ],
+   "jarakRaya": 0,
+   "caringin": true,
+   "belumDipetakan": true,
+   "alamat": "Kp. Loji Rt.05/01",
+   "npsn": "69886387"
+  },
+  {
+   "id": "npsn-69726720",
+   "nama": "MTs Assaadatul Ula",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.72901,
+    106.87559
+   ],
+   "jarakRaya": 0,
+   "caringin": true,
+   "belumDipetakan": true,
+   "alamat": "Jl. Mayjen HE Sukma Km.11 Cikereteg Rt.02/04",
+   "npsn": "69726720"
+  },
+  {
    "id": "osm-w654614819",
    "nama": "MTs Darul Quran",
    "jenjang": [
@@ -67,6 +179,150 @@
    ],
    "jarakRaya": 30,
    "caringin": false
+  },
+  {
+   "id": "npsn-20280514",
+   "nama": "MTs Darul Ulum",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.72901,
+    106.87559
+   ],
+   "jarakRaya": 0,
+   "caringin": true,
+   "belumDipetakan": true,
+   "alamat": "Jl. Raya HE Sukma Km 14",
+   "npsn": "20280514"
+  },
+  {
+   "id": "npsn-20280515",
+   "nama": "MTs Darussalam",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.71022,
+    106.82647
+   ],
+   "jarakRaya": 0,
+   "caringin": true,
+   "belumDipetakan": true,
+   "alamat": "Jl. Raya Caringin Km.1 Kp. Curug Dengdeng Rt.02/03, Desa Caringin",
+   "npsn": "20280515"
+  },
+  {
+   "id": "npsn-20280516",
+   "nama": "MTs Mazro Atussyibyan",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7228,
+    106.81742
+   ],
+   "jarakRaya": 0,
+   "caringin": true,
+   "belumDipetakan": true,
+   "alamat": "Jl. Mayjen HE Sukma Km.19 Kp. Muarajaya, Desa Muara Jaya",
+   "npsn": "20280516"
+  },
+  {
+   "id": "npsn-69725392",
+   "nama": "MTs Nurbaharuddin",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.72901,
+    106.87559
+   ],
+   "jarakRaya": 0,
+   "caringin": true,
+   "belumDipetakan": true,
+   "alamat": "Kp. Bendungan Rt.02/04",
+   "npsn": "69725392"
+  },
+  {
+   "id": "npsn-20280517",
+   "nama": "MTs Riyadhul Ulum",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.72901,
+    106.87559
+   ],
+   "jarakRaya": 0,
+   "caringin": true,
+   "belumDipetakan": true,
+   "alamat": "Jl. Mayjend HR Edi Sukma Km.19 Kp. Cisempur Rt.01/02",
+   "npsn": "20280517"
+  },
+  {
+   "id": "npsn-20280518",
+   "nama": "MTs Sirojul Athfal II",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.74423,
+    106.85734
+   ],
+   "jarakRaya": 0,
+   "caringin": true,
+   "belumDipetakan": true,
+   "alamat": "Kp. Cinagara Rt.03/04, Desa Cinagara",
+   "npsn": "20280518"
+  },
+  {
+   "id": "npsn-20280519",
+   "nama": "MTs Sirojul Wildan",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.72901,
+    106.87559
+   ],
+   "jarakRaya": 0,
+   "caringin": true,
+   "belumDipetakan": true,
+   "alamat": "Jl. Veteran 1 Ciletuh Kp. Ciletuh Rt.02/02",
+   "npsn": "20280519"
+  },
+  {
+   "id": "npsn-69886222",
+   "nama": "MTs Tarbiyatul Azhar",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6985,
+    106.84738
+   ],
+   "jarakRaya": 0,
+   "caringin": true,
+   "belumDipetakan": true,
+   "alamat": "Kp. Batukembar Rt.02/03, Desa Ciderum",
+   "npsn": "69886222"
+  },
+  {
+   "id": "npsn-69725393",
+   "nama": "MTs Yasira",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.72152,
+    106.85111
+   ],
+   "jarakRaya": 0,
+   "caringin": true,
+   "belumDipetakan": true,
+   "alamat": "Jl. Cimande Kp. Nanggeleng Rt.01/05, Desa Lemah Duhur",
+   "npsn": "69725393"
   },
   {
    "id": "osm-n13438938206",

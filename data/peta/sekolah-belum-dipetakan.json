@@ -1,0 +1,155 @@
+{
+  "$catatan": "Sekolah resmi di Kecamatan Caringin yang belum ada di OpenStreetMap. Sumber: daftar SMP/MTs Kec. Caringin (data 2019, data.emka.web.id). Lokasinya belum diketahui sehingga tidak bisa dibuatkan rute. Bila titik sekolah sudah diketahui, tambahkan ke OpenStreetMap atau pindahkan ke sekolah-tambahan.json beserta posisinya.",
+  "sekolah": [
+    {
+      "id": "npsn-20280511",
+      "nama": "MTs Al Aziziyyah",
+      "npsn": "20280511",
+      "jenjang": [
+        "smp"
+      ],
+      "alamat": "Kp. Legok Nyenang Rt.01/09"
+    },
+    {
+      "id": "npsn-20280512",
+      "nama": "MTs Al Istiqomah",
+      "npsn": "20280512",
+      "jenjang": [
+        "smp"
+      ],
+      "desa": "Caringin",
+      "alamat": "Jl. HR Edi Sukma Km 17 Kp. Caringin Rt.03/01"
+    },
+    {
+      "id": "npsn-20280513",
+      "nama": "MTs Al Muawanah",
+      "npsn": "20280513",
+      "jenjang": [
+        "smp"
+      ],
+      "alamat": "Kp. Babakan"
+    },
+    {
+      "id": "npsn-20280520",
+      "nama": "MTs Al-Khoeriyah",
+      "npsn": "20280520",
+      "jenjang": [
+        "smp"
+      ],
+      "alamat": "Jl. Snakma Km.03"
+    },
+    {
+      "id": "npsn-69983152",
+      "nama": "MTs An-Naba",
+      "npsn": "69983152",
+      "jenjang": [
+        "smp"
+      ],
+      "alamat": "Jl. Raya HE Sukma Km.14 Kp. Cukanggaleh Rt.04/05"
+    },
+    {
+      "id": "npsn-69886387",
+      "nama": "MTs Ar-Rum Al-Islamy",
+      "npsn": "69886387",
+      "jenjang": [
+        "smp"
+      ],
+      "alamat": "Kp. Loji Rt.05/01"
+    },
+    {
+      "id": "npsn-69726720",
+      "nama": "MTs Assaadatul Ula",
+      "npsn": "69726720",
+      "jenjang": [
+        "smp"
+      ],
+      "alamat": "Jl. Mayjen HE Sukma Km.11 Cikereteg Rt.02/04"
+    },
+    {
+      "id": "npsn-20280514",
+      "nama": "MTs Darul Ulum",
+      "npsn": "20280514",
+      "jenjang": [
+        "smp"
+      ],
+      "alamat": "Jl. Raya HE Sukma Km 14"
+    },
+    {
+      "id": "npsn-20280515",
+      "nama": "MTs Darussalam",
+      "npsn": "20280515",
+      "jenjang": [
+        "smp"
+      ],
+      "desa": "Caringin",
+      "alamat": "Jl. Raya Caringin Km.1 Kp. Curug Dengdeng Rt.02/03"
+    },
+    {
+      "id": "npsn-20280516",
+      "nama": "MTs Mazro Atussyibyan",
+      "npsn": "20280516",
+      "jenjang": [
+        "smp"
+      ],
+      "desa": "Muara Jaya",
+      "alamat": "Jl. Mayjen HE Sukma Km.19 Kp. Muarajaya"
+    },
+    {
+      "id": "npsn-69725392",
+      "nama": "MTs Nurbaharuddin",
+      "npsn": "69725392",
+      "jenjang": [
+        "smp"
+      ],
+      "alamat": "Kp. Bendungan Rt.02/04"
+    },
+    {
+      "id": "npsn-20280517",
+      "nama": "MTs Riyadhul Ulum",
+      "npsn": "20280517",
+      "jenjang": [
+        "smp"
+      ],
+      "alamat": "Jl. Mayjend HR Edi Sukma Km.19 Kp. Cisempur Rt.01/02"
+    },
+    {
+      "id": "npsn-20280518",
+      "nama": "MTs Sirojul Athfal II",
+      "npsn": "20280518",
+      "jenjang": [
+        "smp"
+      ],
+      "desa": "Cinagara",
+      "alamat": "Kp. Cinagara Rt.03/04"
+    },
+    {
+      "id": "npsn-20280519",
+      "nama": "MTs Sirojul Wildan",
+      "npsn": "20280519",
+      "jenjang": [
+        "smp"
+      ],
+      "alamat": "Jl. Veteran 1 Ciletuh Kp. Ciletuh Rt.02/02"
+    },
+    {
+      "id": "npsn-69886222",
+      "nama": "MTs Tarbiyatul Azhar",
+      "npsn": "69886222",
+      "jenjang": [
+        "smp"
+      ],
+      "desa": "Ciderum",
+      "alamat": "Kp. Batukembar Rt.02/03"
+    },
+    {
+      "id": "npsn-69725393",
+      "nama": "MTs Yasira",
+      "npsn": "69725393",
+      "jenjang": [
+        "smp"
+      ],
+      "desa": "Lemah Duhur",
+      "alamat": "Jl. Cimande Kp. Nanggeleng Rt.01/05"
+    }
+  ]
+}

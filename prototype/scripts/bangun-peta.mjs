@@ -411,14 +411,154 @@ for (const e of wilayahMentah.elements) {
     j: jenis,
     ...(e.tags.postal_code ? { kp: e.tags.postal_code } : {}),
     c: cincin,
+    kab: kode.split('.').slice(0, 2).join('.'),
+    kec: level === 7 ? kode.split('.').slice(0, 3).join('.') : '',
   });
+}
+// Kode pos yang salah ketik di OSM (misalnya Desa Caringin bertanda 44166, padahal Kab. Bogor 16xxx)
+// dibuang bila dua angka depannya berbeda dari kebanyakan desa lain di kabupaten yang sama.
+const awalanKab = new Map();
+for (const w of wilayah)
+  if (w.kp && w.kab) {
+    const hitung = awalanKab.get(w.kab) ?? {};
+    hitung[w.kp.slice(0, 2)] = (hitung[w.kp.slice(0, 2)] ?? 0) + 1;
+    awalanKab.set(w.kab, hitung);
+  }
+for (const w of wilayah) {
+  const hitung = awalanKab.get(w.kab);
+  if (w.kp && hitung) {
+    const terbanyak = Object.entries(hitung).sort((a, b) => b[1] - a[1])[0][0];
+    if (w.kp.slice(0, 2) !== terbanyak) {
+      // Ganti dengan kode pos yang paling banyak dipakai desa lain di kecamatan yang sama.
+      const tetangga = wilayah.filter((x) => x !== w && x.kec && x.kec === w.kec && x.kp?.startsWith(terbanyak));
+      const jumlah = {};
+      for (const x of tetangga) jumlah[x.kp] = (jumlah[x.kp] ?? 0) + 1;
+      const pengganti = Object.entries(jumlah).sort((a, b) => b[1] - a[1])[0]?.[0];
+      console.warn(
+        `  ! Kode pos ${w.kp} untuk ${w.j} ${w.n} tidak cocok dengan kabupatennya, diganti ${pengganti ?? '(kosong)'}.`,
+      );
+      if (pengganti) w.kp = pengganti;
+      else delete w.kp;
+    }
+  }
+}
+for (const w of wilayah) {
+  delete w.kab;
+  delete w.kec;
 }
 await writeFile(
   resolve(folderPeta, 'wilayah.json'),
   JSON.stringify({ atribusi: ATRIBUSI, provinsi: 'Jawa Barat', wilayah }) + '\n',
 );
 
+// ---------- Seluruh Jawa Barat: nama tempat dan batas kabupaten/kecamatan ----------
+// Hanya untuk pencarian dan alamat. Rute offline tetap dibatasi pada wilayah di pengaturan.json.
+try {
+  const jabarBatas = await baca(resolve(akar, '.cache/osm-jabar-batas.json'));
+  const jabarTempat = await baca(resolve(akar, '.cache/osm-jabar-tempat.json'));
+  const TOL_JABAR = { 5: 300, 6: 120 };
+  const batasJabar = [];
+  for (const e of jabarBatas.elements) {
+    const level = Number(e.tags.admin_level);
+    const nama = (e.tags.official_name || e.tags.name || '').trim();
+    if (!nama || !e.members) continue;
+    const jenis = level === 6 ? 'Kecamatan' : nama.startsWith('Kota') ? 'Kota' : 'Kabupaten';
+    const cincin = cincinDari(e.members).map((r) => sederhanakan(r, TOL_JABAR[level]).flat());
+    if (cincin.length)
+      batasJabar.push({ n: nama.replace(/^(Kabupaten|Kota|Kab)\s+/i, ''), l: level, j: jenis, c: cincin });
+  }
+  const dalam = (w, [lat, lon]) =>
+    w.c.some((c) => {
+      let isi = false;
+      for (let i = 0, j = c.length - 2; i < c.length; j = i, i += 2) {
+        const yi = c[i] / 1e5;
+        const xi = c[i + 1] / 1e5;
+        const yj = c[j] / 1e5;
+        const xj = c[j + 1] / 1e5;
+        if (yi > lat !== yj > lat && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) isi = !isi;
+      }
+      return isi;
+    });
+  const tempatJabar = [];
+  for (const e of jabarTempat.elements) {
+    const nama = e.tags.name?.trim();
+    if (!nama) continue;
+    const pos = [e.lat, e.lon];
+    const kec = batasJabar.find((w) => w.l === 6 && dalam(w, pos));
+    const kab = batasJabar.find((w) => w.l === 5 && dalam(w, pos));
+    const konteks = [kec && `Kec. ${kec.n}`, kab && `${kab.j === 'Kota' ? 'Kota' : 'Kab.'} ${kab.n}`]
+      .filter(Boolean)
+      .join(', ');
+    tempatJabar.push({
+      n: nama,
+      j: e.tags.place === 'city' || e.tags.place === 'town' ? 'kota' : 'desa',
+      p: [bulat(pos[0]), bulat(pos[1])],
+      ...(konteks ? { d: konteks } : {}),
+    });
+  }
+  for (const w of batasJabar) {
+    // Titik tengah kotak batas sebagai lokasi pencarian kabupaten/kecamatan.
+    let s = Infinity,
+      u = -Infinity,
+      b = Infinity,
+      t = -Infinity;
+    for (const c of w.c)
+      for (let i = 0; i < c.length; i += 2) {
+        s = Math.min(s, c[i]);
+        u = Math.max(u, c[i]);
+        b = Math.min(b, c[i + 1]);
+        t = Math.max(t, c[i + 1]);
+      }
+    tempatJabar.push({
+      n: `${w.j === 'Kota' ? 'Kota' : w.j === 'Kabupaten' ? 'Kabupaten' : 'Kecamatan'} ${w.n}`,
+      j: w.l === 6 ? 'kecamatan' : 'kabupaten',
+      p: [Math.round((s + u) / 2), Math.round((b + t) / 2)],
+    });
+  }
+  await writeFile(
+    resolve(folderPeta, 'jabar.json'),
+    JSON.stringify({ atribusi: ATRIBUSI, batas: batasJabar, tempat: tempatJabar }) + '\n',
+  );
+  console.log(`  Jawa Barat: ${batasJabar.length} batas, ${tempatJabar.length} tempat.`);
+} catch (err) {
+  console.warn('  ! Data Jawa Barat dilewati:', err.message);
+}
+
 await writeFile(resolve(folderPeta, 'tempat.json'), JSON.stringify({ atribusi: ATRIBUSI, tempat }) + '\n');
+
+// Sekolah resmi yang belum ada di OSM: posisi hanya perkiraan (tengah desa atau kecamatan), tanpa rute.
+const tengahKotak = (cincinDatar) => {
+  let s = Infinity,
+    u = -Infinity,
+    b = Infinity,
+    t = -Infinity;
+  for (const c of cincinDatar)
+    for (let i = 0; i < c.length; i += 2) {
+      s = Math.min(s, c[i]);
+      u = Math.max(u, c[i]);
+      b = Math.min(b, c[i + 1]);
+      t = Math.max(t, c[i + 1]);
+    }
+  return [Math.round((s + u) / 2) / 1e5, Math.round((b + t) / 2) / 1e5];
+};
+const belum = await baca(resolve(folderPeta, 'sekolah-belum-dipetakan.json'));
+const tengahKecamatan = tengahKotak([cincin.flat()]);
+const normalDesa = (n) => n.toLowerCase().replace(/\s+/g, '');
+for (const x of belum.sekolah) {
+  const desaW = x.desa && wilayah.find((w) => w.l === 7 && normalDesa(w.n) === normalDesa(x.desa));
+  sekolah.push({
+    id: x.id,
+    nama: x.nama,
+    jenjang: x.jenjang,
+    posisi: desaW ? tengahKotak(desaW.c) : tengahKecamatan,
+    jarakRaya: 0,
+    caringin: true,
+    belumDipetakan: true,
+    alamat: [x.alamat, x.desa && `Desa ${x.desa}`].filter(Boolean).join(', '),
+    npsn: x.npsn,
+  });
+}
+sekolah.sort((x, y) => x.nama.localeCompare(y.nama, 'id'));
 
 await writeFile(resolve(folderPeta, 'sekolah.json'), JSON.stringify({ atribusi: ATRIBUSI, sekolah }, null, 1) + '\n');
 

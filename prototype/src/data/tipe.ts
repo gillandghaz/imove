@@ -117,6 +117,10 @@ export interface Sekolah {
   caringin: boolean;
   /** Diisi bila sekolah belum ada di OpenStreetMap dan ditambahkan manual. */
   sumber?: string;
+  /** Sekolah resmi yang lokasinya belum dipetakan: posisi hanya perkiraan, tidak bisa dibuatkan rute. */
+  belumDipetakan?: boolean;
+  alamat?: string;
+  npsn?: string;
 }
 
 export interface TitikRawan {
