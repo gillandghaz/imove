@@ -14,14 +14,14 @@
 import { App } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { StatusBar, Style } from '@capacitor/status-bar';
+import { akun } from './akun/akun';
+import { FormProfil } from './akun/form-profil';
+import { LANGKAH_TUR, Tur } from './akun/tutorial';
 import { esc, ik, type NamaIkon } from './ikon';
 import * as Isi from './layar/isi';
 import { pembaruan, VERSI } from './pembaruan';
 import { LayarPeta } from './peta/layar-peta';
 import { simpanan } from './simpan';
-import dataSekolah from '@data/peta/sekolah.json';
-
-const SEKOLAH = (dataSekolah as unknown as { sekolah: { id: string; nama: string }[] }).sekolah;
 
 type Tab = 'beranda' | 'peta' | 'edukasi' | 'lainnya';
 const NAMA_TAB: Record<Tab, string> = { beranda: 'Beranda', peta: 'Peta', edukasi: 'Edukasi', lainnya: 'Lainnya' };
@@ -49,18 +49,26 @@ export class Aplikasi {
   private el: Record<string, HTMLElement> = {};
   private timerPesan = 0;
 
-  constructor(private readonly akar: HTMLElement) {
+  constructor(
+    private readonly akar: HTMLElement,
+    opsi: { baruMasuk: boolean; sudahCekPembaruan: boolean } = { baruMasuk: false, sudahCekPembaruan: false },
+  ) {
     document.documentElement.classList.add(`plat-${Capacitor.getPlatform() === 'ios' ? 'ios' : 'android'}`);
     this.terapkanTema();
     this.bangun();
     this.render(0);
     pembaruan.dengar(() => this.tampilPembaruan());
-    // Setiap kali aplikasi dibuka atau kembali ke depan: periksa versi terbaru.
-    void pembaruan.cek(true).then((ada) => {
-      if (ada) {
-        this.dialogPembaruan = true;
-        this.tampilPembaruan();
-      }
+    // Saat aplikasi dibuka, gerbang sudah memeriksa pembaruan; setelah itu diperiksa lagi setiap kembali ke depan.
+    if (!opsi.sudahCekPembaruan)
+      void pembaruan.cek(true).then((ada) => {
+        if (ada) {
+          this.dialogPembaruan = true;
+          this.tampilPembaruan();
+        }
+      });
+    if (opsi.baruMasuk) setTimeout(() => this.sapa(), 350);
+    akun.dengar(() => {
+      if (this.tab !== 'peta') this.render(0);
     });
     void App.addListener('resume', () => {
       void pembaruan.cek(true).then((ada) => {
@@ -229,9 +237,13 @@ export class Aplikasi {
         return this.buka(d['layar']!, d['id']);
       case 'rute-sekolah': {
         // Pilihan sadar pengguna dari kartu Beranda: pindah ke tab Peta dan buka rute ke sekolahnya.
-        const id = simpanan.get().sekolahKu;
         this.pilihTab('peta');
-        if (id) void this.peta?.ruteSekolah(id);
+        const peta = this.peta as unknown as { ruteKeSekolahPilihan?: () => Promise<void> } | null;
+        if (peta?.ruteKeSekolahPilihan) void peta.ruteKeSekolahPilihan();
+        else {
+          const id = simpanan.get().sekolahKu;
+          if (id) void this.peta?.ruteSekolah(id);
+        }
         return;
       }
       case 'topik':
@@ -279,6 +291,21 @@ export class Aplikasi {
       case 'hapus-foto':
         simpanan.ubah({ foto: null });
         return this.renderProfil();
+      case 'keluar-akun':
+        return void this.keluarAkun();
+      case 'kode-baru':
+        return void akun
+          .kodeBaru()
+          .then((k) => this.pesan(k ? `Kode keluarga baru: ${k}` : 'Tidak bisa membuat kode. Periksa internet.'));
+      case 'salin-kode':
+        return void this.bagikanKode();
+      case 'sapa-tur':
+        this.tutupSapa();
+        return this.mulaiTur();
+      case 'sapa-tutup':
+        this.tutupSapa();
+        if (akun.profil && !akun.profil.tutorial_selesai) void akun.simpan({ tutorial_selesai: true });
+        return;
       case 'cek-pembaruan':
         return void pembaruan.cek(false);
       case 'perbarui':
@@ -392,7 +419,7 @@ export class Aplikasi {
     const s = simpanan.get();
     switch (k.layar) {
       case 'beranda':
-        return Isi.beranda(s, SEKOLAH.find((x) => x.id === s.sekolahKu)?.nama ?? null);
+        return Isi.beranda(s, s.sekolahPilihan?.nama ?? null);
       case 'edukasi':
         return Isi.edukasi(this.topik);
       case 'video':
@@ -416,8 +443,15 @@ export class Aplikasi {
         return Isi.proyek();
       case 'kontak':
         return Isi.kontak(s);
-      case 'profil':
-        return Isi.profil(s);
+      case 'profil': {
+        const a = akun.profil;
+        return Isi.profil(
+          s,
+          a
+            ? { email: a.email, username: a.username, peran: a.peran, kode: a.kode_keluarga, sekolah: a.sekolah_nama }
+            : null,
+        );
+      }
       default:
         return '';
     }
@@ -432,6 +466,7 @@ export class Aplikasi {
       if (b.dataset['tab'] === this.tab) b.setAttribute('aria-current', 'page');
       else b.removeAttribute('aria-current');
     });
+    if (!diPeta) this.peta?.sembunyi();
     this.el.peta!.hidden = !diPeta;
     this.el.isi!.hidden = diPeta;
     this.el.bilah!.hidden = diPeta;
@@ -448,12 +483,85 @@ export class Aplikasi {
       this.el.isi!.className = `isi${arah > 0 ? ' masuk' : arah < 0 ? ' mundur' : ''}`;
       this.el.isi!.innerHTML = this.halaman(k);
       if (arah !== 0) this.el.isi!.scrollTop = 0;
+      const wadahForm = this.el.isi!.querySelector<HTMLElement>('.wadah-form-profil');
+      if (wadahForm && akun.profil)
+        new FormProfil(
+          wadahForm,
+          'ubah',
+          () => {
+            this.pesan('Profil tersimpan');
+            this.kembali();
+          },
+          (t) => this.pesan(t),
+        );
     }
     this.aturTinggiMenu();
   }
 
   private isiLembarDarurat() {
     this.el.lembar!.querySelector('.isi-lembar')!.innerHTML = Isi.lembarDarurat(simpanan.get());
+  }
+
+  // ---------- Akun: sapaan, tur, keluar ----------
+  private sapa() {
+    const p = akun.profil;
+    if (!p) return;
+    const baru = !p.tutorial_selesai;
+    const d = document.createElement('div');
+    d.className = 'dialog-sapa';
+    d.setAttribute('role', 'dialog');
+    d.setAttribute('aria-modal', 'true');
+    d.innerHTML = `<div class="kartu-sapa">
+      <div class="lambai" aria-hidden="true">👋</div>
+      <h3>Halo, ${esc(p.panggilan ?? 'Teman')}!</h3>
+      <p>${
+        baru
+          ? `Selamat datang di iMove${p.sekolah_nama ? `. Sekolahmu, <b>${esc(p.sekolah_nama)}</b>, sudah ditandai di peta` : ''}. Mau ikut tur singkat untuk mengenal tombol-tombol penting?`
+          : 'Senang bertemu lagi. Hati-hati di jalan, ya!'
+      }</p>
+      <div class="baris-tombol">${
+        baru
+          ? '<button class="tombol" data-aksi="sapa-tutup">Nanti saja</button><button class="tombol utama" data-aksi="sapa-tur">Mulai tur</button>'
+          : '<button class="tombol utama" data-aksi="sapa-tutup">Ayo berangkat</button>'
+      }</div></div>`;
+    this.el.layar!.append(d);
+    requestAnimationFrame(() => d.classList.add('tampil'));
+  }
+  private tutupSapa() {
+    const d = this.el.layar!.querySelector<HTMLElement>('.dialog-sapa');
+    if (!d) return;
+    d.classList.remove('tampil');
+    setTimeout(() => d.remove(), 220);
+  }
+  private mulaiTur() {
+    if (this.tab !== 'beranda' || this.tumpukan.beranda.length > 1) {
+      this.tumpukan.beranda.length = 1;
+      this.tab = 'beranda';
+      this.render(0);
+    }
+    new Tur(this.el.layar!, LANGKAH_TUR, (dilewati) => {
+      void akun.simpan({ tutorial_selesai: true });
+      this.pesan(dilewati ? 'Tur dilewati. Selamat memakai iMove!' : 'Selamat memakai iMove!');
+    });
+  }
+  private async keluarAkun() {
+    if (!confirm('Keluar dari akun iMove di ponsel ini?')) return;
+    await akun.keluar();
+    location.reload();
+  }
+  private async bagikanKode() {
+    const p = akun.profil;
+    if (!p) return;
+    const teks = `Hubungkan akun iMove saya: username @${p.username}, kode keluarga ${p.kode_keluarga}`;
+    try {
+      if (navigator.share) await navigator.share({ text: teks });
+      else {
+        await navigator.clipboard.writeText(teks);
+        this.pesan('Kode keluarga disalin');
+      }
+    } catch {
+      // dibatalkan pengguna
+    }
   }
 
   // ---------- Pembaruan ----------
