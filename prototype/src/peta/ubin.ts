@@ -130,6 +130,7 @@ export class JaringanJabar {
   private grafTerakhir: { kunci: string; graf: Graf } | null = null;
   private ikh: Promise<{ k: number; c: number[] }[]> | null = null;
   private dar: Promise<Daratan> | null = null;
+  private pul: Promise<number[][][]> | null = null;
 
   constructor(private readonly muat: Pemuat) {}
 
@@ -159,6 +160,15 @@ export class JaringanJabar {
         return { darat: b.darat.map((r) => mutlak(r, 0)), air: b.air.map((p) => p.map((r) => mutlak(r, 0))) };
       });
     return this.dar;
+  }
+
+  /** Pulau-pulau di luar Jawa (sangat disederhanakan): poligon berupa cincin luar lalu cincin dalam. */
+  pulau(): Promise<number[][][]> {
+    if (!this.pul)
+      this.pul = this.muat('pulau.json').then((d) =>
+        (d as { p: number[][][] }).p.map((p) => p.map((r) => mutlak(r, 0))),
+      );
+    return this.pul;
   }
 
   /** Ubin yang sudah selesai dimuat (untuk penggambaran dan nama jalan tanpa menunggu). */

@@ -34,6 +34,7 @@ import {
   type StatusNavigasi,
 } from '../peta/navigasi';
 import type { HasilRute, JenisPetunjuk } from '../peta/rute';
+import { LapisanLabel, type CalonLabel, type GayaLabel } from '../peta/label';
 import { JaringanJabar, ubinDalamKotak, type Ubin } from '../peta/ubin';
 
 const atur = pengaturanPeta as unknown as PengaturanPeta;
@@ -109,6 +110,8 @@ interface Titik {
 
 /** Kotak kira-kira Provinsi Jawa Barat, batas geser peta detail. */
 const BATAS_JABAR = L.latLngBounds([-7.9, 106.3], [-5.8, 108.9]);
+/** Batas geser peta: Indonesia dan sekitarnya, supaya pulau-pulau lain bisa dilihat. Rute tetap hanya di Jawa Barat. */
+const BATAS_PETA = L.latLngBounds([-12, 94], [8, 142]);
 
 type Mode = 'jelajah' | 'tempat' | 'arah';
 type Kolom = 'dari' | 'ke';
@@ -216,7 +219,7 @@ export function tampilPeta(wadah: HTMLElement): () => void {
 
   const elPeta = wadah.querySelector<HTMLElement>('[data-peta]')!;
   const elPanel = wadah.querySelector<HTMLElement>('[data-panel-kiri]')!;
-  const peta = L.map(elPeta, { zoomControl: false, minZoom: 8, maxZoom: 19, zoomSnap: 0.5 }).setView(
+  const peta = L.map(elPeta, { zoomControl: false, minZoom: 5, maxZoom: 19, zoomSnap: 0.5 }).setView(
     atur.pusat,
     atur.zoom,
   );
@@ -224,7 +227,7 @@ export function tampilPeta(wadah: HTMLElement): () => void {
   peta.attributionControl.addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>');
   L.control.scale({ imperial: false, position: 'bottomright' }).addTo(peta);
   const [s, b, u, t] = atur.batas;
-  peta.setMaxBounds(BATAS_JABAR);
+  peta.setMaxBounds(BATAS_PETA);
   const diWilayah = (p: LatLon) => p[0] >= s && p[0] <= u && p[1] >= b && p[1] <= t;
 
   const kanvas = L.canvas({ padding: 0.3 });
@@ -252,7 +255,10 @@ export function tampilPeta(wadah: HTMLElement): () => void {
   let tempatLokal: Tempat[] = [];
   let tempatLuar: Tempat[] = [];
   let poi: Tempat[] = [];
-  const susunIndeks = () => (indeks = bangunIndeks([...tempatLokal, ...poi, ...tempatLuar]));
+  const susunIndeks = () => {
+    indeks = bangunIndeks([...tempatLokal, ...poi, ...tempatLuar]);
+    if (dasarSiap) lapisanLabel.perbarui();
+  };
   let hasil: HasilRute | null = null;
   let lokasiSaya: LatLon | null = null;
   let diLuar = false;
@@ -404,12 +410,147 @@ export function tampilPeta(wadah: HTMLElement): () => void {
       garisJalan.push({ garis: isi, kelas, peran: 'isi' });
     }
   }
+  // ---------- Label nama (mode ringkas) ----------
+  peta.createPane('label').style.zIndex = '390';
+  /** Nama laut, pulau, dan provinsi tetangga untuk peta yang diperkecil. */
+  const LABEL_LUAS: { teks: string; posisi: LatLon; dari: number; sampai: number; laut?: boolean }[] = [
+    { teks: 'Laut Jawa', posisi: [-5.25, 108.2], dari: 5, sampai: 11, laut: true },
+    { teks: 'Samudra Hindia', posisi: [-8.6, 107.4], dari: 5, sampai: 11, laut: true },
+    { teks: 'Selat Sunda', posisi: [-6.05, 105.6], dari: 7, sampai: 11, laut: true },
+    { teks: 'Teluk Jakarta', posisi: [-5.97, 106.85], dari: 10, sampai: 13, laut: true },
+    { teks: 'Teluk Pelabuhanratu', posisi: [-7.08, 106.45], dari: 10, sampai: 13, laut: true },
+    { teks: 'Selat Karimata', posisi: [-2.2, 108.2], dari: 5, sampai: 8, laut: true },
+    { teks: 'Laut Flores', posisi: [-7.4, 120.5], dari: 5, sampai: 8, laut: true },
+    { teks: 'Laut Natuna', posisi: [3.0, 108.0], dari: 5, sampai: 8, laut: true },
+    { teks: 'Sumatra', posisi: [-2.8, 103.2], dari: 5, sampai: 8 },
+    { teks: 'Kalimantan', posisi: [-0.8, 113.6], dari: 5, sampai: 8 },
+    { teks: 'Sulawesi', posisi: [-2.3, 120.4], dari: 5, sampai: 8 },
+    { teks: 'Jawa', posisi: [-7.35, 110.3], dari: 5, sampai: 7 },
+    { teks: 'Bali', posisi: [-8.35, 115.1], dari: 6, sampai: 10 },
+    { teks: 'Lombok', posisi: [-8.6, 116.3], dari: 7, sampai: 10 },
+    { teks: 'Madura', posisi: [-7.05, 113.35], dari: 7, sampai: 10 },
+    { teks: 'Jawa Barat', posisi: [-7.0, 107.55], dari: 7, sampai: 8.5 },
+    { teks: 'Banten', posisi: [-6.45, 106.1], dari: 7, sampai: 10 },
+    { teks: 'DKI Jakarta', posisi: [-6.2, 106.83], dari: 7.5, sampai: 10 },
+    { teks: 'Jawa Tengah', posisi: [-7.25, 110.0], dari: 7, sampai: 10 },
+    { teks: 'Lampung', posisi: [-5.0, 105.2], dari: 7, sampai: 10 },
+  ];
+  /** Zoom minimum dan prioritas label per jenis tempat. */
+  const ATURAN_TEMPAT: Partial<Record<JenisTempat, { dari: number; sampai?: number; prioritas: number }>> = {
+    simpanan: { dari: 12, prioritas: 1 },
+    kota: { dari: 8.5, prioritas: 5 },
+    kabupaten: { dari: 8, sampai: 11.5, prioritas: 8 },
+    kecamatan: { dari: 11, sampai: 14.5, prioritas: 20 },
+    desa: { dari: 12.5, prioritas: 30 },
+    kampung: { dari: 14.5, prioritas: 40 },
+    perumahan: { dari: 15.5, prioritas: 45 },
+    pesantren: { dari: 15.5, prioritas: 46 },
+    sekolah: { dari: 15.5, prioritas: 50 },
+    ibadah: { dari: 16.5, prioritas: 55 },
+    kesehatan: { dari: 16, prioritas: 52 },
+    polisi: { dari: 16, prioritas: 52 },
+    pasar: { dari: 16, prioritas: 53 },
+    spbu: { dari: 16.5, prioritas: 55 },
+  };
+  /** Jalan bernama mulai tampil pada zoom ini, per kelas (raya, tol, sedang, kecil, setapak). */
+  const ZOOM_NAMA_JALAN = [13.5, 13.5, 15, 16, 17.5];
+  function gayaLabel(jenis: string): GayaLabel {
+    const g = gelap();
+    const halo = g ? '#1d2226' : '#ffffff';
+    const tinta = g ? '#e3e6e8' : '#2f3438';
+    const redup = g ? '#a9b1b7' : '#5f6368';
+    switch (jenis) {
+      case 'laut':
+        return { ukuran: 13, tebal: 500, warna: g ? '#8fb6d6' : '#4f7ea8', miring: true, spasi: 1 };
+      case 'luas':
+        return { ukuran: 14, tebal: 700, warna: redup, halo, kapital: true, spasi: 2 };
+      case 'kota':
+        return { ukuran: 14, tebal: 700, warna: tinta, halo };
+      case 'kabupaten':
+        return { ukuran: 12, tebal: 600, warna: redup, halo, kapital: true, spasi: 1 };
+      case 'kecamatan':
+        return { ukuran: 11.5, tebal: 600, warna: redup, halo, kapital: true, spasi: 0.6 };
+      case 'desa':
+        return { ukuran: 12.5, tebal: 600, warna: tinta, halo };
+      case 'kampung':
+        return { ukuran: 11.5, tebal: 500, warna: redup, halo };
+      case 'jalan':
+        return { ukuran: 11, tebal: 500, warna: g ? '#cfd4d8' : '#3c4043', halo };
+      case 'jalan-raya':
+        return { ukuran: 11.5, tebal: 600, warna: g ? '#e8dcb0' : '#5c4a10', halo };
+      case 'simpanan':
+        return { ukuran: 12, tebal: 700, warna: g ? '#f2cf6b' : '#8a6a00', halo };
+      default:
+        return { ukuran: 11, tebal: 600, warna: WARNA_POI[jenis as JenisTempat] ?? redup, halo };
+    }
+  }
+  const lapisanLabel = new LapisanLabel((area, z) => {
+    const calon: CalonLabel[] = [];
+    for (const l of LABEL_LUAS)
+      if (z >= l.dari && z < l.sampai && area.contains(l.posisi))
+        calon.push({
+          jenis: 'titik',
+          teks: l.teks,
+          posisi: l.posisi,
+          gaya: gayaLabel(l.laut ? 'laut' : 'luas'),
+          prioritas: l.laut ? 2 : 3,
+        });
+    const tambahTempat = (t: Tempat, kanan?: number) => {
+      const aturan = ATURAN_TEMPAT[t.jenis] ?? (z >= 17 ? { dari: 17, prioritas: 60 } : null);
+      if (!aturan || z < aturan.dari || (aturan.sampai && z >= aturan.sampai)) return;
+      if (!area.contains(t.posisi)) return;
+      const bertanda =
+        kanan ?? (['sekolah', 'simpanan'].includes(t.jenis) ? 13 : aturan.prioritas >= 50 ? 13 : undefined);
+      // Nama wilayah dipendekkan seperti di peta pada umumnya.
+      const teks =
+        t.jenis === 'kecamatan'
+          ? t.nama.replace(/^Kecamatan /, '')
+          : t.jenis === 'kabupaten'
+            ? t.nama.replace(/^Kabupaten /, 'Kab. ')
+            : t.nama;
+      calon.push({
+        jenis: 'titik',
+        teks,
+        posisi: t.posisi,
+        gaya: gayaLabel(t.jenis),
+        prioritas: aturan.prioritas,
+        ...(bertanda !== undefined ? { kanan: bertanda } : {}),
+      });
+    };
+    for (const t of tempatTersimpan()) tambahTempat(t);
+    for (const t of tempatLuar) tambahTempat(t);
+    for (const t of tempatLokal) if (t.jenis !== 'jalan' && (t.jenis !== 'sekolah' || z >= 15.5)) tambahTempat(t);
+    if (z >= 17 && keadaan.tampil.tempat) for (const t of poi) tambahTempat(t, 8);
+    // Nama jalan dari ubin yang terlihat.
+    if (z >= ZOOM_NAMA_JALAN[0]!)
+      for (const k of ubinDalamKotak(area.getSouth(), area.getWest(), area.getNorth(), area.getEast())) {
+        const u = jaringan.ubinSiap(k);
+        if (!u) continue;
+        for (const r of u.ruas) {
+          const kelas = r.f & 7;
+          if (!r.n || r.n === 'Jalan Raya' || z < ZOOM_NAMA_JALAN[kelas]!) continue;
+          calon.push({
+            jenis: 'garis',
+            teks: r.n,
+            garis: r.c,
+            gaya: gayaLabel(kelas <= 1 ? 'jalan-raya' : 'jalan'),
+            prioritas: 15 + kelas * 8,
+          });
+        }
+      }
+    return calon;
+  });
+
   const lapisUbin = new Map<string, L.LayerGroup>();
   const lapisZebra = new Map<string, L.LayerGroup>();
   let lapisIkhtisar: { raya: L.LayerGroup; lain: L.LayerGroup } | null = null;
   let memuatIkhtisar = false;
   let lapisDaratan: L.LayerGroup | null = null;
   let memuatDaratan = false;
+  let lapisPulau: L.LayerGroup | null = null;
+  let memuatPulau = false;
+  /** Pulau-pulau di luar Jawa hanya digambar saat peta diperkecil. */
+  const ZOOM_PULAU = 10;
   /** Mulai zoom ini peta ringkas memakai ubin berisi semua jalan; di bawahnya hanya jalan utama. */
   const ZOOM_UBIN = 13.5;
 
@@ -483,6 +624,40 @@ export function tampilPeta(wadah: HTMLElement): () => void {
       if (ringkas && !grupDasar.hasLayer(lapisDaratan)) lapisDaratan.addTo(grupDasar);
       if (!ringkas) grupDasar.removeLayer(lapisDaratan);
     }
+    if (ulang && lapisPulau) {
+      grupDasar.removeLayer(lapisPulau);
+      lapisPulau = null;
+    }
+    const pakaiPulau = ringkas && peta.getZoom() < ZOOM_PULAU;
+    if (pakaiPulau && !lapisPulau && !memuatPulau) {
+      memuatPulau = true;
+      void jaringan
+        .pulau()
+        .then((p) => {
+          memuatPulau = false;
+          lapisPulau = L.layerGroup();
+          L.polygon(
+            p.map((poli) => poli.map(titikDari)),
+            {
+              renderer: kanvasJalan.darat,
+              stroke: false,
+              fillColor: gayaJalan().darat,
+              fillOpacity: 1,
+              interactive: false,
+            },
+          ).addTo(lapisPulau);
+          gambarDasar(false);
+        })
+        .catch(() => (memuatPulau = false));
+    }
+    if (lapisPulau) {
+      if (pakaiPulau && !grupDasar.hasLayer(lapisPulau)) lapisPulau.addTo(grupDasar);
+      if (!pakaiPulau) grupDasar.removeLayer(lapisPulau);
+    }
+    // Label nama hanya di peta ringkas; peta detail sudah punya tulisan sendiri.
+    if (ringkas && !peta.hasLayer(lapisanLabel)) lapisanLabel.addTo(peta);
+    if (!ringkas && peta.hasLayer(lapisanLabel)) peta.removeLayer(lapisanLabel);
+    if (ringkas) lapisanLabel.perbarui();
     const z = peta.getZoom();
     const area = peta.getBounds().pad(0.1);
     const kunci = new Set(ubinDalamKotak(area.getSouth(), area.getWest(), area.getNorth(), area.getEast()));
@@ -537,8 +712,10 @@ export function tampilPeta(wadah: HTMLElement): () => void {
     }
     if (lapisIkhtisar) {
       const lain = pakaiIkhtisar && z >= 10;
-      if (pakaiIkhtisar && !grupDasar.hasLayer(lapisIkhtisar.raya)) lapisIkhtisar.raya.addTo(grupDasar);
-      if (!pakaiIkhtisar) grupDasar.removeLayer(lapisIkhtisar.raya);
+      // Saat seluruh Indonesia terlihat, jalan Jawa Barat hanya membuat gumpalan; disembunyikan.
+      const raya = pakaiIkhtisar && z >= 7;
+      if (raya && !grupDasar.hasLayer(lapisIkhtisar.raya)) lapisIkhtisar.raya.addTo(grupDasar);
+      if (!raya) grupDasar.removeLayer(lapisIkhtisar.raya);
       if (lain && !grupDasar.hasLayer(lapisIkhtisar.lain)) lapisIkhtisar.lain.addTo(grupDasar);
       if (!lain) grupDasar.removeLayer(lapisIkhtisar.lain);
     }
@@ -1495,7 +1672,10 @@ export function tampilPeta(wadah: HTMLElement): () => void {
     const pilihan = sekolah.find((x) => x.id === simpanan.get().sekolahKu);
     bukaArah({ dari: { nama: alamat(posisi), posisi }, ke: keadaan.ke ?? (pilihan ? keTitikSekolah(pilihan) : null) });
   });
-  const aturJarak = () => elPeta.classList.toggle('jauh', peta.getZoom() < 14.5);
+  const aturJarak = () => {
+    elPeta.classList.toggle('jauh', peta.getZoom() < 14.5);
+    elPeta.classList.toggle('sangat-jauh', peta.getZoom() < 9);
+  };
   peta.on('zoomend', () => {
     aturLebarJalan();
     aturFasilitas();

@@ -30,6 +30,10 @@
   :root[data-tema='gelap'] .peta[data-jenis-peta='detail'] .leaflet-tile-pane {
     filter: brightness(0.72) contrast(1.1) saturate(0.7);
   }
+  /* Saat peta sangat jauh, penanda sekolah dan titik rawan disembunyikan supaya tidak menggumpal. */
+  .peta.sangat-jauh .leaflet-marker-icon:has(.penanda-sekolah, .penanda-rawan, .penanda-zebra) {
+    display: none;
+  }
   .peta.pilih-titik {
     cursor: crosshair;
   }

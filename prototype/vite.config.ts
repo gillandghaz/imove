@@ -7,7 +7,7 @@ import { defineConfig } from 'vitest/config';
 
 const folderPeta = fileURLToPath(new URL('../data/peta', import.meta.url));
 /** Berkas jalan se-Jawa Barat yang dimuat aplikasi saat dibutuhkan, bukan dibundel. */
-const BERKAS_JALAN = /\/peta\/((?:ubin\/-?\d+_\d+)|ubin|utama|ikhtisar|daratan)\.json$/;
+const BERKAS_JALAN = /\/peta\/((?:ubin\/-?\d+_\d+)|ubin|utama|ikhtisar|daratan|pulau)\.json$/;
 
 function jalanJabar(): Plugin {
   let keluaran = '';
@@ -34,7 +34,7 @@ function jalanJabar(): Plugin {
       const tujuan = resolve(keluaran, 'peta');
       await mkdir(tujuan, { recursive: true });
       await cp(resolve(folderPeta, 'ubin'), resolve(tujuan, 'ubin'), { recursive: true });
-      for (const f of ['ubin.json', 'utama.json', 'ikhtisar.json', 'daratan.json'])
+      for (const f of ['ubin.json', 'utama.json', 'ikhtisar.json', 'daratan.json', 'pulau.json'])
         await cp(resolve(folderPeta, f), resolve(tujuan, f));
     },
   };
