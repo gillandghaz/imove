@@ -26,7 +26,9 @@
     "peta:jabar": "node --max-old-space-size=8192 scripts/bangun-jabar.mjs",
     "peta:pulau": "node scripts/bangun-pulau.mjs",
     "cek-data": "node scripts/cek-data.mjs",
-    "cek-privasi": "node scripts/cek-privasi.mjs"
+    "cek-privasi": "node scripts/cek-privasi.mjs",
+    "peta:ekstrak-tempat-jabar": "python scripts/ekstrak-tempat-jabar.py",
+    "peta:tempat-jabar": "node --max-old-space-size=8192 scripts/bangun-tempat-jabar.mjs"
   },
   "dependencies": {
     "@fontsource/amiri": "^6.0.0",

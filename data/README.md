@@ -25,6 +25,9 @@ mengubah isi tidak perlu menyentuh kode. Setelah mengubah, jalankan `npm run cek
 | `peta/ubin/*.json`, `peta/ubin.json`, `peta/utama.json`, `peta/ikhtisar.json` | Jalan se-Jawa Barat dalam ubin 0,05°, jalan utama untuk rute jauh, dan ikhtisar untuk peta ringkas. Hasil olahan otomatis (`npm run peta:unduh-jabar`, `peta:ekstrak-jabar`, `peta:jabar`). |
 | `peta/daratan.json` | Bentuk pulau (dari garis pantai OSM) dan danau/waduk besar untuk peta ringkas. Hasil olahan otomatis (`npm run peta:jabar`). |
 | `peta/pulau.json` | Pulau-pulau di luar Jawa (sangat disederhanakan) untuk peta yang diperkecil. Hasil olahan otomatis (`npm run peta:pulau`). |
+| `peta/tempat/*.json`, `peta/tempat-jabar.json` | Semua tempat se-Jawa Barat (sekolah, minimarket, warung, restoran, masjid, kesehatan, bank, SPBU, kantor, halte, kampung, dan lainnya) dalam ubin 0,05° dengan kunci yang sama seperti ubin jalan; aplikasi hanya memuat ubin yang terlihat. Tempat di kotak `pengaturan.json` tidak diulang (sudah ada di `poi.json` dan `sekolah.json`). Format entri: nama, indeks jenis (`jenis` di `tempat-jabar.json`), lintang×1e5 dan bujur×1e5 dikurangi pojok ubin, indeks wilayah (`w`), alamat, sumber (0 OSM, 1 Overture), id sekolah. Hasil olahan otomatis, lihat di bawah. |
+| `peta/sekolah-jabar.json` | Semua sekolah se-Jawa Barat (SD/MI, SMP/MTs, SMA/SMK/MA, SLB, TK/PAUD/RA, pesantren, perguruan tinggi) untuk mencari sekolah dari mana pun: id, nama, jenjang, posisi, kecamatan dan kabupaten/kota. Id sekolah sekitar Caringin sama dengan `sekolah.json`. Hasil olahan otomatis. |
+| `peta/tempat-penting.json` | Tempat penting se-Jawa Barat (rumah sakit, puskesmas, stasiun, terminal, pasar, mal, kantor pemerintahan, polisi, SPBU, wisata) yang bisa dicari dari mana pun. Hasil olahan otomatis. |
 | `peta/kecamatan.json` | Garis batas Kecamatan Caringin. |
 | `peta/sekolah.json` | Hasil olahan otomatis dari OSM, jangan diedit manual. Jalankan `npm run peta`. |
 
@@ -42,5 +45,17 @@ mengubah isi tidak perlu menyentuh kode. Setelah mengubah, jalankan `npm run cek
    Kotak batasnya sama dengan `batas` di `peta/pengaturan.json` (urutan di sana: selatan, barat, utara, timur).
 4. Sekolah yang belum ada atau salah letak sebaiknya diperbaiki langsung di OpenStreetMap, supaya ikut bermanfaat
    bagi orang lain, lalu unduh ulang.
+5. Tempat se-Jawa Barat (`peta/tempat/`, `sekolah-jabar.json`, `tempat-penting.json`), dari folder `prototype`:
+   ```
+   npm run peta:unduh-jabar
+   mkdir -p .cache/overture .cache/bps-batas
+   ../.venv-overture/Scripts/overturemaps download --bbox=106.3,-7.95,108.9,-5.75 -f geoparquet -t place -o .cache/overture/place-jabar.parquet
+   curl -L -o .cache/bps-batas/idn_admin_boundaries.shp.zip https://data.humdata.org/dataset/84a1d98a-790b-4d66-9d14-bbfa48500802/resource/1a450d45-ab6c-40d2-a5fe-63ef8a4ccec6/download/idn_admin_boundaries.shp.zip
+   ../.venv-overture/Scripts/pip install osmium pyshp
+   ../.venv-overture/Scripts/python scripts/ekstrak-tempat-jabar.py
+   node --max-old-space-size=8192 scripts/bangun-tempat-jabar.mjs
+   ```
+   Overture dan batas wilayah BPS (OCHA COD-AB Indonesia) boleh dilewati; tanpa keduanya hanya OpenStreetMap yang
+   dipakai dan nama kecamatan diambil dari batas OSM. Sekolah yang sama dari beberapa sumber hanya disimpan sekali.
 
-Data peta © kontributor OpenStreetMap, lisensi ODbL 1.0. Data tempat sebagian dari Overture Maps Foundation, lisensi CDLA Permissive 2.0.
+Data peta © kontributor OpenStreetMap, lisensi ODbL 1.0. Data tempat sebagian dari Overture Maps Foundation, lisensi CDLA Permissive 2.0. Nama desa/kecamatan untuk tempat se-Jawa Barat dari batas wilayah BPS (OCHA COD-AB, CC BY-IGO 3.0).

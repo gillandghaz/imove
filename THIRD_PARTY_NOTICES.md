@@ -29,6 +29,23 @@ Huruf dibundel lewat paket [Fontsource](https://fontsource.org/).
   OpenStreetMap (ODbL 1.0) dan [Overture Maps Foundation](https://overturemaps.org/) Places, rilis 2026-12-16.0, yang tersedia di bawah
   [CDLA Permissive 2.0](https://cdla.dev/permissive-2-0/). Entri dari Overture ditandai sumber 1 di berkas tersebut.
 - **Nama tempat dan batas kabupaten/kecamatan se-Jawa Barat** di `data/peta/jabar.json` juga turunan OpenStreetMap (ODbL 1.0).
+- **Tempat se-Jawa Barat** (sekolah, minimarket, warung, restoran, tempat ibadah, kesehatan, bank/ATM, SPBU, kantor
+  pemerintahan, halte, kampung, dan lainnya) di `data/peta/tempat/`, `tempat-jabar.json`, `sekolah-jabar.json`, dan
+  `tempat-penting.json` digabung dari:
+  - OpenStreetMap (ekstrak Pulau Jawa dari [Geofabrik](https://download.geofabrik.de/asia/indonesia/java.html)),
+    © kontributor OpenStreetMap, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Entri ditandai sumber 0.
+  - [Overture Maps Foundation](https://overturemaps.org/) Places, rilis 2026-12-16.0,
+    [CDLA Permissive 2.0](https://cdla.dev/permissive-2-0/). Sumber asli di dalam Overture: Meta dan Microsoft
+    (CDLA Permissive 2.0), [Foursquare Open Source Places](https://opensource.foursquare.com/os-places/)
+    ([Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)), AllThePlaces (CC0 1.0), dan mitra Overture lain
+    (CDLA Permissive 2.0). Entri ditandai sumber 1.
+  - Nama desa/kelurahan, kecamatan, dan kabupaten/kota untuk setiap tempat ditentukan dari batas wilayah
+    Badan Pusat Statistik (BPS) melalui [OCHA COD-AB Indonesia](https://data.humdata.org/dataset/cod-ab-idn),
+    [CC BY-IGO 3.0](https://creativecommons.org/licenses/by/3.0/igo/legalcode). Batasnya sendiri tidak disimpan di
+    repositori, hanya nama wilayah tiap tempat.
+
+  Karena memuat turunan OpenStreetMap, berkas gabungan ini dibagikan di bawah ODbL 1.0, dengan atribusi untuk semua
+  sumber di atas. Nomor telepon, email, dan tautan yang kadang tertulis di nama atau alamat tempat dibuang saat diolah.
 - **Pulau-pulau di luar Jawa** di `data/peta/pulau.json` diolah dari poligon daratan sederhana OpenStreetMap
   ([osmdata.openstreetmap.de](https://osmdata.openstreetmap.de/data/land-polygons.html)), ODbL 1.0.
 - **Ubin peta detail** dari [tile.openstreetmap.org](https://operations.osmfoundation.org/policies/tiles/), dimuat hanya saat online dan memakai peta Detail.

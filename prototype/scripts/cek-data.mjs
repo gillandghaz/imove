@@ -171,10 +171,84 @@ unik(belum.sekolah, 'sekolah-belum-dipetakan');
 for (const x of belum.sekolah) cek(/^[0-9]{8}$/.test(String(x.npsn)), `sekolah ${x.id}: NPSN harus 8 angka`);
 cek(jabar.batas.length > 0 && jabar.tempat.length > 0, 'jabar: batas atau tempat kosong');
 
+// Tempat se-Jawa Barat per ubin (bangun-tempat-jabar.mjs): setiap ubin di daftar ada berkasnya dengan jumlah yang
+// sama, jenis dan wilayah dalam jangkauan, posisi di dalam ubinnya, dan tanpa nomor HP di nama atau alamat.
+const [daftarTempat, sekolahJabar, penting] = await Promise.all(
+  ['peta/tempat-jabar', 'peta/sekolah-jabar', 'peta/tempat-penting'].map((n) => baca(`${n}.json`)),
+);
+const NOMOR_HP = /(?:\+62|\b0)8\d{2}[\s-]?\d{3,4}[\s-]?\d{3,5}\b/;
+const jenisTempat = daftarTempat.jenis;
+cek(
+  poi.kategori.every((k, i) => jenisTempat[i] === k),
+  'tempat-jabar: urutan jenis harus diawali kategori poi.json',
+);
+cek(jenisTempat.includes('sekolah'), 'tempat-jabar: jenis sekolah tidak ada');
+let jumlahTempat = 0;
+const idSekolahUbin = new Set();
+for (const [k, n] of Object.entries(daftarTempat.ubin)) {
+  let u;
+  try {
+    u = await baca(`peta/tempat/${k}.json`);
+  } catch {
+    cek(false, `tempat ${k}: berkas tidak ada`);
+    continue;
+  }
+  cek(u.t.length === n, `tempat ${k}: jumlah ${u.t.length}, di daftar ${n}`);
+  for (const [nama, j, la, lo, w, al, , id] of u.t) {
+    const label = `tempat ${k} "${nama}"`;
+    cek(typeof nama === 'string' && nama.length >= 3, `${label}: nama tidak layak`);
+    cek(Number.isInteger(j) && j >= 0 && j < jenisTempat.length, `${label}: jenis ${j} tidak ada`);
+    cek(
+      Number.isInteger(la) && Number.isInteger(lo) && la >= 0 && la < 5000 && lo >= 0 && lo < 5000,
+      `${label}: posisi di luar ubin`,
+    );
+    cek(Number.isInteger(w) && w >= -1 && w < u.w.length, `${label}: indeks wilayah rusak`);
+    cek(!NOMOR_HP.test(`${nama} ${al ?? ''}`), `${label}: memuat nomor HP`);
+    if (jenisTempat[j] === 'sekolah') cek(typeof id === 'string' && id.length > 0, `${label}: sekolah tanpa id`);
+    if (id) {
+      cek(!idSekolahUbin.has(id), `${label}: id sekolah ${id} dipakai lebih dari sekali`);
+      idSekolahUbin.add(id);
+    }
+    cek(
+      !diDalam([(Number(k.split('_')[0]) * 5000 + la) / 1e5, (Number(k.split('_')[1]) * 5000 + lo) / 1e5]),
+      `${label}: sekitar Caringin sudah ada di poi.json/sekolah.json`,
+    );
+  }
+  jumlahTempat += u.t.length;
+}
+cek(jumlahTempat > 0, 'tempat-jabar: tidak ada tempat');
+
+// Indeks sekolah se-Jawa Barat: id unik, jenjang dan wilayah dalam jangkauan, posisi di kotak Jawa Barat, semua
+// sekolah sekitar Caringin ada dengan id yang sama, dan setiap sekolah di ubin ada di indeks.
+const idSekolahJabar = new Set();
+const diJabar = (la, lo) => la >= -795000 && la <= -575000 && lo >= 10630000 && lo <= 10890000;
+for (const [id, nama, j, la, lo, w] of sekolahJabar.s) {
+  cek(!idSekolahJabar.has(id), `sekolah-jabar: id "${id}" dipakai lebih dari sekali`);
+  idSekolahJabar.add(id);
+  cek(
+    /^(osm-[nwr]\d+(-\d+)?|ovt-[0-9a-f]{16}|npsn-\d{8}|manual-[a-z0-9-]+)_*$/.test(id),
+    `sekolah-jabar: id "${id}" tidak dikenal`,
+  );
+  cek(typeof nama === 'string' && nama.length >= 2, `sekolah-jabar ${id}: nama kosong`);
+  cek(Number.isInteger(j) && j >= 0 && j < sekolahJabar.jenjang.length, `sekolah-jabar ${id}: jenjang rusak`);
+  cek(Number.isInteger(w) && w >= -1 && w < sekolahJabar.wilayah.length, `sekolah-jabar ${id}: wilayah rusak`);
+  cek(diJabar(la, lo), `sekolah-jabar ${id}: di luar Jawa Barat`);
+}
+for (const x of sekolah.sekolah)
+  cek(idSekolahJabar.has(x.id), `sekolah-jabar: sekolah ${x.id} dari sekolah.json tidak ada`);
+for (const id of idSekolahUbin) cek(idSekolahJabar.has(id), `tempat: sekolah ${id} tidak ada di sekolah-jabar.json`);
+cek(
+  penting.t.every(
+    ([n, j, la, lo, w]) =>
+      typeof n === 'string' && jenisTempat[j] && diJabar(la, lo) && w >= -1 && w < penting.wilayah.length,
+  ),
+  'tempat-penting: ada entri rusak',
+);
+
 if (salah.length) {
   console.error(`Data tidak valid (${salah.length}):\n  ${salah.join('\n  ')}`);
   process.exit(1);
 }
 console.log(
-  `Data valid: ${video.video.length} video, ${rambu.rambu.length} rambu, ${kuis.soal.length} soal, ${panduan.bab.length} bab, ${doa.doa.length} doa, ${sekolah.sekolah.length} sekolah, ${jumlahRuas} ruas jalan di ${daftarUbin.ubin.length} ubin, ${poi.poi.length} tempat usaha.`,
+  `Data valid: ${video.video.length} video, ${rambu.rambu.length} rambu, ${kuis.soal.length} soal, ${panduan.bab.length} bab, ${doa.doa.length} doa, ${sekolah.sekolah.length} sekolah, ${jumlahRuas} ruas jalan di ${daftarUbin.ubin.length} ubin, ${poi.poi.length} tempat usaha, ${jumlahTempat} tempat se-Jawa Barat di ${Object.keys(daftarTempat.ubin).length} ubin, ${sekolahJabar.s.length} sekolah se-Jawa Barat, ${penting.t.length} tempat penting.`,
 );
