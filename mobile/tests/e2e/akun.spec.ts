@@ -5,7 +5,7 @@ import { expect, test, type Page } from '@playwright/test';
 test.use({ storageState: { cookies: [], origins: [] } });
 
 async function siapkan(page: Page, pendaftaranDibuka: boolean) {
-  await page.route(/api\.github\.com/, (r) => r.fulfill({ status: 404, body: '{}' }));
+  await page.route(/^https:\/\/api\.github\.com\//, (r) => r.fulfill({ status: 404, body: '{}' }));
   await page.route(/\/rest\/v1\/rpc\/pendaftaran_dibuka/, (r) =>
     r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(pendaftaranDibuka) }),
   );
