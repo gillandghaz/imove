@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Mengolah data OpenStreetMap mentah di .cache/ menjadi:
-//   data/peta/jaringan.json : ruas jalan antarsimpang (untuk peta offline dan pencarian rute di aplikasi),
-//                             sungai, zebra cross, lampu lalu lintas, kantor polisi, dan batas kecamatan
+//   data/peta/kecamatan.json : garis batas kecamatan
 //   data/peta/sekolah.json  : semua sekolah bernama beserta jenjang dan jaraknya ke Jalan Raya
 // Koordinat disimpan sebagai bilangan bulat derajat × 100000 (ketelitian ±1 m) supaya berkas kecil.
 // Data OpenStreetMap © kontributor OpenStreetMap, lisensi ODbL 1.0.
@@ -116,15 +115,7 @@ for (const w of jalanOsm) {
   }
 }
 
-const sungai = jalan.elements
-  .filter((e) => e.type === 'way' && e.tags.waterway === 'river')
-  .map((w) => w.geometry.flatMap((p) => ke(p)));
-const titikNode = (syarat) => jalan.elements.filter((e) => e.type === 'node' && syarat(e.tags)).map((e) => ke(e));
-const zebra = titikNode((t) => t.highway === 'crossing');
-const lampu = titikNode((t) => t.highway === 'traffic_signals');
-const polisi = jalan.elements
-  .filter((e) => e.type === 'node' && e.tags.amenity === 'police')
-  .map((e) => ({ nama: e.tags.name ?? 'Kantor polisi', posisi: ke(e) }));
+const zebra = jalan.elements.filter((e) => e.type === 'node' && e.tags.highway === 'crossing');
 
 // ---------- Batas kecamatan: sambung potongan garis "outer" menjadi satu cincin ----------
 const potongan = batasMentah.elements[0].members.filter((m) => m.role === 'outer').map((m) => m.geometry.map(ke));
@@ -207,20 +198,9 @@ for (const t of tambahan.sekolah) {
 }
 sekolah.sort((x, y) => x.nama.localeCompare(y.nama, 'id'));
 
-await writeFile(
-  resolve(folderPeta, 'jaringan.json'),
-  JSON.stringify({
-    atribusi: ATRIBUSI,
-    kelas: KELAS,
-    simpul: simpul.length,
-    ruas,
-    sungai,
-    zebra,
-    lampu,
-    polisi,
-    batas,
-  }) + '\n',
-);
+// Jaringan jalan untuk rute dan peta ringkas kini ada di ubin se-Jawa Barat (npm run peta:jabar).
+// Di sini cukup garis batas kecamatan untuk peta.
+await writeFile(resolve(folderPeta, 'kecamatan.json'), JSON.stringify({ atribusi: ATRIBUSI, batas }) + '\n');
 // ---------- Fasilitas umum ----------
 const JENIS_FASILITAS = {
   place_of_worship: 'ibadah',

@@ -17,7 +17,7 @@ const unik = (daftar, nama) => {
   }
 };
 
-const [video, kuis, rambu, panduan, doa, darurat, tips, titik, sekolah, jaringan, atur, poi, belum, jabar] =
+const [video, kuis, rambu, panduan, doa, darurat, tips, titik, sekolah, daftarUbin, atur, poi, belum, jabar, utama] =
   await Promise.all(
     [
       'video',
@@ -29,11 +29,12 @@ const [video, kuis, rambu, panduan, doa, darurat, tips, titik, sekolah, jaringan
       'tips',
       'peta/titik',
       'peta/sekolah',
-      'peta/jaringan',
+      'peta/ubin',
       'peta/pengaturan',
       'peta/poi',
       'peta/sekolah-belum-dipetakan',
       'peta/jabar',
+      'peta/utama',
     ].map((n) => baca(`${n}.json`)),
   );
 
@@ -103,10 +104,37 @@ cek(
 );
 unik(titik.titik, 'titik');
 for (const x of titik.titik) cek(diDalam(x.posisi), `titik ${x.id}: di luar batas peta`);
-for (const r of jaringan.ruas) {
-  cek(r.a < jaringan.simpul && r.b < jaringan.simpul, 'jaringan: indeks simpang di luar jangkauan');
-  cek(r.c.length >= 4 && r.c.length % 2 === 0, 'jaringan: geometri ruas rusak');
+// Ubin jalan se-Jawa Barat: setiap ubin di daftar ada berkasnya, ruasnya utuh, dan titik awalnya di dalam ubin itu.
+let jumlahRuas = 0;
+const cekRuas = (r, nama, sumber) => {
+  cek(Number.isInteger(r[0]) && Number.isInteger(r[1]) && r[0] >= 0 && r[1] >= 0, `${sumber}: nomor simpang rusak`);
+  cek(r.length >= 8 && r.length % 2 === 0, `${sumber}: geometri ruas rusak`);
+  cek((r[2] & 7) < 5, `${sumber}: kelas jalan tidak dikenal`);
+  cek(r[3] >= -1 && r[3] < nama.length, `${sumber}: indeks nama di luar jangkauan`);
+};
+for (const k of daftarUbin.ubin) {
+  let u;
+  try {
+    u = await baca(`peta/ubin/${k}.json`);
+  } catch {
+    cek(false, `ubin ${k}: berkas tidak ada`);
+    continue;
+  }
+  const [i, j] = k.split('_').map(Number);
+  for (const r of u.r) {
+    cekRuas(r, u.n, `ubin ${k}`);
+    cek(Math.floor(r[4] / 5000) === i && Math.floor(r[5] / 5000) === j, `ubin ${k}: ruas di luar ubinnya`);
+  }
+  jumlahRuas += u.r.length;
 }
+cek(daftarUbin.ubin.length > 0, 'ubin: daftar ubin kosong');
+for (const r of utama.r) cekRuas(r, utama.n, 'utama');
+// Wilayah peta sekolah harus tercakup ubin supaya rute ke sekolah bisa dihitung.
+for (const x of sekolah.sekolah.filter((y) => y.caringin && !y.belumDipetakan))
+  cek(
+    daftarUbin.ubin.includes(`${Math.floor(x.posisi[0] / 0.05)}_${Math.floor(x.posisi[1] / 0.05)}`),
+    `sekolah ${x.id}: tidak ada ubin jalan di lokasinya`,
+  );
 
 // Tempat usaha: kategori dikenal, desa dalam jangkauan, posisi di dalam kotak peta.
 cek(Array.isArray(poi.kategori) && poi.kategori.length > 0, 'poi: daftar kategori kosong');
@@ -126,5 +154,5 @@ if (salah.length) {
   process.exit(1);
 }
 console.log(
-  `Data valid: ${video.video.length} video, ${rambu.rambu.length} rambu, ${kuis.soal.length} soal, ${panduan.bab.length} bab, ${doa.doa.length} doa, ${sekolah.sekolah.length} sekolah, ${jaringan.ruas.length} ruas jalan, ${poi.poi.length} tempat usaha.`,
+  `Data valid: ${video.video.length} video, ${rambu.rambu.length} rambu, ${kuis.soal.length} soal, ${panduan.bab.length} bab, ${doa.doa.length} doa, ${sekolah.sekolah.length} sekolah, ${jumlahRuas} ruas jalan di ${daftarUbin.ubin.length} ubin, ${poi.poi.length} tempat usaha.`,
 );
