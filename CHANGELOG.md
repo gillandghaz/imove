@@ -7,6 +7,7 @@ dan versinya mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ### Ditambahkan
 
+- Peta ringkas bergaya peta jalan: laut biru dengan bentuk pulau dari garis pantai, danau, waduk, dan sungai biru, jalan kecil putih bergaris tepi, jalan raya kuning, dan jalan tol oranye. Lebar jalan mengikuti zoom.
 - Rute untuk seluruh Jawa Barat: jalan se-provinsi dipecah menjadi ubin 0,05° yang dimuat hanya bila dibutuhkan, ditambah jaringan jalan utama untuk rute antarkota.
 - Peta selalu dibuka dalam mode Ringkas supaya ringan; saat jauh hanya jalan utama yang digambar, saat dekat hanya ubin yang terlihat.
 - Navigasi realtime: posisi GPS diikuti di peta, petunjuk belokan berikutnya dengan jarak, suara berbahasa Indonesia, layar tetap menyala, rute dihitung ulang saat keluar jalur, dan mode Simulasi untuk mencoba tanpa berjalan.

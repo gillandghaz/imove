@@ -44,10 +44,12 @@ data/peta/*.json ─────────┘      (dimuat saat halaman Peta d
      dan disederhanakan Douglas-Peucker 2 m. Jalan dibuang bila kedua ujungnya di luar kabupaten/kota Jawa Barat.
    - `utama.json`: jalan trunk sampai tertiary se-Jawa Barat; ruas yang berurutan tanpa cabang digabung.
    - `ikhtisar.json`: jalan utama yang disederhanakan 40 m, untuk peta ringkas saat jauh.
+   - `daratan.json`: bentuk pulau dari garis pantai (potongan disambung menjadi cincin, dipotong ke kotak sekitar
+     Jawa Barat) dan danau/waduk lebih dari ±300 m. Perairan yang lebih kecil ikut ubinnya.
    - `ubin.json`: daftar ubin yang ada.
 
 Berkas-berkas ini tidak dibundel: Vite menyalinnya ke `dist/peta/` dan aplikasi mengambilnya dengan `fetch` hanya bila
-dibutuhkan (`src/peta/ubin.ts`). Peta selalu dibuka dalam mode **Ringkas**: di bawah zoom 13,5 hanya `ikhtisar.json`
+dibutuhkan (`src/peta/ubin.ts`). Peta selalu dibuka dalam mode **Ringkas**, bergaya peta jalan: latar laut biru, daratan terang, jalan kecil putih bergaris tepi abu-abu, jalan raya kuning, jalan tol oranye, sungai dan danau biru. Lebar jalan mengikuti zoom, dan garis tepi semua jalan ada di lapisan kanvas tersendiri di bawah isi jalan supaya sambungan antarubin menyatu. di bawah zoom 13,5 hanya `ikhtisar.json`
 yang digambar, di atasnya hanya ubin yang terlihat. Ubin yang sudah dimuat disimpan di memori.
 
 Untuk rute, `JaringanJabar` memilih ubin:
