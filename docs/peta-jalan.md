@@ -12,7 +12,18 @@
 - [ ] Pemeriksaan teks doa oleh guru Pendidikan Agama Islam
 - [ ] Video MP4 offline untuk kelas tanpa internet
 
-## Tahap 2: aplikasi Windows
+## Tahap 2: aplikasi ponsel (Android dan iPhone)
+
+- [x] Satu kode untuk Android dan iPhone di `mobile/` (Capacitor), peta MapLibre GL yang digambar GPU
+- [x] Inti rute Rust/WebAssembly di `inti/`, hasilnya sama persis dengan versi TypeScript (uji paritas)
+- [x] Peta seperti peta pada umumnya: cari, pilih tempat, Rute dan Mulai, navigasi dengan panah dan peta mengikuti arah
+- [x] Peta Jalan dan Satelit, keduanya bisa offline
+- [x] Profil (nama dan foto), Darurat sebagai lembar di atas halaman, pemeriksaan pembaruan setiap aplikasi dibuka
+- [x] Installer APK (ditandatangani) dan IPA dibangun di GitHub Actions
+- [ ] Uji di ponsel siswa dan orang tua
+- [ ] Publikasi di Google Play dan App Store (butuh akun pengembang)
+
+## Tahap 3: aplikasi Windows
 
 - [ ] Proyek .NET 8 WPF di folder `app/` yang membaca `data/`
 - [ ] Semua halaman prototipe dalam WPF dengan token desain yang sama

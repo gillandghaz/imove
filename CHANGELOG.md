@@ -5,7 +5,16 @@ dan versinya mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Belum dirilis]
 
+## [0.1.0] - 2027-01-20
+
 ### Ditambahkan
+
+- Aplikasi ponsel iMove untuk Android dan iPhone, dengan installer APK dan IPA di setiap rilis.
+- Peta seperti peta pada umumnya: pilih tempat lalu kamera mendekat dan hanya tempat itu yang disorot, tombol Rute dan Mulai, navigasi dengan panah biru dan peta yang berputar mengikuti arah jalan.
+- Peta Jalan dan Satelit lewat tombol Lapisan, keduanya bisa dipakai offline (unduh area satelit yang terlihat).
+- Profil dengan nama dan foto, dibuka dari avatar di Beranda atau baris paling atas di Lainnya.
+- Inti rute dalam Rust (WebAssembly) yang hingga 2,7 kali lebih cepat, dengan hasil yang sama persis dengan versi sebelumnya.
+- Video keempat untuk topik Memahami Rambu.
 
 - Peta ringkas kini bisa diperkecil sampai seluruh Indonesia: Sumatra, Kalimantan, Sulawesi, Bali, Nusa Tenggara, dan pulau lain ikut tergambar.
 - Label nama di peta ringkas seperti di peta detail: laut, pulau, provinsi, kabupaten/kota, kecamatan, desa, kampung, perumahan, sekolah, toko, dan nama jalan, muncul sesuai zoom tanpa saling menumpuk.
@@ -21,6 +30,7 @@ dan versinya mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 ### Diperbaiki
 
 - Kode pos yang salah di OpenStreetMap (Desa Caringin, Desa Ciawi, Kelurahan Cisarua) diganti kode pos kecamatannya.
+- Ubin jalan tanpa zebra cross atau lampu lalu lintas tidak lagi berisi data kosong yang rusak.
 - Titik di jalan kecil yang terputus kini menempel ke jaringan jalan utama sehingga rute tetap ditemukan.
 
 ### Diubah

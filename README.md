@@ -10,19 +10,56 @@
 [![CodeQL](https://github.com/gillandghaz/imove/actions/workflows/codeql.yml/badge.svg)](https://github.com/gillandghaz/imove/actions/workflows/codeql.yml)
 [![Lisensi: GPL-3.0-or-later](https://img.shields.io/badge/lisensi-GPL--3.0--or--later-2a8a60)](LICENSE)
 
-[Coba prototipe di browser](https://gillandghaz.github.io/imove/) · [Peta jalan](docs/peta-jalan.md) · [Panduan kontribusi](CONTRIBUTING.md)
+[![Unduh untuk Android](https://img.shields.io/badge/Unduh-Android%20(APK)-2a8a60?logo=android&logoColor=white&style=for-the-badge)](https://github.com/gillandghaz/imove/releases/latest/download/iMove.apk)
+[![Unduh untuk iPhone](https://img.shields.io/badge/Unduh-iPhone%20(IPA)-172127?logo=apple&logoColor=white&style=for-the-badge)](https://github.com/gillandghaz/imove/releases/latest/download/iMove.ipa)
+
+[Cara memasang](#memasang-di-ponsel) · [Coba prototipe di browser](https://gillandghaz.github.io/imove/) · [Peta jalan](docs/peta-jalan.md) · [Panduan kontribusi](CONTRIBUTING.md)
 
 </div>
 
 ![Beranda iMove pada pagi hari](docs/gambar/beranda.png)
 
-iMove adalah aplikasi Windows untuk proyek **IB Middle Years Programme, Community Project**. Sasarannya siswa dan orang tua di
+iMove adalah aplikasi Android dan iPhone untuk proyek **IB Middle Years Programme, Community Project**. Sasarannya siswa dan orang tua di
 Caringin, Kabupaten Bogor, yang setiap hari berangkat sekolah lewat Jalan Raya Ciawi–Sukabumi yang ramai truk dan angkot.
 
 > [!NOTE]
-> Repositori ini sedang di **tahap 1: prototipe tampilan** (HTML, CSS, TypeScript). Setelah tampilan dan fitur disetujui,
-> aplikasi final dibuat dengan C# dan WPF, lengkap dengan installer, uninstaller, dan pembaruan otomatis. Lihat
-> [peta jalan](docs/peta-jalan.md).
+> Aplikasi ponsel ada di [`mobile/`](mobile/README.md): satu kode untuk Android dan iPhone (Capacitor + MapLibre GL)
+> dengan inti rute dalam Rust yang dikompilasi ke WebAssembly ([`inti/`](inti/)). Prototipe web di `prototype/` tetap
+> dipakai untuk mencoba tampilan di browser. Lihat [peta jalan](docs/peta-jalan.md).
+
+## Memasang di ponsel
+
+Installer dibangun otomatis oleh GitHub Actions dari kode di repo ini, tanpa data pribadi siapa pun. Setiap rilis
+menyertakan `SHA256SUMS.txt` untuk memeriksa keaslian berkas.
+
+### Android (8.0 ke atas)
+
+1. Buka tombol **Unduh Android** di atas dari ponsel, atau ambil `iMove.apk` di halaman
+   [rilis terbaru](https://github.com/gillandghaz/imove/releases/latest).
+2. Buka berkasnya. Bila diminta, izinkan browser atau pengelola berkas untuk **memasang aplikasi tidak dikenal**.
+3. Tekan **Pasang**. Setiap kali aplikasi dibuka, iMove memeriksa versi baru; tekan **Perbarui** untuk memasang APK
+   terbaru di atas versi lama tanpa kehilangan data.
+
+### iPhone (iOS 16 ke atas)
+
+iMove belum ada di App Store, jadi berkas `iMove.ipa` dipasang lewat *sideload* dengan Apple ID biasa (gratis):
+
+1. Pasang [AltStore](https://altstore.io/) atau [Sideloadly](https://sideloadly.io/) di komputer, lalu sambungkan iPhone.
+2. Unduh `iMove.ipa` dari [rilis terbaru](https://github.com/gillandghaz/imove/releases/latest) dan pasang lewat
+   aplikasi tersebut dengan Apple ID Anda.
+3. Di iPhone buka **Pengaturan › Umum › VPN & Manajemen Perangkat**, lalu percayai Apple ID itu. Di iOS 16 ke atas,
+   nyalakan juga **Pengaturan › Privasi & Keamanan › Mode Pengembang**.
+
+Dengan Apple ID gratis, Apple membatasi masa pakai aplikasi hasil sideload 7 hari; AltStore memperpanjangnya otomatis
+saat iPhone dan komputer berada di jaringan yang sama.
+
+### Izin yang diminta
+
+| Izin | Untuk apa |
+| --- | --- |
+| Lokasi (saat aplikasi dipakai) | Titik awal rute dan navigasi. Lokasi tidak dikirim ke mana pun. |
+| Sensor gerak / kompas | Arah panah dan peta yang berputar mengikuti arah jalan. |
+| Internet | Video YouTube, citra satelit yang belum tersimpan, dan pemeriksaan pembaruan. Peta jalan Jawa Barat tetap jalan tanpa internet. |
 
 ## Fitur
 
@@ -50,6 +87,12 @@ navigasi keyboard penuh, tema gelap, mode kurangi gerak, dan uji otomatis axe (W
   </tr>
 </table>
 
+## Membangun aplikasi ponsel
+
+Lihat [mobile/README.md](mobile/README.md). Ringkasnya: butuh Node.js 24, Rust dengan target `wasm32-unknown-unknown`,
+JDK 21 dan Android SDK untuk APK, serta Mac dengan Xcode untuk iPhone. Installer resmi dibuat oleh workflow
+[Rilis ponsel](.github/workflows/rilis-ponsel.yml) setiap ada tag `v*`.
+
 ## Menjalankan prototipe
 
 Butuh [Node.js](https://nodejs.org/) 22 atau lebih baru.
@@ -75,8 +118,10 @@ npm run dev        # buka alamat yang muncul di terminal
 ## Struktur
 
 ```
-data/          Isi aplikasi (JSON) yang dipakai bersama prototipe dan aplikasi final
+data/          Isi aplikasi (JSON) yang dipakai bersama prototipe dan aplikasi ponsel
   peta/        Pengaturan wilayah, titik rawan, jaringan jalan, dan daftar sekolah dari OSM
+mobile/        Aplikasi Android dan iPhone (Capacitor + MapLibre GL + TypeScript)
+inti/          Inti rute dalam Rust (WebAssembly): graf jalan, Dijkstra, petunjuk belokan
 prototype/     Prototipe tampilan (Vite + TypeScript tanpa framework)
   src/         Halaman, komponen, gaya (CSS berlapis), dan logika
   scripts/     Pengolah peta, validasi data, pemeriksa privasi
@@ -90,12 +135,13 @@ kode.
 ## Privasi
 
 iMove tidak punya akun dan tidak mengirim data ke server. Nama panggilan, kontak keluarga, dan kemajuan belajar hanya
-disimpan di perangkat. Video diputar dari YouTube dalam mode privasi (`youtube-nocookie.com`).
+disimpan di perangkat, termasuk foto profil dan citra satelit offline. Video diputar dari YouTube dalam mode privasi (`youtube-nocookie.com`).
 
 ## Lisensi dan atribusi
 
 Kode iMove berlisensi [GPL-3.0-or-later](LICENSE). Data peta © kontributor
-[OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL 1.0). Video adalah milik kanal pembuatnya. Daftar lengkap
+[OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL 1.0). Citra satelit: Sentinel-2 cloudless 2016 oleh
+[EOX IT Services GmbH](https://s2maps.eu) (data Copernicus Sentinel 2016 yang diolah, CC BY 4.0). Video adalah milik kanal pembuatnya. Daftar lengkap
 komponen pihak ketiga ada di [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Rute dihitung otomatis dari data OpenStreetMap, sedangkan titik rawan masih **contoh**. Keduanya perlu dicek langsung di lapangan sebelum dipakai sebagai panduan.
