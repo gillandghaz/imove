@@ -21,6 +21,9 @@
     "peta:unduh": "node scripts/unduh-peta.mjs",
     "peta": "node scripts/bangun-peta.mjs && node scripts/bangun-poi.mjs",
     "peta:poi": "node scripts/bangun-poi.mjs",
+    "peta:unduh-jabar": "node scripts/unduh-jabar.mjs",
+    "peta:ekstrak-jabar": "python scripts/ekstrak-jabar.py",
+    "peta:jabar": "node --max-old-space-size=8192 scripts/bangun-jabar.mjs",
     "cek-data": "node scripts/cek-data.mjs",
     "cek-privasi": "node scripts/cek-privasi.mjs"
   },

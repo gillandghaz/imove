@@ -6,3 +6,7 @@
 *.mp4 binary
 *.sln text eol=crlf
 *.ps1 text eol=crlf
+# Ubin jalan hasil olahan: tidak perlu diff baris demi baris
+data/peta/ubin/*.json -diff linguist-generated
+data/peta/utama.json -diff linguist-generated
+data/peta/ikhtisar.json -diff linguist-generated
