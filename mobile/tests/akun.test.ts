@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { pesanGalat } from '../src/akun/akun';
+import { galatJaringan, KODE_DITUTUP, KODE_SERVER_AKUN, PESAN_DITUTUP, pesanGalat } from '../src/akun/galat';
 import type { Profil } from '../src/akun/klien';
 import { langkahAwal, rapikanTelepon, teleponBenar, usernameBenar } from '../src/akun/form-profil';
 
@@ -50,15 +50,28 @@ describe('formulir profil', () => {
 });
 
 describe('pesan galat', () => {
-  it('pendaftaran tertutup dikenali, termasuk dari database dan Google', () => {
-    expect(pesanGalat({ message: 'PENDAFTARAN_DITUTUP' })).toMatch(/ditutup/);
-    expect(pesanGalat({ message: 'Database error saving new user' })).toMatch(/ditutup/);
+  it('pendaftaran tertutup dikenali: server akun, RPC siapkan_profil, dan Firebase', () => {
+    expect(pesanGalat({ code: KODE_DITUTUP, message: KODE_DITUTUP })).toBe(PESAN_DITUTUP);
+    expect(pesanGalat({ code: 'P0001', message: 'PENDAFTARAN_DITUTUP' })).toBe(PESAN_DITUTUP);
+    expect(pesanGalat({ code: 'auth/admin-restricted-operation', message: 'Firebase: Error' })).toBe(PESAN_DITUTUP);
   });
-  it('username dipakai, login salah, dan tanpa internet', () => {
+  it('username dipakai, login salah, email terdaftar, dan tanpa internet', () => {
     expect(
       pesanGalat({ code: '23505', message: 'duplicate key value violates unique constraint "profil_username_key"' }),
     ).toMatch(/sudah dipakai/);
-    expect(pesanGalat({ message: 'Invalid login credentials' })).toMatch(/salah/);
+    expect(pesanGalat({ code: 'auth/invalid-credential', message: 'Firebase: Error (auth/invalid-credential).' })).toBe(
+      'Email atau kata sandi salah',
+    );
+    expect(pesanGalat({ code: 'auth/email-already-in-use', message: 'Firebase: Error' })).toMatch(/sudah terdaftar/);
+    expect(pesanGalat({ code: 'auth/popup-closed-by-user', message: 'Firebase: Error' })).toMatch(/dibatalkan/);
+    expect(pesanGalat({ code: 'auth/network-request-failed', message: 'Firebase: Error' })).toMatch(/internet/);
     expect(pesanGalat(new TypeError('Failed to fetch'))).toMatch(/internet/);
+    expect(pesanGalat({ code: KODE_SERVER_AKUN, message: KODE_SERVER_AKUN })).toMatch(/Coba lagi/);
+  });
+  it('galat jaringan dibedakan dari penolakan server', () => {
+    expect(galatJaringan(new TypeError('Failed to fetch'))).toBe(true);
+    expect(galatJaringan({ code: 'auth/network-request-failed' })).toBe(true);
+    expect(galatJaringan({ code: KODE_DITUTUP, message: KODE_DITUTUP })).toBe(false);
+    expect(galatJaringan({ code: 'auth/invalid-credential', message: 'Firebase: Error' })).toBe(false);
   });
 });

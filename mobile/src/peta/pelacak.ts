@@ -4,7 +4,8 @@
 //     lalu setiap jam selama peta masih dipakai
 //   - tanpa internet atau kiriman gagal: hanya posisi TERAKHIR yang disimpan di perangkat, lalu dikirim saat
 //     internet kembali (peristiwa 'online') atau saat peta dipakai lagi
-//   - belum masuk akun: tidak ada yang dikirim atau disimpan
+//   - belum masuk akun (tidak ada pengguna Firebase dengan klaim role=authenticated): tidak ada yang dikirim atau
+//     disimpan
 // Logika penjadwalan dan antrean ada di kelas Pelacak (diuji dengan waktu tiruan); penghubung ke Supabase dan GPS
 // ada di buatPelacak().
 
@@ -174,16 +175,18 @@ export class Pelacak {
   }
 }
 
-/** Pelacak untuk aplikasi: posisi dari GPS, kiriman ke tabel `lokasi` dengan sesi Supabase yang tersimpan. */
+/**
+ * Pelacak untuk aplikasi: posisi dari GPS, kiriman ke tabel `lokasi` dengan token Firebase yang tersimpan
+ * (kolom `pengguna` diisi database dari token).
+ */
 export function buatPelacak(posisi: () => TitikLokasi | null): Pelacak {
-  const klien = () => import('../akun/klien').then((m) => m.supabase);
+  const klien = () => import('../akun/klien');
   const p = new Pelacak({
     async masuk() {
-      const { data } = await (await klien()).auth.getSession();
-      return !!data.session;
+      return (await klien()).sudahMasuk();
     },
     async kirim(t) {
-      const { error } = await (await klien()).from('lokasi').insert(t);
+      const { error } = await (await klien()).supabase.from('lokasi').insert(t);
       if (error) throw new Error(error.message);
     },
     posisi,

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1056378873518",
+    "project_id": "imove-jabar",
+    "storage_bucket": "imove-jabar.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1056378873518:android:b5268886584497e483af3f",
+        "android_client_info": {
+          "package_name": "io.github.gillandghaz.imove"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAyq9nQ-oiCUoQ0Dbwu4EOvaWKW7HutLfY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

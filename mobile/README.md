@@ -55,8 +55,14 @@ npm run ios && npx cap open ios
 
 ## Akun dan lokasi
 
-- `src/akun/gerbang.ts`: sebelum aplikasi terbuka, periksa pembaruan, lalu Masuk/Daftar (email + kata sandi atau
-  Google lewat skema URL `io.github.gillandghaz.imove://masuk`), lalu formulir profil bila belum lengkap.
+- `src/akun/gerbang.ts`: sebelum aplikasi terbuka, periksa pembaruan, lalu Masuk/Daftar lewat Firebase
+  Authentication (email + kata sandi, atau Google: di ponsel lewat `@capacitor-firebase/authentication`, di browser
+  lewat pop-up), lalu formulir profil bila belum lengkap.
+- `src/akun/akun.ts`: setelah masuk, `POST /api/akun` di imove-web memberi klaim `role=authenticated` (atau menolak
+  bila pendaftaran ditutup), lalu RPC `siapkan_profil` membuat/mengembalikan profil. Data tetap di Supabase, yang
+  menerima token Firebase (`src/akun/klien.ts`).
+- Android butuh `android/app/google-services.json` dan iPhone butuh `ios/App/App/GoogleService-Info.plist` (serta
+  skema URL `REVERSED_CLIENT_ID`) dari proyek Firebase `imove-jabar` untuk masuk dengan Google.
 - `src/akun/form-profil.ts`: profil tiga langkah (peran, data diri, sekolah); setiap langkah langsung disimpan.
 - `src/akun/tutorial.ts`: tur singkat untuk akun baru.
 - `src/peta/pelacak.ts`: kirim lokasi ke tabel `lokasi` paling sering sekali per jam saat peta dipakai; saat offline

@@ -9,6 +9,14 @@ const config: CapacitorConfig = {
   ios: { contentInset: 'never' },
   plugins: {
     StatusBar: { overlaysWebView: true, style: 'DEFAULT' },
+    // Masuk Google lewat layar bawaan ponsel; sesi Firebase dipegang SDK JavaScript (skipNativeAuth).
+    FirebaseAuthentication: { skipNativeAuth: true, providers: ['google.com'] },
+  },
+  experimental: {
+    // SDK GoogleSignIn untuk iPhone hanya disertakan lewat trait paket "Google" (perlu swift-tools 6.1).
+    ios: {
+      spm: { swiftToolsVersion: '6.1', packageTraits: { '@capacitor-firebase/authentication': ['Google'] } },
+    },
   },
 };
 

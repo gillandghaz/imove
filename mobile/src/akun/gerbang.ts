@@ -1,21 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Gerbang sebelum aplikasi terbuka:
 //   1. Periksa pembaruan (sebentar; tanpa internet langsung lanjut).
-//   2. Belum masuk: layar Masuk / Daftar (email dan kata sandi, atau akun Google).
-//      Pendaftaran bisa ditutup admin dari web; saat itu formulir Daftar hilang dan database menolak akun baru,
-//      termasuk akun Google yang belum terdaftar.
+//   2. Belum masuk: layar Masuk / Daftar (email dan kata sandi, atau akun Google) lewat Firebase Authentication.
+//      Setelah masuk, server akun iMove menyiapkan akun untuk Supabase. Pendaftaran bisa ditutup admin dari web;
+//      saat itu formulir Daftar hilang dan server menolak (dan menghapus) akun baru, termasuk akun Google yang
+//      belum terdaftar.
 //   3. Profil belum lengkap: formulir profil (dilanjutkan dari langkah yang terputus).
 // Hasilnya memberi tahu aplikasi apakah pengguna baru saja masuk (untuk sapaan dan tutorial).
 
-import { App } from '@capacitor/app';
-import { Browser } from '@capacitor/browser';
-import { Capacitor } from '@capacitor/core';
 import { esc, ik } from '../ikon';
 import { pembaruan, VERSI } from '../pembaruan';
-import { akun, pesanGalat } from './akun';
+import { akun } from './akun';
 import { FormProfil } from './form-profil';
+import { PESAN_DITUTUP, PESAN_DITUTUP_GOOGLE, pesanGalat } from './galat';
 import { supabase } from './klien';
-import { ALAMAT_KEMBALI_APLIKASI } from './konfigurasi';
 
 const LOGO = `<svg class="logo-akun" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="2" width="32" height="36" rx="11" fill="#172127"/><circle cx="20" cy="12" r="10" fill="#39a774" opacity=".28"/><circle cx="20" cy="12" r="6.5" fill="#39a774"/><rect x="16.5" y="21" width="7" height="12" rx="3.5" fill="#f3f7f5"/></svg>`;
 const LOGO_GOOGLE = `<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
@@ -91,21 +89,24 @@ export class Gerbang {
       if (!lanjut) return; // membuka pembaruan
     }
     if (akun.lewati) return this.tutup();
-    if (!this.dengarKembaliGoogle()) await this.cekSesi();
+    await this.cekSesi();
   }
 
-  private async cekSesi() {
+  /**
+   * Siapkan akun yang sedang masuk (bila ada) lalu lanjut ke profil atau aplikasi.
+   * `cara`: diisi setelah pengguna baru saja masuk, untuk pesan penolakan yang sesuai.
+   */
+  private async cekSesi(cara?: 'email' | 'google') {
     this.layarTunggu('Menyiapkan akun…');
-    const { data } = await supabase.auth.getSession();
-    if (!data.session) return this.layarMasuk();
-    const { profil, offline } = await akun.muat();
-    if (!profil) {
-      if (offline) return this.layarOffline();
-      // Sesi ada tetapi profil hilang (akun dihapus admin): keluar dan minta masuk lagi.
-      await akun.keluar();
-      return this.layarMasuk();
+    const h = await akun.muat({ baruMasuk: !!cara });
+    if (h.jenis === 'keluar') {
+      if (h.ditutup) this.pendaftaranDibuka = false;
+      await this.layarMasuk();
+      if (h.galat) this.pesan(h.ditutup && cara === 'google' ? PESAN_DITUTUP_GOOGLE : h.galat);
+      return;
     }
-    if (!profil.selesai) return this.layarProfil();
+    if (h.jenis === 'gagal') return this.layarOffline(h.offline ? null : h.galat);
+    if (!h.profil.selesai) return this.layarProfil();
     this.tutup();
   }
 
@@ -143,12 +144,14 @@ export class Gerbang {
       <p class="ket-akun"><span class="putar-kecil"></span>${esc(teks)}</p></div>`;
   }
 
-  private layarOffline() {
+  /** Akun sudah masuk tetapi belum bisa disiapkan: tanpa internet, atau server akun bermasalah (`galat`). */
+  private layarOffline(galat: string | null = null) {
     this.el.innerHTML = `<div class="kartu-gerbang tengah">${LOGO}
       <span class="ikon-kotak merah-ikon">${ik('wifi')}</span>
-      <h1>Belum ada internet</h1>
-      <p class="ket-akun">Untuk pertama kali, iMove perlu internet untuk menyiapkan akunmu. Setelah itu aplikasi tetap bisa dipakai tanpa internet.</p>
-      <button class="tombol utama lebar" data-g="ulang">${ik('ulang')} Coba lagi</button></div>`;
+      <h1>${galat ? 'Akun belum bisa disiapkan' : 'Belum ada internet'}</h1>
+      <p class="ket-akun">${galat ? esc(galat) : 'Untuk pertama kali, iMove perlu internet untuk menyiapkan akunmu. Setelah itu aplikasi tetap bisa dipakai tanpa internet.'}</p>
+      <button class="tombol utama lebar" data-g="ulang">${ik('ulang')} Coba lagi</button>
+      <button class="tautan-akun" data-g="keluar">${ik('keluar', 18)} Keluar</button></div>`;
   }
 
   private async layarMasuk(t: Tampilan = this.tampilan) {
@@ -256,36 +259,26 @@ export class Gerbang {
     tombol.innerHTML = '<span class="putar-kecil"></span> Tunggu…';
     try {
       if (jenis === 'masuk') {
-        const { error } = await supabase.auth.signInWithPassword({ email, password: v('sandi') });
-        if (error) throw error;
+        await akun.masuk(email, v('sandi'));
         this.baruMasuk = true;
-        await this.cekSesi();
+        await this.cekSesi('email');
       } else if (jenis === 'daftar') {
         const buka = await supabase.rpc('pendaftaran_dibuka');
         if (buka.data === false) {
           this.pendaftaranDibuka = false;
           return void this.layarMasuk('daftar');
         }
-        const { data, error } = await supabase.auth.signUp({ email, password: v('sandi') });
-        if (error) throw error;
-        if (!data.session) {
-          // Konfirmasi email aktif di server.
-          this.tampilan = 'masuk';
-          await this.layarMasuk('masuk');
-          this.pesan('Akun dibuat. Buka tautan konfirmasi di email kamu, lalu masuk.');
-          return;
-        }
+        await akun.daftar(email, v('sandi'));
         this.baruMasuk = true;
-        await this.cekSesi();
+        await this.cekSesi('email');
       } else {
-        const { error } = await supabase.auth.resetPasswordForEmail(email);
-        if (error) throw error;
+        await akun.lupaSandi(email);
         await this.layarMasuk('masuk');
         this.pesan('Tautan sudah dikirim bila email itu terdaftar. Periksa kotak masuk dan spam.');
       }
     } catch (e) {
       const m = pesanGalat(e);
-      if (/ditutup/.test(m)) this.pendaftaranDibuka = false;
+      if (m === PESAN_DITUTUP) this.pendaftaranDibuka = false;
       this.pesan(m);
       if (tombol.isConnected) {
         tombol.disabled = false;
@@ -298,51 +291,20 @@ export class Gerbang {
 
   // ---------- Google ----------
   private async masukGoogle() {
-    const asli = Capacitor.isNativePlatform();
-    const { data, error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: {
-        redirectTo: asli ? ALAMAT_KEMBALI_APLIKASI : location.href.split(/[?#]/)[0],
-        skipBrowserRedirect: true,
-        queryParams: { prompt: 'select_account' },
-      },
-    });
-    if (error || !data.url) return this.pesan(pesanGalat(error));
-    if (asli) await Browser.open({ url: data.url, presentationStyle: 'popover' });
-    else location.href = data.url;
-  }
-
-  /** Google mengarahkan kembali ke aplikasi (skema URL) atau ke halaman ini (browser) dengan kode atau galat. */
-  private dengarKembaliGoogle(): boolean {
-    const olah = async (alamat: string) => {
-      const u = new URL(alamat.replace(/#/, '?'));
-      const galat = u.searchParams.get('error_description') ?? u.searchParams.get('error');
-      const kode = u.searchParams.get('code');
-      if (!galat && !kode) return;
-      if (!Capacitor.isNativePlatform()) history.replaceState(null, '', location.pathname);
-      else await Browser.close().catch(() => undefined);
-      if (galat) {
-        const m = pesanGalat({ message: galat });
-        await this.layarMasuk(/ditutup/.test(m) ? 'daftar' : 'masuk');
-        return this.pesan(/ditutup/.test(m) ? 'Akun Google ini belum terdaftar, dan pendaftaran sedang ditutup.' : m);
-      }
-      this.layarTunggu('Masuk dengan Google…');
-      const { error } = await supabase.auth.exchangeCodeForSession(kode!);
-      if (error) {
-        await this.layarMasuk('masuk');
-        return this.pesan(pesanGalat(error));
-      }
-      this.baruMasuk = true;
-      await this.cekSesi();
-    };
-    if (Capacitor.isNativePlatform()) {
-      void App.addListener('appUrlOpen', ({ url }) => {
-        if (url.startsWith(ALAMAT_KEMBALI_APLIKASI)) void olah(url);
-      }).catch(() => undefined);
-      return false;
+    if (this.sibuk) return;
+    this.sibuk = true;
+    try {
+      // Dipanggil langsung dari ketukan (tanpa menunggu apa pun dulu) supaya jendela pop-up tidak diblokir browser.
+      await akun.masukGoogle();
+    } catch (e) {
+      this.sibuk = false;
+      return this.pesan(pesanGalat(e));
     }
-    if (!/[?&#](code|error)=/.test(location.href)) return false;
-    void olah(location.href);
-    return true;
+    try {
+      this.baruMasuk = true;
+      await this.cekSesi('google');
+    } finally {
+      this.sibuk = false;
+    }
   }
 }
