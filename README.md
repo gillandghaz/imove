@@ -10,10 +10,7 @@
 [![CodeQL](https://github.com/gillandghaz/imove/actions/workflows/codeql.yml/badge.svg)](https://github.com/gillandghaz/imove/actions/workflows/codeql.yml)
 [![Lisensi: GPL-3.0-or-later](https://img.shields.io/badge/lisensi-GPL--3.0--or--later-2a8a60)](LICENSE)
 
-[![Unduh untuk Android](https://img.shields.io/badge/Unduh-Android%20(APK)-2a8a60?logo=android&logoColor=white&style=for-the-badge)](https://github.com/gillandghaz/imove/releases/latest/download/iMove.apk)
-[![Unduh untuk iPhone](https://img.shields.io/badge/Unduh-iPhone%20(IPA)-172127?logo=apple&logoColor=white&style=for-the-badge)](https://github.com/gillandghaz/imove/releases/latest/download/iMove.ipa)
-
-[Cara memasang](#memasang-di-ponsel) · [Coba prototipe di browser](https://gillandghaz.github.io/imove/) · [Peta jalan](docs/peta-jalan.md) · [Panduan kontribusi](CONTRIBUTING.md)
+[Unduh](#unduh) · [Coba prototipe di browser](https://gillandghaz.github.io/imove/) · [Peta jalan](docs/peta-jalan.md) · [Panduan kontribusi](CONTRIBUTING.md)
 
 </div>
 
@@ -27,15 +24,31 @@ Caringin, Kabupaten Bogor, yang setiap hari berangkat sekolah lewat Jalan Raya C
 > dengan inti rute dalam Rust yang dikompilasi ke WebAssembly ([`inti/`](inti/)). Prototipe web di `prototype/` tetap
 > dipakai untuk mencoba tampilan di browser. Lihat [peta jalan](docs/peta-jalan.md).
 
+## Unduh
+
+[![Unduh untuk Android](https://img.shields.io/badge/Unduh-Android-2a8a60?style=for-the-badge)](https://github.com/gillandghaz/imove/releases/latest/download/iMove.apk)
+[![Unduh untuk iPhone](https://img.shields.io/badge/Unduh-iPhone-172127?style=for-the-badge)](https://github.com/gillandghaz/imove/releases/latest/download/iMove.ipa)
+[![Windows: segera hadir](https://img.shields.io/badge/Windows-segera%20hadir-9aa5a0?style=for-the-badge)](docs/peta-jalan.md#tahap-3-aplikasi-windows-dan-linux)
+[![Linux: segera hadir](https://img.shields.io/badge/Linux-segera%20hadir-9aa5a0?style=for-the-badge)](docs/peta-jalan.md#tahap-3-aplikasi-windows-dan-linux)
+
+Tombol Android dan iPhone selalu langsung mengunduh installer versi terbaru. Versi lama dan catatan perubahannya ada
+di halaman [Rilis](https://github.com/gillandghaz/imove/releases). Installer Windows dan Linux sedang disiapkan; begitu
+terbit, tombolnya ikut mengunduh langsung seperti Android dan iPhone.
+
+**Memeriksa unduhan** (tidak wajib): setiap rilis mencantumkan SHA-256 semua berkas di `SHA256SUMS.txt`.
+
+```sh
+certutil -hashfile iMove.apk SHA256   # Windows
+sha256sum iMove.apk                   # Linux dan macOS
+```
+
 ## Memasang di ponsel
 
-Installer dibangun otomatis oleh GitHub Actions dari kode di repo ini, tanpa data pribadi siapa pun. Setiap rilis
-menyertakan `SHA256SUMS.txt` untuk memeriksa keaslian berkas.
+Installer dibangun otomatis oleh GitHub Actions dari kode di repo ini, tanpa data pribadi siapa pun.
 
 ### Android (8.0 ke atas)
 
-1. Buka tombol **Unduh Android** di atas dari ponsel, atau ambil `iMove.apk` di halaman
-   [rilis terbaru](https://github.com/gillandghaz/imove/releases/latest).
+1. Tekan tombol **Unduh Android** di atas dari ponsel. Berkas `iMove.apk` versi terbaru langsung terunduh.
 2. Buka berkasnya. Bila diminta, izinkan browser atau pengelola berkas untuk **memasang aplikasi tidak dikenal**.
 3. Tekan **Pasang**. Setiap kali aplikasi dibuka, iMove memeriksa versi baru; tekan **Perbarui** untuk memasang APK
    terbaru di atas versi lama tanpa kehilangan data.
@@ -45,8 +58,8 @@ menyertakan `SHA256SUMS.txt` untuk memeriksa keaslian berkas.
 iMove belum ada di App Store, jadi berkas `iMove.ipa` dipasang lewat *sideload* dengan Apple ID biasa (gratis):
 
 1. Pasang [AltStore](https://altstore.io/) atau [Sideloadly](https://sideloadly.io/) di komputer, lalu sambungkan iPhone.
-2. Unduh `iMove.ipa` dari [rilis terbaru](https://github.com/gillandghaz/imove/releases/latest) dan pasang lewat
-   aplikasi tersebut dengan Apple ID Anda.
+2. Tekan tombol **Unduh iPhone** di atas untuk mengunduh `iMove.ipa` versi terbaru, lalu pasang lewat aplikasi
+   tersebut dengan Apple ID Anda.
 3. Di iPhone buka **Pengaturan › Umum › VPN & Manajemen Perangkat**, lalu percayai Apple ID itu. Di iOS 16 ke atas,
    nyalakan juga **Pengaturan › Privasi & Keamanan › Mode Pengembang**.
 

@@ -23,11 +23,12 @@
 - [ ] Uji di ponsel siswa dan orang tua
 - [ ] Publikasi di Google Play dan App Store (butuh akun pengembang)
 
-## Tahap 3: aplikasi Windows
+## Tahap 3: aplikasi Windows dan Linux
 
-- [ ] Proyek .NET 8 WPF di folder `app/` yang membaca `data/`
-- [ ] Semua halaman prototipe dalam WPF dengan token desain yang sama
-- [ ] Installer dan uninstaller
+- [ ] Aplikasi desktop di folder `app/` yang membaca `data/` dan memakai inti Rust yang sama (WPF hanya untuk Windows,
+      jadi teknologinya dipilih ulang supaya satu kode juga jalan di Linux)
+- [ ] Semua halaman dengan token desain yang sama
+- [ ] Installer dan uninstaller untuk Windows (`iMove-Setup.exe`) dan Linux (`imove-setup-linux-x86_64`)
 - [ ] Pembaruan otomatis tanpa menjalankan installer lagi
-- [ ] Workflow rilis Windows dengan `SHA256SUMS.txt`
+- [ ] Workflow rilis Windows dan Linux dengan `SHA256SUMS.txt`, lalu tombol Windows dan Linux di README mengunduh langsung
 - [ ] Rilis v1.0.0
