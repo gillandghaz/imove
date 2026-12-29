@@ -1,0 +1,179 @@
+{
+  "$catatan": "Bank soal Kuis Seru. Setiap putaran mengambil 10 soal acak. `benar` adalah indeks pilihan yang benar (mulai dari 0). `rambu` (opsional) menampilkan gambar rambu dari rambu.json.",
+  "jumlahPerPutaran": 10,
+  "soal": [
+    {
+      "id": "lihat-kanan",
+      "tanya": "Saat akan menyeberang, ke arah mana kamu melihat lebih dulu?",
+      "pilihan": ["Kiri", "Kanan", "Depan", "Belakang"],
+      "benar": 1,
+      "penjelasan": "Di Indonesia kendaraan melaju di lajur kiri, jadi kendaraan terdekat datang dari kananmu. Lihat kanan, kiri, lalu kanan lagi."
+    },
+    {
+      "id": "tempat-menyeberang",
+      "tanya": "Di mana tempat paling aman untuk menyeberang jalan raya?",
+      "pilihan": ["Di tikungan supaya cepat", "Di antara mobil yang parkir", "Di zebra cross atau jembatan penyeberangan", "Di mana saja asal berlari"],
+      "benar": 2,
+      "penjelasan": "Zebra cross dan jembatan penyeberangan dibuat khusus untuk pejalan kaki. Pengendara juga sudah tahu harus memberi jalan di sana."
+    },
+    {
+      "id": "lampu-kuning",
+      "tanya": "Apa arti lampu kuning pada lampu lalu lintas?",
+      "pilihan": ["Percepat kendaraan", "Bersiap berhenti atau hati-hati", "Boleh jalan terus", "Lampu sedang rusak"],
+      "benar": 1,
+      "penjelasan": "Lampu kuning berarti lampu akan segera berganti. Pengendara bersiap berhenti, bukan malah ngebut."
+    },
+    {
+      "id": "tanpa-trotoar",
+      "tanya": "Jalan tidak punya trotoar. Di sisi mana sebaiknya kamu berjalan?",
+      "pilihan": ["Tepi kanan, menghadap arus kendaraan", "Tepi kiri, membelakangi arus", "Di tengah jalan", "Bergantian kiri dan kanan"],
+      "benar": 0,
+      "penjelasan": "Dengan berjalan di tepi kanan, kamu bisa melihat kendaraan yang datang dari depan dan sempat menghindar."
+    },
+    {
+      "id": "helm-sni",
+      "tanya": "Helm seperti apa yang wajib dipakai saat dibonceng motor?",
+      "pilihan": ["Helm apa saja", "Topi tebal", "Helm SNI yang talinya dikancingkan", "Helm sepeda"],
+      "benar": 2,
+      "penjelasan": "Undang-undang mewajibkan helm berstandar SNI. Talinya harus dikancingkan supaya helm tidak lepas saat terjadi benturan."
+    },
+    {
+      "id": "penumpang-motor",
+      "tanya": "Berapa penumpang yang boleh dibonceng sepeda motor biasa?",
+      "pilihan": ["Satu orang", "Dua orang", "Tiga orang", "Sebanyak yang muat"],
+      "benar": 0,
+      "penjelasan": "Sepeda motor tanpa kereta samping hanya boleh membawa satu penumpang (UU 22/2009 Pasal 106)."
+    },
+    {
+      "id": "usia-sim",
+      "tanya": "Pada usia berapa seseorang boleh membuat SIM C untuk mengendarai motor?",
+      "pilihan": ["12 tahun", "15 tahun", "17 tahun", "21 tahun"],
+      "benar": 2,
+      "penjelasan": "Usia minimal SIM C adalah 17 tahun (UU 22/2009 Pasal 81). Pelajar SMP belum boleh mengendarai motor sendiri."
+    },
+    {
+      "id": "turun-angkot",
+      "tanya": "Kamu baru turun dari angkot dan ingin menyeberang. Apa yang paling aman?",
+      "pilihan": ["Langsung menyeberang di depan angkot", "Menyeberang di belakang angkot", "Tunggu angkot pergi, lalu menyeberang", "Berlari secepatnya"],
+      "benar": 2,
+      "penjelasan": "Angkot yang berhenti menutupi pandanganmu dan pandangan pengendara lain. Tunggu sampai angkot pergi supaya jalan terlihat jelas."
+    },
+    {
+      "id": "titik-buta",
+      "tanya": "Kapan sopir truk kemungkinan besar tidak bisa melihatmu?",
+      "pilihan": ["Saat kamu tidak bisa melihat wajah sopir di spionnya", "Saat kamu berdiri jauh di depan truk", "Saat siang hari", "Truk selalu bisa melihat semua orang"],
+      "benar": 0,
+      "penjelasan": "Kalau kamu tidak bisa melihat wajah sopir di kaca spion, berarti kamu sedang berada di titik buta truk."
+    },
+    {
+      "id": "sepeda-lajur",
+      "tanya": "Di lajur mana pesepeda sebaiknya berada?",
+      "pilihan": ["Lajur paling kanan", "Lajur paling kiri, searah arus", "Di tengah", "Melawan arus supaya terlihat"],
+      "benar": 1,
+      "penjelasan": "Pesepeda berada di lajur paling kiri dan searah arus kendaraan supaya gerakannya mudah ditebak pengendara lain."
+    },
+    {
+      "id": "hujan-sepeda",
+      "tanya": "Hujan deras saat kamu bersepeda pulang. Apa yang sebaiknya dilakukan?",
+      "pilihan": ["Bersepeda sambil memegang payung", "Ngebut supaya cepat sampai", "Pakai jas hujan terang dan kurangi kecepatan", "Melewati genangan sedalam apa pun"],
+      "benar": 2,
+      "penjelasan": "Jas hujan membuat kedua tangan tetap memegang setang. Jalan licin butuh jarak berhenti lebih jauh, jadi kurangi kecepatan."
+    },
+    {
+      "id": "hp-menyeberang",
+      "tanya": "Kenapa sebaiknya tidak memainkan HP saat menyeberang?",
+      "pilihan": ["Supaya baterai hemat", "Karena mata dan telinga tidak fokus ke jalan", "Karena dilarang guru", "Tidak masalah kalau cepat"],
+      "benar": 1,
+      "penjelasan": "Saat menatap layar, kamu tidak melihat dan sering tidak mendengar kendaraan yang mendekat."
+    },
+    {
+      "id": "berlari",
+      "tanya": "Bolehkah berlari saat menyeberang di zebra cross?",
+      "pilihan": ["Boleh, justru lebih aman", "Sebaiknya berjalan cepat, jangan berlari", "Harus berlari zig-zag", "Boleh kalau ada teman"],
+      "benar": 1,
+      "penjelasan": "Berlari membuatmu mudah tersandung, dan pengendara sulit menebak gerakanmu. Berjalan cepat sambil terus melihat kendaraan."
+    },
+    {
+      "id": "reflektor",
+      "tanya": "Pulang sekolah menjelang magrib. Apa yang membuatmu lebih mudah terlihat?",
+      "pilihan": ["Baju gelap", "Pakaian terang atau reflektor", "Berjalan di tengah jalan", "Menyalakan musik keras"],
+      "benar": 1,
+      "penjelasan": "Warna terang dan reflektor memantulkan cahaya lampu kendaraan, jadi pengendara melihatmu dari jauh."
+    },
+    {
+      "id": "korban-kecelakaan",
+      "tanya": "Kamu melihat kecelakaan. Apa yang pertama kali dilakukan?",
+      "pilihan": ["Merekam video untuk media sosial", "Memindahkan korban sendirian", "Menepi ke tempat aman dan panggil bantuan 112", "Pergi saja"],
+      "benar": 2,
+      "penjelasan": "Pastikan dirimu aman dulu, lalu panggil bantuan. Jangan memindahkan korban kecuali ada bahaya lain seperti api."
+    },
+    {
+      "id": "nomor-darurat",
+      "tanya": "Nomor apa yang bisa dihubungi untuk semua keadaan darurat?",
+      "pilihan": ["112", "123", "911", "100"],
+      "benar": 0,
+      "penjelasan": "112 adalah nomor panggilan darurat nasional. Gratis, bisa dari HP, dan akan diteruskan ke polisi, ambulans, atau pemadam."
+    },
+    {
+      "id": "rambu-anak",
+      "tanya": "Apa arti rambu ini?",
+      "rambu": "awas-anak",
+      "pilihan": ["Taman bermain", "Kawasan sekolah, banyak anak-anak", "Dilarang anak-anak lewat", "Tempat penitipan anak"],
+      "benar": 1,
+      "penjelasan": "Rambu peringatan kuning dengan gambar anak-anak berarti di depan ada kawasan sekolah. Pengendara wajib pelan."
+    },
+    {
+      "id": "rambu-stop",
+      "tanya": "Apa yang harus dilakukan pengendara saat melihat rambu ini?",
+      "rambu": "stop",
+      "pilihan": ["Memperlambat sedikit", "Berhenti sesaat, lalu jalan kalau aman", "Membunyikan klakson", "Putar balik"],
+      "benar": 1,
+      "penjelasan": "Rambu STOP mewajibkan berhenti penuh sebentar, melihat kanan-kiri, lalu melanjutkan perjalanan kalau aman."
+    },
+    {
+      "id": "rambu-masuk",
+      "tanya": "Rambu ini berarti…",
+      "rambu": "dilarang-masuk",
+      "pilihan": ["Jalan satu arah, boleh masuk", "Dilarang masuk", "Jalan ditutup untuk pejalan kaki", "Wajib berhenti"],
+      "benar": 1,
+      "penjelasan": "Cakram merah dengan garis putih berarti kendaraan dilarang masuk dari arah ini, termasuk sepeda."
+    },
+    {
+      "id": "rambu-penyeberangan",
+      "tanya": "Kamu melihat rambu ini di pinggir jalan. Artinya…",
+      "rambu": "tempat-penyeberangan",
+      "pilihan": ["Di sini ada tempat penyeberangan", "Dilarang menyeberang", "Halte bus", "Jalan khusus pejalan kaki"],
+      "benar": 0,
+      "penjelasan": "Rambu petunjuk biru ini menandai zebra cross. Menyeberanglah di sini, dan pengendara wajib memberi jalan."
+    },
+    {
+      "id": "rambu-parkir",
+      "tanya": "Penjemput boleh menunggu di dekat rambu ini?",
+      "rambu": "dilarang-parkir",
+      "pilihan": ["Boleh, asal sebentar", "Tidak, di sini dilarang parkir", "Boleh kalau mesin menyala", "Hanya untuk motor"],
+      "benar": 1,
+      "penjelasan": "Huruf P yang dicoret berarti dilarang parkir. Penjemput perlu mencari tempat yang diizinkan supaya jalan tidak macet."
+    },
+    {
+      "id": "rambu-kategori",
+      "tanya": "Rambu berbentuk lingkaran biru termasuk jenis rambu apa?",
+      "pilihan": ["Peringatan", "Larangan", "Perintah", "Petunjuk"],
+      "benar": 2,
+      "penjelasan": "Lingkaran biru adalah rambu perintah: sesuatu yang wajib dilakukan, misalnya wajib belok kiri."
+    },
+    {
+      "id": "rambu-belah-ketupat",
+      "tanya": "Rambu kuning berbentuk belah ketupat berfungsi untuk…",
+      "pilihan": ["Memperingatkan bahaya di depan", "Memberi perintah", "Menunjukkan fasilitas", "Melarang parkir"],
+      "benar": 0,
+      "penjelasan": "Rambu peringatan berbentuk belah ketupat kuning memberi tahu ada bahaya atau keadaan khusus di depan."
+    },
+    {
+      "id": "sepeda-tanjakan",
+      "tanya": "Tanjakan di depan sangat curam dan jalan ramai. Apa pilihan paling aman bagi pesepeda?",
+      "pilihan": ["Zig-zag di tengah jalan", "Turun dan tuntun sepeda di tepi jalan", "Berpegangan pada truk", "Melawan arus"],
+      "benar": 1,
+      "penjelasan": "Menuntun sepeda membuatmu lebih stabil dan terkendali. Berpegangan pada kendaraan lain dilarang dan sangat berbahaya."
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "$catatan": "Panduan lalu lintas per bab. Langkah dalam `langkah` adalah urutan yang harus dilakukan; `ingat` berisi hal penting yang tidak berurutan.",
+  "bab": [
+    {
+      "id": "berjalan",
+      "judul": "Berjalan kaki",
+      "ringkas": "Trotoar adalah tempatmu. Kalau tidak ada, pakai bahu jalan dengan hati-hati.",
+      "warna": "hijau",
+      "langkah": [
+        "Pakai trotoar kalau tersedia.",
+        "Kalau tidak ada trotoar, berjalan di tepi paling kanan jalan supaya kamu melihat kendaraan yang datang dari depan.",
+        "Berjalan beriringan satu-satu kalau jalannya sempit."
+      ],
+      "ingat": ["Jangan bercanda dorong-dorongan di pinggir jalan.", "Lepas earphone atau kecilkan suara supaya klakson tetap terdengar."],
+      "dasar": "UU No. 22 Tahun 2009 Pasal 131–132"
+    },
+    {
+      "id": "menyeberang",
+      "judul": "Menyeberang jalan",
+      "ringkas": "Pilih tempat yang tepat, pastikan jalan kosong, lalu menyeberang lurus.",
+      "warna": "hijau",
+      "langkah": [
+        "Cari zebra cross, jembatan penyeberangan, atau lampu penyeberangan terdekat.",
+        "Berhenti di tepi jalan, jangan langsung melangkah.",
+        "Lihat kanan, kiri, lalu kanan lagi. Dengarkan juga suara kendaraan.",
+        "Kalau kendaraan masih jauh atau sudah berhenti, angkat tangan dan menyeberang lurus.",
+        "Terus perhatikan kendaraan sampai kamu tiba di seberang."
+      ],
+      "ingat": ["Jangan menyeberang di tikungan atau dari balik kendaraan yang parkir.", "Jangan berlari, cukup berjalan cepat."],
+      "dasar": "UU No. 22 Tahun 2009 Pasal 132"
+    },
+    {
+      "id": "angkot",
+      "judul": "Naik angkot dan bus",
+      "ringkas": "Menunggu, naik, dan turun di tempat yang aman.",
+      "warna": "kuning",
+      "langkah": [
+        "Tunggu di halte atau tempat yang agak jauh dari badan jalan.",
+        "Beri tanda ke sopir dan tunggu angkot berhenti penuh.",
+        "Naik dan turun lewat pintu sisi kiri.",
+        "Setelah turun, tunggu angkot pergi sebelum menyeberang."
+      ],
+      "ingat": ["Jangan duduk atau berdiri di pintu yang terbuka.", "Jangan menyeberang lewat depan atau belakang angkot yang sedang berhenti."],
+      "dasar": "Etika penumpang angkutan umum"
+    },
+    {
+      "id": "sepeda",
+      "judul": "Bersepeda",
+      "ringkas": "Pakai helm, cek sepeda, dan tetap di lajur kiri.",
+      "warna": "kuning",
+      "langkah": [
+        "Cek rem, rantai, dan tekanan ban sebelum berangkat.",
+        "Pakai helm sepeda dan kancingkan talinya.",
+        "Bersepeda di lajur paling kiri, searah arus kendaraan.",
+        "Beri tanda tangan sebelum berbelok, lalu lihat ke belakang.",
+        "Di tanjakan curam atau simpang ramai, turun dan tuntun sepedamu."
+      ],
+      "ingat": ["Pasang lampu dan reflektor kalau pulang sore.", "Jangan berboncengan kalau sepedamu tidak punya tempat duduk penumpang."],
+      "dasar": "UU No. 22 Tahun 2009 Pasal 122"
+    },
+    {
+      "id": "bonceng",
+      "judul": "Dibonceng motor",
+      "ringkas": "Kamu penumpang, tetapi keselamatanmu juga tanggung jawabmu.",
+      "warna": "merah",
+      "langkah": [
+        "Pakai helm SNI yang ukurannya pas, lalu kancingkan talinya.",
+        "Duduk menghadap ke depan dan pegang pinggang pengendara atau pegangan motor.",
+        "Letakkan kaki di pijakan, jauh dari knalpot dan rantai.",
+        "Turun setelah motor berhenti penuh, dari sisi kiri."
+      ],
+      "ingat": ["Satu motor hanya untuk pengemudi dan satu penumpang.", "SIM C baru boleh dibuat pada usia 17 tahun. Pelajar SMP belum boleh mengendarai motor sendiri."],
+      "dasar": "UU No. 22 Tahun 2009 Pasal 77, 81, dan 106"
+    },
+    {
+      "id": "hujan",
+      "judul": "Saat hujan dan kabut",
+      "ringkas": "Bogor sering hujan. Jalan licin dan jarak pandang pendek.",
+      "warna": "kuning",
+      "langkah": [
+        "Pakai jas hujan berwarna terang, jangan memakai payung sambil bersepeda.",
+        "Hindari genangan karena bisa menutupi lubang jalan.",
+        "Berjalan atau bersepeda lebih pelan, dan beri jarak lebih jauh dari kendaraan.",
+        "Kalau hujan sangat deras atau ada petir, berteduh di tempat aman dan tunggu reda."
+      ],
+      "ingat": ["Jangan berteduh di bawah pohon besar atau di kolong jembatan yang dilewati air.", "Kabut pagi membuat kamu sulit terlihat. Pakai warna terang."],
+      "dasar": "Imbauan keselamatan musim hujan"
+    },
+    {
+      "id": "truk",
+      "judul": "Di dekat truk dan bus",
+      "ringkas": "Jalan Raya Ciawi–Sukabumi banyak dilewati truk besar.",
+      "warna": "merah",
+      "langkah": [
+        "Jaga jarak dari truk yang sedang berhenti, mundur, atau berbelok.",
+        "Jangan berjalan atau bersepeda tepat di samping truk.",
+        "Kalau ingin menyeberang di depan truk yang berhenti, pastikan sopir melihatmu dulu."
+      ],
+      "ingat": ["Truk punya titik buta di depan, di samping kiri, dan di belakang.", "Truk butuh jarak jauh untuk berhenti, terutama di turunan."],
+      "dasar": "Imbauan keselamatan kendaraan besar"
+    }
+  ]
+}

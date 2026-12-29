@@ -1,0 +1,31 @@
+{
+  "$catatan": "Kamus rambu. Bentuk dan warna mengikuti Peraturan Menteri Perhubungan No. PM 13 Tahun 2014. Gambar `simbol` digambar oleh prototype/src/rambu/gambar.ts.",
+  "kategori": [
+    { "id": "peringatan", "nama": "Peringatan", "bentuk": "Belah ketupat kuning", "arti": "Memberi tahu ada bahaya atau keadaan khusus di depan." },
+    { "id": "larangan", "nama": "Larangan", "bentuk": "Lingkaran putih berbingkai merah", "arti": "Melarang sesuatu yang tidak boleh dilakukan." },
+    { "id": "perintah", "nama": "Perintah", "bentuk": "Lingkaran biru", "arti": "Mewajibkan sesuatu yang harus dilakukan." },
+    { "id": "petunjuk", "nama": "Petunjuk", "bentuk": "Persegi biru", "arti": "Memberi informasi tempat atau fasilitas." }
+  ],
+  "rambu": [
+    { "id": "awas-penyeberang", "kategori": "peringatan", "simbol": "pejalan", "nama": "Banyak penyeberang jalan", "arti": "Di depan ada tempat orang sering menyeberang.", "sikap": "Pengendara memperlambat laju. Pejalan kaki tetap memakai zebra cross." },
+    { "id": "awas-anak", "kategori": "peringatan", "simbol": "anak", "nama": "Kawasan sekolah", "arti": "Di depan banyak anak-anak, biasanya dekat sekolah.", "sikap": "Kendaraan berjalan pelan. Siswa tidak bermain di pinggir jalan." },
+    { "id": "awas-lampu", "kategori": "peringatan", "simbol": "lampu", "nama": "Ada lampu lalu lintas", "arti": "Di depan ada simpang dengan lampu lalu lintas.", "sikap": "Bersiap berhenti kalau lampu berubah kuning atau merah." },
+    { "id": "awas-simpang", "kategori": "peringatan", "simbol": "simpang", "nama": "Simpang empat", "arti": "Di depan ada persimpangan empat.", "sikap": "Kurangi kecepatan dan lihat kendaraan dari segala arah." },
+    { "id": "awas-tikungan", "kategori": "peringatan", "simbol": "tikungan", "nama": "Tikungan ke kanan", "arti": "Jalan di depan berbelok tajam ke kanan.", "sikap": "Jangan menyeberang di tikungan karena pengendara sulit melihatmu." },
+    { "id": "awas-turunan", "kategori": "peringatan", "simbol": "turunan", "nama": "Turunan curam", "arti": "Jalan di depan menurun tajam.", "sikap": "Pesepeda mengerem pelan-pelan sejak awal. Kalau terlalu curam, tuntun sepeda." },
+    { "id": "awas-sepeda", "kategori": "peringatan", "simbol": "sepeda", "nama": "Banyak pesepeda", "arti": "Di depan banyak orang bersepeda.", "sikap": "Kendaraan bermotor memberi jarak aman saat menyalip pesepeda." },
+    { "id": "stop", "kategori": "larangan", "simbol": "stop", "bentuk": "segi-delapan", "nama": "Berhenti sesaat", "arti": "Wajib berhenti sebentar sebelum melanjutkan perjalanan.", "sikap": "Berhenti penuh, lihat kanan dan kiri, lalu jalan kalau sudah aman." },
+    { "id": "dilarang-masuk", "kategori": "larangan", "simbol": "masuk", "bentuk": "cakram-merah", "nama": "Dilarang masuk", "arti": "Kendaraan tidak boleh masuk dari arah ini.", "sikap": "Pesepeda juga tidak boleh masuk. Cari jalan lain." },
+    { "id": "dilarang-parkir", "kategori": "larangan", "simbol": "parkir", "nama": "Dilarang parkir", "arti": "Kendaraan tidak boleh diparkir di sini.", "sikap": "Penjemput jangan parkir menunggu di sini. Cari tempat yang diizinkan." },
+    { "id": "dilarang-berhenti", "kategori": "larangan", "simbol": "berhenti", "nama": "Dilarang berhenti", "arti": "Kendaraan tidak boleh berhenti, walau sebentar.", "sikap": "Jangan minta diturunkan atau dijemput di dekat rambu ini." },
+    { "id": "batas-40", "kategori": "larangan", "simbol": "batas-40", "nama": "Batas kecepatan 40 km/jam", "arti": "Kendaraan tidak boleh melaju lebih dari 40 km per jam.", "sikap": "Kecepatan aman di kawasan ramai seperti dekat sekolah dan pasar." },
+    { "id": "dilarang-belok-kanan", "kategori": "larangan", "simbol": "belok-kanan", "nama": "Dilarang belok kanan", "arti": "Kendaraan tidak boleh berbelok ke kanan di simpang ini.", "sikap": "Ikuti arah lain yang diizinkan." },
+    { "id": "wajib-kiri", "kategori": "perintah", "simbol": "panah-kiri", "nama": "Wajib belok kiri", "arti": "Semua kendaraan harus berbelok ke kiri.", "sikap": "Pesepeda juga mengikuti arah ini." },
+    { "id": "jalur-sepeda", "kategori": "perintah", "simbol": "sepeda", "nama": "Jalur khusus sepeda", "arti": "Jalur ini hanya untuk sepeda.", "sikap": "Pesepeda wajib memakai jalur ini kalau tersedia." },
+    { "id": "jalur-pejalan", "kategori": "perintah", "simbol": "pejalan", "nama": "Jalur pejalan kaki", "arti": "Jalur ini hanya untuk pejalan kaki.", "sikap": "Motor dan sepeda tidak boleh naik ke jalur ini." },
+    { "id": "tempat-penyeberangan", "kategori": "petunjuk", "simbol": "penyeberangan", "nama": "Tempat penyeberangan", "arti": "Di sini ada zebra cross untuk menyeberang.", "sikap": "Menyeberang di sini. Pengendara wajib memberi jalan." },
+    { "id": "halte", "kategori": "petunjuk", "simbol": "bus", "nama": "Halte bus", "arti": "Tempat menunggu dan naik-turun bus atau angkot.", "sikap": "Tunggu di halte, jangan di badan jalan." },
+    { "id": "rumah-sakit", "kategori": "petunjuk", "simbol": "rumah-sakit", "nama": "Rumah sakit", "arti": "Di dekat sini ada rumah sakit.", "sikap": "Jangan membunyikan klakson. Beri jalan untuk ambulans." },
+    { "id": "masjid", "kategori": "petunjuk", "simbol": "masjid", "nama": "Tempat ibadah", "arti": "Di dekat sini ada masjid atau tempat ibadah.", "sikap": "Hati-hati, biasanya ramai orang menyeberang saat waktu salat." }
+  ]
+}

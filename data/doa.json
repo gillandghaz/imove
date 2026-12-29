@@ -1,0 +1,41 @@
+{
+  "$catatan": "Teks doa perjalanan. Mohon dicek ulang oleh guru Pendidikan Agama Islam sebelum dipakai.",
+  "doa": [
+    {
+      "id": "keluar-rumah",
+      "judul": "Doa keluar rumah",
+      "kapan": "Saat melangkah keluar pintu rumah",
+      "arab": "بِسْمِ اللهِ تَوَكَّلْتُ عَلَى اللهِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ",
+      "latin": "Bismillāhi tawakkaltu ‘alallāh, lā ḥaula wa lā quwwata illā billāh.",
+      "arti": "Dengan nama Allah, aku bertawakal kepada Allah. Tiada daya dan kekuatan kecuali dengan pertolongan Allah.",
+      "sumber": "HR. Abu Dawud dan At-Tirmidzi"
+    },
+    {
+      "id": "naik-kendaraan",
+      "judul": "Doa naik kendaraan",
+      "kapan": "Setelah duduk di kendaraan, sebelum berangkat",
+      "arab": "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هٰذَا وَمَا كُنَّا لَهُ مُقْرِنِيْنَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُوْنَ",
+      "latin": "Subḥānalladzī sakhkhara lanā hādzā wa mā kunnā lahū muqrinīn, wa innā ilā rabbinā lamunqalibūn.",
+      "arti": "Mahasuci Allah yang telah menundukkan semua ini bagi kami, padahal kami sebelumnya tidak mampu menguasainya, dan sesungguhnya kami akan kembali kepada Tuhan kami.",
+      "sumber": "QS. Az-Zukhruf: 13–14"
+    },
+    {
+      "id": "singgah",
+      "judul": "Doa singgah di suatu tempat",
+      "kapan": "Saat tiba atau berhenti di tempat tujuan",
+      "arab": "أَعُوْذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+      "latin": "A‘ūdzu bikalimātillāhit-tāmmāti min syarri mā khalaq.",
+      "arti": "Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari kejahatan makhluk yang Dia ciptakan.",
+      "sumber": "HR. Muslim"
+    },
+    {
+      "id": "pulang",
+      "judul": "Doa pulang dari perjalanan",
+      "kapan": "Saat perjalanan pulang hampir sampai",
+      "arab": "آيِبُوْنَ تَائِبُوْنَ عَابِدُوْنَ لِرَبِّنَا حَامِدُوْنَ",
+      "latin": "Āyibūna tā’ibūna ‘ābidūna li rabbinā ḥāmidūn.",
+      "arti": "Kami kembali, bertaubat, beribadah, dan kepada Tuhan kami, kami memuji.",
+      "sumber": "HR. Muslim"
+    }
+  ]
+}

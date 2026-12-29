@@ -1,0 +1,15 @@
+{
+  "$catatan": "Pengingat keselamatan. Satu tips tampil per hari, bergiliran.",
+  "tips": [
+    { "judul": "Lihat kanan dulu", "isi": "Di Indonesia kendaraan melaju di lajur kiri, jadi kendaraan terdekat datang dari kanan. Lihat kanan, kiri, lalu kanan lagi." },
+    { "judul": "Hujan di Bogor datang cepat", "isi": "Bawa jas hujan berwarna terang. Pengendara lebih mudah melihatmu, dan jalan licin butuh jarak berhenti lebih jauh." },
+    { "judul": "Truk punya titik buta", "isi": "Kalau kamu tidak bisa melihat wajah sopir di kaca spionnya, sopir juga tidak bisa melihatmu. Jaga jarak dari truk." },
+    { "judul": "Helm harus terkunci", "isi": "Helm yang talinya tidak dikancingkan bisa terlepas saat jatuh. Pastikan tali pas di bawah dagu." },
+    { "judul": "Turun angkot dari kiri", "isi": "Tunggu angkot berhenti penuh, turun di sisi kiri, lalu tunggu angkot pergi sebelum menyeberang." },
+    { "judul": "Simpan HP saat menyeberang", "isi": "Menatap layar membuatmu tidak melihat dan tidak mendengar kendaraan yang datang." },
+    { "judul": "Satu motor, maksimal dua orang", "isi": "Pengemudi dan satu penumpang. Bonceng tiga melanggar aturan dan membuat motor sulit dikendalikan." },
+    { "judul": "Sore hari, pakai warna terang", "isi": "Menjelang magrib cahaya meredup. Pakaian terang atau reflektor di tas membuatmu lebih terlihat." },
+    { "judul": "Jangan berlari di zebra cross", "isi": "Berjalan cepat boleh, berlari jangan. Kamu bisa tersandung dan pengendara sulit menebak gerakanmu." },
+    { "judul": "Rem sepeda dicek tiap pagi", "isi": "Tekan kedua tuas rem sebelum berangkat. Jalan di Caringin banyak turunan." }
+  ]
+}

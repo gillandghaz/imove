@@ -1,0 +1,17 @@
+{
+  "$catatan": "Informasi Community Project. Ubah teks ini sesuai proyekmu.",
+  "judul": "iMove: berangkat dan pulang sekolah dengan aman",
+  "program": "IB Middle Years Programme, Community Project",
+  "masalah": "Banyak siswa di Caringin berjalan kaki, bersepeda, atau dibonceng motor melewati Jalan Raya Ciawi–Sukabumi yang ramai truk dan angkot. Tidak semua siswa tahu rute yang lebih aman atau cara menyeberang yang benar.",
+  "tujuan": [
+    "Membantu siswa mengenali rute yang lebih aman ke sekolah.",
+    "Mengenalkan rambu dan aturan lalu lintas lewat cara yang menyenangkan.",
+    "Mengajak orang tua ikut memantau keselamatan anak di perjalanan."
+  ],
+  "caraPakai": [
+    { "judul": "Mulai dari Beranda", "isi": "Lihat pengingat hari ini dan buka menu Panduan, Kamus Rambu, Kuis, atau Doa Perjalanan." },
+    { "judul": "Cek Peta Aman", "isi": "Pilih Pejalan Kaki atau Pesepeda, lalu ikuti jalur hijau. Ikon merah dan kuning menandai titik yang perlu diwaspadai." },
+    { "judul": "Tonton dan uji diri", "isi": "Tonton video di Edukasi, lalu coba Kuis Seru untuk melihat seberapa paham kamu." },
+    { "judul": "Simpan kontak darurat", "isi": "Tekan tombol Darurat kapan saja untuk melihat nomor penting dan langkah saat melihat kecelakaan." }
+  ]
+}

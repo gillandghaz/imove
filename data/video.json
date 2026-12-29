@@ -1,0 +1,27 @@
+{
+  "$catatan": "Daftar video edukasi. `sumber.jenis` bisa `youtube` (butuh internet) atau `berkas` (file MP4 di folder video/, jalan offline). Hak cipta video milik masing-masing kanal.",
+  "topik": [
+    { "id": "menyeberang", "nama": "Cara Menyeberang", "warna": "hijau" },
+    { "id": "rambu", "nama": "Memahami Rambu", "warna": "biru" },
+    { "id": "etika", "nama": "Etika Berkendara", "warna": "kuning" },
+    { "id": "sepeda", "nama": "Bersepeda & Helm", "warna": "merah" }
+  ],
+  "unggulan": "nEKIe4niTrs",
+  "video": [
+    { "id": "nEKIe4niTrs", "topik": "menyeberang", "judul": "Tips menyeberang jalan dengan 4T", "kanal": "Divisi Humas Polri", "durasi": 106, "sumber": { "jenis": "youtube", "id": "nEKIe4niTrs" } },
+    { "id": "o0lC8cVYuDY", "topik": "menyeberang", "judul": "Petualangan Olla Ello: hati-hati dalam menyeberang", "kanal": "Toyota Indonesia", "durasi": 317, "sumber": { "jenis": "youtube", "id": "o0lC8cVYuDY" } },
+    { "id": "T3f7N109ZN0", "topik": "menyeberang", "judul": "Tetap aman di trotoar dan saat menyeberang", "kanal": "Moe & Friends", "durasi": 241, "sumber": { "jenis": "youtube", "id": "T3f7N109ZN0" } },
+    { "id": "quPlEv0IlIo", "topik": "menyeberang", "judul": "Berhenti, lihat, dengarkan, pikirkan", "kanal": "Ozzie", "durasi": 373, "sumber": { "jenis": "youtube", "id": "quPlEv0IlIo" } },
+    { "id": "azaTGeAUNio", "topik": "rambu", "judul": "Mengenal rambu-rambu di jalan raya", "kanal": "Puri Animation", "durasi": 372, "sumber": { "jenis": "youtube", "id": "azaTGeAUNio" } },
+    { "id": "6gRqhUH7IPI", "topik": "rambu", "judul": "Belajar mengenal rambu lalu lintas", "kanal": "Anak Cerdas Indonesia", "durasi": 250, "sumber": { "jenis": "youtube", "id": "6gRqhUH7IPI" } },
+    { "id": "JeW3DSaVbYo", "topik": "rambu", "judul": "Animasi peraturan lalu lintas", "kanal": "cbrstudio", "durasi": 232, "sumber": { "jenis": "youtube", "id": "JeW3DSaVbYo" } },
+    { "id": "d5bfPybRVtQ", "topik": "etika", "judul": "Bahaya berkendara tanpa aturan", "kanal": "Polantas Surabaya", "durasi": 456, "sumber": { "jenis": "youtube", "id": "d5bfPybRVtQ" } },
+    { "id": "8GulAAvHgGQ", "topik": "etika", "judul": "Tata tertib berlalu lintas", "kanal": "Almahyra Kids", "durasi": 359, "sumber": { "jenis": "youtube", "id": "8GulAAvHgGQ" } },
+    { "id": "KH2YUSa9fxM", "topik": "etika", "judul": "Etika berkendara di jalan", "kanal": "SwallowBudug", "durasi": 120, "sumber": { "jenis": "youtube", "id": "KH2YUSa9fxM" } },
+    { "id": "-Tn_EyD4zEk", "topik": "etika", "judul": "Pak Pol Story: tata tertib berkendara", "kanal": "Dreamlight Creative School", "durasi": 137, "sumber": { "jenis": "youtube", "id": "-Tn_EyD4zEk" } },
+    { "id": "dkoVxBnnGko", "topik": "sepeda", "judul": "Perjalanan sepeda yang lebih aman", "kanal": "Federal Highway Administration", "durasi": 303, "sumber": { "jenis": "youtube", "id": "dkoVxBnnGko" } },
+    { "id": "-8wjmMji6jE", "topik": "sepeda", "judul": "Aman di jalan: bersepeda aman ke taman", "kanal": "Roadpro99", "durasi": 170, "sumber": { "jenis": "youtube", "id": "-8wjmMji6jE" } },
+    { "id": "YQh6bAF-ZF8", "topik": "sepeda", "judul": "Pentingnya memakai helm", "kanal": "Ade Rizkian", "durasi": 219, "sumber": { "jenis": "youtube", "id": "YQh6bAF-ZF8" } },
+    { "id": "uAFRitUClp0", "topik": "sepeda", "judul": "Helm SNI untuk anak-anak", "kanal": "alvinna b", "durasi": 77, "sumber": { "jenis": "youtube", "id": "uAFRitUClp0" } }
+  ]
+}

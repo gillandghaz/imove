@@ -1,0 +1,16 @@
+{
+  "nomor": [
+    { "nomor": "112", "nama": "Panggilan darurat", "keterangan": "Satu nomor untuk semua keadaan darurat. Gratis, bisa dari HP tanpa pulsa.", "tingkat": "utama" },
+    { "nomor": "110", "nama": "Polisi", "keterangan": "Kecelakaan, kejahatan, atau gangguan keamanan." },
+    { "nomor": "119", "nama": "Ambulans (PSC)", "keterangan": "Layanan gawat darurat medis Kementerian Kesehatan." },
+    { "nomor": "118", "nama": "Ambulans", "keterangan": "Layanan ambulans gawat darurat." },
+    { "nomor": "113", "nama": "Pemadam kebakaran", "keterangan": "Kebakaran dan penyelamatan." },
+    { "nomor": "115", "nama": "Basarnas", "keterangan": "Pencarian dan pertolongan, misalnya banjir atau longsor." }
+  ],
+  "langkah": [
+    { "judul": "Amankan dirimu dulu", "isi": "Menepi ke tempat aman, jauh dari arus kendaraan. Jangan berdiri di tengah jalan." },
+    { "judul": "Panggil bantuan", "isi": "Telepon 112 atau minta orang dewasa terdekat menelepon. Sebutkan lokasi dengan jelas, misalnya nama jalan dan patokan terdekat." },
+    { "judul": "Jangan memindahkan korban", "isi": "Kecuali ada bahaya lain seperti api. Memindahkan korban bisa memperparah cedera leher atau punggung." },
+    { "judul": "Beri tahu keluarga", "isi": "Hubungi orang tua atau wali. Tetap di tempat sampai bantuan datang." }
+  ]
+}
