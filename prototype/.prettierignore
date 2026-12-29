@@ -1,0 +1,7 @@
+dist
+playwright-report
+test-results
+.cache
+../data/peta/dasar.json
+../data/peta/rute.json
+package-lock.json
