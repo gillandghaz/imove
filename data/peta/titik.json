@@ -1,0 +1,50 @@
+{
+  "$catatan": "Titik rawan contoh di sekitar sekolah. Tingkat `bahaya` tampil merah, `waspada` tampil kuning. Perlu dicek ulang lewat survei lapangan.",
+  "titik": [
+    {
+      "id": "simpang-tol",
+      "nama": "Simpang keluar Tol Bocimi",
+      "tingkat": "bahaya",
+      "posisi": [-6.70344, 106.8248],
+      "masalah": "Kendaraan dari pintu tol masih melaju cepat saat masuk Jalan Raya.",
+      "saran": "Jangan menyeberang di sini. Pakai zebra cross terdekat dan tunggu jalan benar-benar kosong.",
+      "moda": ["pejalan", "sepeda"]
+    },
+    {
+      "id": "tikungan-selatan",
+      "nama": "Tikungan Jalan Raya ke arah Cigombong",
+      "tingkat": "bahaya",
+      "posisi": [-6.7128, 106.82062],
+      "masalah": "Tikungan dengan truk besar menanjak. Pengemudi sulit melihat pejalan kaki.",
+      "saran": "Lewat jalan kampung di sisi barat. Pesepeda sebaiknya tidak lewat sini.",
+      "moda": ["pejalan", "sepeda"]
+    },
+    {
+      "id": "angkot-berhenti",
+      "nama": "Tempat angkot berhenti",
+      "tingkat": "waspada",
+      "posisi": [-6.70288, 106.82634],
+      "masalah": "Angkot sering berhenti mendadak untuk menaikkan penumpang.",
+      "saran": "Turun dari pintu kiri dan tunggu angkot pergi sebelum menyeberang.",
+      "moda": ["pejalan", "sepeda"]
+    },
+    {
+      "id": "bahu-jalan-sempit",
+      "nama": "Bahu jalan sempit",
+      "tingkat": "waspada",
+      "posisi": [-6.7084, 106.82231],
+      "masalah": "Tidak ada trotoar, bahu jalan sempit dan sering dipakai parkir.",
+      "saran": "Berjalan beriringan satu-satu, menghadap arus kendaraan.",
+      "moda": ["pejalan"]
+    },
+    {
+      "id": "simpang-cimande",
+      "nama": "Simpang menuju Cimande",
+      "tingkat": "waspada",
+      "posisi": [-6.70053, 106.83218],
+      "masalah": "Motor sering memotong dari jalan desa tanpa melambat.",
+      "saran": "Pesepeda beri tanda tangan sebelum berbelok dan lihat ke belakang.",
+      "moda": ["sepeda"]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "$catatan": "Rute dihitung otomatis lewat jaringan jalan OpenStreetMap dari titik ke titik. Titik `lewat` memaksa rute melewati zebra cross. Semua rute masih contoh dan perlu dicek langsung di lapangan.",
+  "rute": [
+    {
+      "id": "utara-jalan",
+      "nama": "Dari utara, seberang Jalan Raya",
+      "moda": "pejalan",
+      "ringkasan": "Menyeberang Jalan Raya di zebra cross, lalu masuk jalan kampung yang lebih tenang.",
+      "titik": [
+        [
+          -6.70138,
+          106.82889
+        ],
+        [
+          -6.70272,
+          106.82928
+        ],
+        [
+          -6.70923,
+          106.82716
+        ]
+      ]
+    },
+    {
+      "id": "timur-jalan",
+      "nama": "Dari timur, arah Cimande",
+      "moda": "pejalan",
+      "ringkasan": "Menyusuri jalan desa sisi timur tanpa melewati Jalan Raya.",
+      "titik": [
+        [
+          -6.70923,
+          106.83834
+        ],
+        [
+          -6.70923,
+          106.82716
+        ]
+      ]
+    },
+    {
+      "id": "selatan-jalan",
+      "nama": "Dari selatan",
+      "moda": "pejalan",
+      "ringkasan": "Jalan kampung dari selatan, tidak melewati Jalan Raya sama sekali.",
+      "titik": [
+        [
+          -6.71307,
+          106.82754
+        ],
+        [
+          -6.70923,
+          106.82716
+        ]
+      ]
+    },
+    {
+      "id": "ciawi-sepeda",
+      "nama": "Dari arah Ciawi",
+      "moda": "sepeda",
+      "ringkasan": "Sebentar di lajur paling kiri Jalan Raya, lalu belok ke jalan desa.",
+      "titik": [
+        [
+          -6.69908,
+          106.83294
+        ],
+        [
+          -6.70204,
+          106.8313
+        ],
+        [
+          -6.70923,
+          106.82716
+        ]
+      ]
+    },
+    {
+      "id": "selatan-sepeda",
+      "nama": "Dari selatan",
+      "moda": "sepeda",
+      "ringkasan": "Jalan desa yang naik-turun. Turun dan tuntun sepeda di tanjakan curam.",
+      "titik": [
+        [
+          -6.71479,
+          106.82986
+        ],
+        [
+          -6.70923,
+          106.82716
+        ]
+      ]
+    }
+  ]
+}
