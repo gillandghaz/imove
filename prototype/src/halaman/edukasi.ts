@@ -1,0 +1,114 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { dataVideo } from '../data';
+import type { Video } from '../data/tipe';
+import { gambarSampul, putarVideo } from '../komponen/pemutar';
+import { html, pasang } from '../lib/html';
+import { ikon } from '../lib/ikon';
+import { simpanan } from '../lib/simpan';
+import { durasiLisan, formatDurasi } from '../lib/waktu';
+
+let topikAktif = 'semua';
+
+function kartu(v: Video, warna: string) {
+  const sampul = gambarSampul(v);
+  const sudah = simpanan.get().videoDitonton.includes(v.id);
+  return html`<li>
+    <button
+      class="kartu-video warna-${warna}"
+      data-video="${v.id}"
+      aria-label="${v.judul}, ${v.kanal}, ${durasiLisan(v.durasi)}${sudah ? ', sudah ditonton' : ''}"
+    >
+      <span class="kartu-video-sampul">
+        ${sampul ? html`<img src="${sampul}" alt="" loading="lazy" referrerpolicy="no-referrer" />` : ''}
+        <span class="tombol-putar kecil">${ikon('putar', 20)}</span>
+        <span class="durasi">${ikon('jam', 14)} ${formatDurasi(v.durasi)}</span>
+        ${sudah ? html`<span class="tanda-ditonton">${ikon('centang', 14)} Sudah ditonton</span>` : ''}
+      </span>
+      <span class="kartu-video-teks">
+        <span class="kartu-video-judul">${v.judul}</span>
+        <span class="kartu-video-kanal">${v.kanal}</span>
+      </span>
+    </button>
+  </li>`;
+}
+
+export function tampilEdukasi(wadah: HTMLElement): void {
+  const gambar = () => {
+    const topik = dataVideo.topik.filter((t) => topikAktif === 'semua' || t.id === topikAktif);
+    const total = dataVideo.video.length;
+    const ditonton = simpanan.get().videoDitonton.length;
+    pasang(
+      wadah,
+      html`<div class="halaman halaman-edukasi">
+        <header class="kepala-halaman">
+          <div>
+            <h1>Edukasi</h1>
+            <p>
+              Video animasi singkat tentang keselamatan di jalan. Kamu sudah menonton ${ditonton} dari ${total} video.
+            </p>
+          </div>
+          <div class="chip-daftar" role="group" aria-label="Pilih topik">
+            <button class="chip" data-topik="semua" aria-pressed="${topikAktif === 'semua'}">Semua topik</button>
+            ${dataVideo.topik.map(
+              (t) =>
+                html`<button
+                  class="chip"
+                  data-topik="${t.id}"
+                  aria-pressed="${topikAktif === t.id}"
+                  style="--warna: var(--${t.warna}-${t.warna === 'biru' ? 600 : 500})"
+                >
+                  <span class="titik-warna"></span>${t.nama}
+                </button>`,
+            )}
+          </div>
+        </header>
+        ${
+          !navigator.onLine
+            ? html`<p class="pemberitahuan">
+                ${ikon('offline', 20)} Perangkat sedang offline. Video YouTube baru bisa diputar setelah tersambung ke
+                internet.
+              </p>`
+            : ''
+        }
+        ${topik.map((t) => {
+          const daftar = dataVideo.video.filter((v) => v.topik === t.id);
+          const menit = Math.round(daftar.reduce((n, v) => n + v.durasi, 0) / 60);
+          return html`<section class="kelompok-video" aria-labelledby="topik-${t.id}">
+            <div class="kelompok-kepala">
+              <h2 id="topik-${t.id}">
+                <span class="titik-warna" style="--warna: var(--${t.warna}-${t.warna === 'biru' ? 600 : 500})"></span
+                >${t.nama}
+              </h2>
+              <span class="lencana">${daftar.length} video, total ±${menit} menit</span>
+            </div>
+            <ul role="list" class="grid-video">
+              ${daftar.map((v) => kartu(v, t.warna))}
+            </ul>
+          </section>`;
+        })}
+        <p class="catatan-kecil">
+          Semua video adalah milik kanal pembuatnya dan diputar langsung dari YouTube dalam mode privasi.
+        </p>
+      </div>`,
+    );
+    wadah.querySelectorAll('img').forEach((img) => img.addEventListener('error', () => img.remove(), { once: true }));
+  };
+
+  gambar();
+  wadah.addEventListener('click', (e) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-topik],[data-video]');
+    if (!el) return;
+    if (el.dataset['topik']) {
+      topikAktif = el.dataset['topik'];
+      gambar();
+      wadah.querySelector<HTMLElement>(`[data-topik="${topikAktif}"]`)?.focus();
+    } else {
+      const v = dataVideo.video.find((x) => x.id === el.dataset['video']);
+      if (v)
+        putarVideo(v, () => {
+          gambar();
+          wadah.querySelector<HTMLElement>(`[data-video="${CSS.escape(v.id)}"]`)?.focus();
+        });
+    }
+  });
+}
