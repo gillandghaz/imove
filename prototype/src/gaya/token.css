@@ -1,0 +1,129 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Urutan lapisan CSS. Lapisan belakang menang atas lapisan depan tanpa perang spesifisitas. */
+@layer reset, token, dasar, tata, komponen, halaman, utilitas;
+
+@layer token {
+  :root {
+    color-scheme: light;
+
+    /* Kabut Bogor: latar dingin kehijauan, bukan krem. */
+    --kabut-50: #f3f7f5;
+    --kabut-100: #e7efeb;
+    --kabut-200: #d5e2dc;
+    --permukaan: #ffffff;
+    --permukaan-2: #f8fbf9;
+
+    /* Aspal: rel navigasi dan teks. */
+    --aspal-950: #172127;
+    --aspal-900: #1f2b32;
+    --aspal-800: #2a3841;
+    --aspal-700: #3a4a54;
+    --tinta: #1f2d35;
+    --tinta-2: #4f6169;
+    --tinta-3: #5b6c72;
+
+    /* Lampu lalu lintas, dilembutkan. */
+    --hijau-700: #1f7350;
+    --hijau-600: #2a8a60;
+    --hijau-500: #39a774;
+    --hijau-300: #8fd3ae;
+    --hijau-100: #dbf1e4;
+    --kuning-700: #8a5c00;
+    --kuning-600: #b47a07;
+    --kuning-500: #efb23a;
+    --kuning-300: #f7d58a;
+    --kuning-100: #fcf0d3;
+    --merah-700: #a8332d;
+    --merah-600: #c7433b;
+    --merah-500: #e0594f;
+    --merah-300: #f2a59d;
+    --merah-100: #fadfdb;
+    /* Biru rambu petunjuk, hanya untuk hal yang berkaitan dengan rambu. */
+    --biru-700: #1d4f8c;
+    --biru-600: #2763a8;
+    --biru-100: #dde8f6;
+
+    --garis: color-mix(in oklab, var(--tinta) 12%, transparent);
+    --garis-kuat: color-mix(in oklab, var(--tinta) 22%, transparent);
+
+    /* Tipografi. Overpass berakar dari huruf rambu jalan (Highway Gothic). */
+    --huruf-rambu: 'Overpass', 'Plus Jakarta Sans', system-ui, sans-serif;
+    --huruf-isi: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --huruf-arab: 'Amiri', 'Traditional Arabic', serif;
+
+    /* Skala 1.25 dari 18px. Diperbesar lewat --skala di <html>. */
+    --skala: 1;
+    --t-kecil: calc(0.875rem * var(--skala));
+    --t-isi: calc(1.125rem * var(--skala));
+    --t-sedang: calc(1.375rem * var(--skala));
+    --t-besar: calc(1.75rem * var(--skala));
+    --t-judul: calc(2.25rem * var(--skala));
+    --t-raksasa: calc(3rem * var(--skala));
+
+    /* Ruang (kelipatan 4). */
+    --r-1: 4px;
+    --r-2: 8px;
+    --r-3: 12px;
+    --r-4: 16px;
+    --r-5: 24px;
+    --r-6: 32px;
+    --r-7: 48px;
+    --r-8: 64px;
+
+    /* Radius mengikuti hierarki: makin besar wadahnya, makin besar radiusnya. */
+    --sudut-wadah: 28px;
+    --sudut-kartu: 20px;
+    --sudut-kontrol: 14px;
+    --sudut-pil: 999px;
+
+    /* Kedalaman: bayangan diwarnai aspal, berlapis (kontak + sebaran). */
+    --bayang-1: 0 1px 1px rgb(23 33 39 / 0.06), 0 2px 6px -2px rgb(23 33 39 / 0.1);
+    --bayang-2: 0 1px 2px rgb(23 33 39 / 0.06), 0 8px 20px -8px rgb(23 33 39 / 0.18);
+    --bayang-3: 0 2px 4px rgb(23 33 39 / 0.06), 0 22px 44px -18px rgb(23 33 39 / 0.32);
+    --bayang-tekan: inset 0 2px 4px rgb(23 33 39 / 0.18);
+
+    --tombol-min: 52px;
+    --lebar-rel: 112px;
+    --gerak: 1;
+    --kurva: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --kurva-pegas: cubic-bezier(0.34, 1.4, 0.5, 1);
+  }
+
+  :root[data-ukuran='besar'] {
+    --skala: 1.125;
+  }
+  :root[data-ukuran='sangat-besar'] {
+    --skala: 1.28;
+  }
+
+  :root[data-tema='gelap'] {
+    color-scheme: dark;
+    --kabut-50: #141d22;
+    --kabut-100: #1a252b;
+    --kabut-200: #243239;
+    --permukaan: #1e2a31;
+    --permukaan-2: #223038;
+    --tinta: #e6eeea;
+    --tinta-2: #b3c2c4;
+    --tinta-3: #8a9a9e;
+    --hijau-100: #1d3a2d;
+    --kuning-100: #3a3018;
+    --merah-100: #42241f;
+    --biru-100: #1c2d45;
+    --garis: color-mix(in oklab, #ffffff 10%, transparent);
+    --garis-kuat: color-mix(in oklab, #ffffff 20%, transparent);
+    --bayang-1: 0 1px 2px rgb(0 0 0 / 0.3);
+    --bayang-2: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 24px -10px rgb(0 0 0 / 0.55);
+    --bayang-3: 0 2px 4px rgb(0 0 0 / 0.3), 0 24px 48px -18px rgb(0 0 0 / 0.7);
+  }
+
+  :root[data-gerak='kurang'] {
+    --gerak: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --gerak: 0;
+    }
+  }
+}
