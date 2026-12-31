@@ -11,7 +11,7 @@
         WindowState="Maximized"
         Background="#EEF1EF">
     <DockPanel>
-        <!-- Muncul hanya bila pembaruan sudah diunduh. Warna dari token --aksen-muda, --aksen, dan --tinta. -->
+        <!-- Muncul hanya bila pembaruan sudah diunduh. Warna dari token aksen-muda, aksen, dan tinta di token.css. -->
         <Border x:Name="BilahPembaruan" DockPanel.Dock="Top" Visibility="Collapsed"
                 Background="#DCEFE3" BorderBrush="#23794B" BorderThickness="0,0,0,1" Padding="16,8">
             <DockPanel>
