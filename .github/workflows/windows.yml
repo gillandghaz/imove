@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Membangun aplikasi Windows (WPF + WebView2) beserta installer dan uninstaller-nya (Inno Setup),
-# lalu mencoba memasang, membuka, dan melepasnya di runner Windows. Hasilnya bisa diunduh dari tab Actions.
+# Membangun aplikasi Windows (WPF + WebView2), paket pembaruan Velopack, serta installer dan uninstaller (Inno Setup),
+# lalu mencoba memasang, membuka, memperbarui tanpa installer, dan melepasnya di runner Windows.
+# Hasilnya bisa diunduh dari tab Actions. Tag v* juga menerbitkan pra-rilis GitHub yang dibaca pembaruan otomatis.
 name: Aplikasi Windows
 
 on:
@@ -20,7 +21,9 @@ concurrency:
 env:
   DOTNET_NOLOGO: 'true'
   DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
-  # Terjemahan Indonesia resmi-komunitas dari repositori Inno Setup, dikunci ke satu commit dan dicek SHA-256-nya.
+  # Harus sama dengan versi paket Velopack di app/iMove.csproj.
+  VPK_VERSI: 1.2.161
+  # Terjemahan Indonesia dari repositori Inno Setup, dikunci ke satu commit dan dicek SHA-256-nya.
   ISL_URL: https://raw.githubusercontent.com/jrsoftware/issrc/c2913c993858a781fcb455bac8b8949c1c366cb8/Files/Languages/Unofficial/Indonesian.isl
   ISL_SHA256: eda27ca7d4b0bd666d7ed0cc91a856842a0101d7cff12417998cfd1e12c92fba
 
@@ -28,7 +31,9 @@ jobs:
   bangun:
     name: Aplikasi, installer, dan uji pasang
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
+    outputs:
+      versi: ${{ steps.versi.outputs.versi }}
     defaults:
       run:
         shell: pwsh
@@ -60,13 +65,40 @@ jobs:
             $versi = ([xml](Get-Content app/iMove.csproj -Raw)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
           }
           if ($versi -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') { throw "Versi tidak sah: $versi" }
+          $angka = ($versi -split '-')[0]
+          $b = $angka -split '\.'
           "versi=$versi" >> $env:GITHUB_OUTPUT
-          "angka=$(($versi -split '-')[0])" >> $env:GITHUB_OUTPUT
+          "angka=$angka" >> $env:GITHUB_OUTPUT
+          # Versi tiruan yang sedikit lebih baru, hanya untuk menguji pembaruan di langkah uji.
+          "uji=$($b[0]).$($b[1]).$([int]$b[2] + 1)" >> $env:GITHUB_OUTPUT
 
-      - name: Publish aplikasi
+      - name: Pasang alat Velopack (vpk)
+        run: |
+          dotnet tool install vpk --version $env:VPK_VERSI --tool-path .alat
+          (Resolve-Path .alat).Path >> $env:GITHUB_PATH
+
+      - name: Ambil rilis sebelumnya (untuk paket delta)
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          vpk download github --repoUrl "https://github.com/$env:GITHUB_REPOSITORY" --token $env:GH_TOKEN --pre --outputDir rilis
+          if ($LASTEXITCODE -ne 0) { 'Belum ada rilis sebelumnya; hanya paket penuh yang dibuat.'; $global:LASTEXITCODE = 0 }
+
+      - name: Publish aplikasi dan buat paket Velopack
         env:
           VERSI: ${{ steps.versi.outputs.versi }}
-        run: dotnet publish app/iMove.csproj -c Release -o publish "-p:Version=$env:VERSI"
+        run: |
+          dotnet publish app/iMove.csproj -c Release -o publish "-p:Version=$env:VERSI"
+          if ($LASTEXITCODE -ne 0) { throw 'dotnet publish gagal' }
+          vpk pack --packId iMove --packVersion $env:VERSI --packDir publish --mainExe iMove.exe `
+            --packTitle iMove --packAuthors 'Proyek iMove' --icon app/ikon.ico --outputDir rilis
+          if ($LASTEXITCODE -ne 0) { throw 'vpk pack gagal' }
+          Expand-Archive rilis/iMove-win-Portable.zip -DestinationPath portable
+          # Installer Velopack tidak dipakai; installer iMove dibuat dengan Inno Setup dari isi paket portable.
+          Remove-Item rilis/iMove-win-Setup.exe, rilis/iMove-win-Portable.zip -ErrorAction SilentlyContinue
+          'Isi paket portable:'; Get-ChildItem portable -Force | Format-Table Mode, Length, Name
+          'Isi folder rilis:'; Get-ChildItem rilis | Format-Table Length, Name
 
       - name: Siapkan Inno Setup
         run: |
@@ -77,7 +109,6 @@ jobs:
           $iscc = Cari
           if (-not $iscc) { choco install innosetup -y --no-progress; $iscc = Cari }
           if (-not $iscc) { throw 'ISCC.exe tidak ditemukan' }
-          & $iscc.FullName /? | Select-Object -First 1
           "ISCC=$($iscc.FullName)" >> $env:GITHUB_ENV
 
       - name: Build installer
@@ -92,46 +123,106 @@ jobs:
             Set-Content SHA256SUMS.txt -Encoding ascii
           Get-ChildItem | Format-Table Name, @{ n = 'MB'; e = { [math]::Round($_.Length / 1MB, 1) } }
           Pop-Location
-          $mb = (Get-ChildItem publish -Recurse -File | Measure-Object Length -Sum).Sum / 1MB
+          $mb = (Get-ChildItem portable -Recurse -File | Measure-Object Length -Sum).Sum / 1MB
           "Ukuran setelah dipasang: {0:N0} MB" -f $mb
 
-      - name: Uji pasang, buka, dan lepas
+      - name: Buat versi tiruan untuk uji pembaruan
+        env:
+          UJI: ${{ steps.versi.outputs.uji }}
+        run: |
+          Copy-Item rilis rilis-uji -Recurse
+          dotnet publish app/iMove.csproj -c Release -o publish-uji "-p:Version=$env:UJI"
+          if ($LASTEXITCODE -ne 0) { throw 'dotnet publish (uji) gagal' }
+          vpk pack --packId iMove --packVersion $env:UJI --packDir publish-uji --mainExe iMove.exe `
+            --packTitle iMove --packAuthors 'Proyek iMove' --icon app/ikon.ico --outputDir rilis-uji
+          if ($LASTEXITCODE -ne 0) { throw 'vpk pack (uji) gagal' }
+          Get-ChildItem rilis-uji | Format-Table @{ n = 'MB'; e = { [math]::Round($_.Length / 1MB, 1) } }, Name
+
+      - name: Uji pasang, buka, perbarui, dan lepas
+        env:
+          VERSI: ${{ steps.versi.outputs.versi }}
+          UJI: ${{ steps.versi.outputs.uji }}
         run: |
           $setup = Get-ChildItem installer/keluaran/*.exe | Select-Object -First 1
           $p = Start-Process $setup.FullName -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/LOG=pasang.log' -Wait -PassThru
           if ($p.ExitCode -ne 0) { Get-Content pasang.log; throw "Installer keluar dengan kode $($p.ExitCode)" }
 
           $folder = Join-Path $env:LOCALAPPDATA 'Programs\iMove'
-          foreach ($b in 'iMove.exe', 'web\index.html', 'unins000.exe') {
+          foreach ($b in 'iMove.exe', 'Update.exe', 'current\iMove.exe', 'current\web\index.html', 'unins000.exe') {
             if (-not (Test-Path (Join-Path $folder $b))) { throw "Tidak terpasang: $b" }
           }
           $kunci = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{6C373F6C-8611-4959-9895-C100966938BC}_is1'
           if (-not (Test-Path $kunci)) { throw 'Tidak terdaftar di Apps & features' }
           $start = Join-Path ([Environment]::GetFolderPath('Programs')) 'iMove.lnk'
           if (-not (Test-Path $start)) { throw 'Shortcut Start Menu tidak ada' }
+          $exeInti = Join-Path $folder 'current\iMove.exe'
+          "Versi terpasang: $((Get-Item $exeInti).VersionInfo.ProductVersion)"
 
-          # Buka aplikasi sebentar: harus tetap berjalan dan WebView2 membuat folder datanya.
-          $app = Start-Process (Join-Path $folder 'iMove.exe') -PassThru
-          Start-Sleep -Seconds 20
-          if ($app.HasExited) { throw "iMove langsung tertutup (kode $($app.ExitCode))" }
+          # Buka lewat shortcut target (iMove.exe kecil dari Velopack) dengan sumber pembaruan lokal berisi versi uji.
+          # Aplikasi harus mengunduh versi uji, memasangnya sendiri tanpa installer, lalu terbuka lagi.
+          $env:IMOVE_SUMBER_PEMBARUAN = (Resolve-Path rilis-uji).Path
+          $env:IMOVE_UJI_PEMBARUAN = '1'
+          Start-Process (Join-Path $folder 'iMove.exe')
+          $ok = $false
+          for ($i = 0; $i -lt 180; $i++) {
+            Start-Sleep -Seconds 1
+            if ((Test-Path $exeInti) -and (Get-Item $exeInti).VersionInfo.FileVersion -like "$env:UJI*") { $ok = $true; break }
+          }
+          Get-ChildItem $folder, $env:LOCALAPPDATA -Filter '*elopack*.log' -Recurse -Depth 2 -ErrorAction SilentlyContinue |
+            ForEach-Object { "== $($_.FullName)"; Get-Content $_ -Tail 40 }
+          if (-not $ok) { throw "Pembaruan ke $env:UJI tidak terpasang" }
+          "Diperbarui ke $env:UJI tanpa installer."
+          if (-not (Test-Path (Join-Path $folder 'current\web\index.html'))) { throw 'Berkas tampilan hilang setelah pembaruan' }
+
+          # Setelah terbuka lagi, versi di Settings > Apps ikut disamakan.
+          for ($i = 0; $i -lt 60 -and (Get-ItemProperty $kunci).DisplayVersion -ne $env:UJI; $i++) { Start-Sleep -Seconds 1 }
+          if ((Get-ItemProperty $kunci).DisplayVersion -ne $env:UJI) { throw 'Versi di Apps & features tidak ikut diperbarui' }
           $data = Join-Path $env:LOCALAPPDATA 'iMove\WebView2'
           if (-not (Test-Path $data)) { throw 'Folder data WebView2 tidak dibuat' }
-          Stop-Process -Id $app.Id -Force
+          Get-Process iMove, Update -ErrorAction SilentlyContinue | Stop-Process -Force
           Start-Sleep -Seconds 3
 
           # Lepas tanpa tanya: program, shortcut, dan entri registri hilang, data pengguna tetap.
           Start-Process (Join-Path $folder 'unins000.exe') -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait
-          $exe = Join-Path $folder 'iMove.exe'
-          for ($i = 0; $i -lt 60 -and ((Test-Path $exe) -or (Test-Path $kunci)); $i++) { Start-Sleep -Seconds 1 }
-          if (Test-Path $exe) { throw 'Uninstaller tidak menghapus iMove.exe' }
+          for ($i = 0; $i -lt 60 -and ((Test-Path $folder) -or (Test-Path $kunci)); $i++) { Start-Sleep -Seconds 1 }
+          if (Test-Path $folder) { Get-ChildItem $folder -Recurse -Force | Select-Object -First 30 FullName; throw 'Folder program masih ada setelah uninstall' }
           if (Test-Path $kunci) { throw 'Entri Apps & features masih ada' }
           if (Test-Path $start) { throw 'Shortcut Start Menu masih ada' }
           if (-not (Test-Path $data)) { throw 'Data pengguna ikut terhapus padahal tidak dipilih' }
-          'Pasang, buka, dan lepas berhasil.'
+          'Pasang, buka, perbarui, dan lepas berhasil.'
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: imove-windows-${{ steps.versi.outputs.versi }}
-          path: installer/keluaran/
+          path: |
+            installer/keluaran/
+            rilis/
           retention-days: 30
           if-no-files-found: error
+
+  terbit:
+    name: Terbitkan pra-rilis
+    needs: bangun
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: imove-windows-${{ needs.bangun.outputs.versi }}
+          path: hasil
+      - name: Buat pra-rilis dengan installer dan paket pembaruan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSI: ${{ needs.bangun.outputs.versi }}
+        run: |
+          cd hasil
+          berkas=(installer/keluaran/iMove-Setup-"$VERSI".exe installer/keluaran/SHA256SUMS.txt rilis/releases.win.json)
+          for f in rilis/iMove-"$VERSI"-*.nupkg rilis/RELEASES; do [ -f "$f" ] && berkas+=("$f"); done
+          printf '%s\n' "${berkas[@]}"
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease \
+            --title "iMove $VERSI" \
+            --notes "Pasang dengan iMove-Setup-$VERSI.exe. Kalau iMove sudah terpasang, aplikasi memperbarui dirinya sendiri saat dibuka." \
+            "${berkas[@]}"

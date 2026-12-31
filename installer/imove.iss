@@ -1,11 +1,16 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; Installer dan uninstaller iMove, dibuat dengan Inno Setup 6.3 atau lebih baru.
 ;
+; Isinya paket portable Velopack (iMove.exe kecil, Update.exe, dan folder current\), sehingga setelah dipasang iMove
+; bisa memperbarui dirinya sendiri dari GitHub Releases tanpa menjalankan installer ini lagi.
+;
 ; Biasanya dibangun oleh workflow .github/workflows/windows.yml. Untuk membangun sendiri di Windows:
 ;   1. cd prototype, lalu npm ci dan npm run build
 ;   2. dotnet publish app/iMove.csproj -c Release -o publish
-;   3. unduh Indonesian.isl ke folder installer (alamat dan SHA-256-nya ada di workflow)
-;   4. iscc installer\imove.iss
+;   3. vpk pack --packId iMove --packVersion 0.1.0 --packDir publish --mainExe iMove.exe --outputDir rilis
+;   4. ekstrak rilis\iMove-win-Portable.zip ke folder portable
+;   5. unduh Indonesian.isl ke folder installer (alamat dan SHA-256-nya ada di workflow)
+;   6. iscc installer\imove.iss
 ;
 ; Hasilnya installer\keluaran\iMove-Setup-<versi>.exe.
 
@@ -37,6 +42,8 @@ VersionInfoDescription=Installer {#NamaAplikasi}
 ; Dipasang per pengguna, tanpa hak admin, ke %LOCALAPPDATA%\Programs\iMove.
 PrivilegesRequired=lowest
 DefaultDirName={localappdata}\Programs\{#NamaAplikasi}
+; Folder tetap, sama seperti rencana di docs/arsitektur.md, supaya pembaruan dan uninstall selalu di tempat yang sama.
+DisableDirPage=yes
 DisableProgramGroupPage=yes
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
@@ -67,11 +74,22 @@ id.WebView2BelumAda=iMove butuh Microsoft Edge WebView2 Runtime, yang biasanya s
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 
 [InstallDelete]
-; Berkas tampilan versi lama dibuang dulu supaya tidak ada sisa yang tercampur dengan versi baru.
+; Versi lama (termasuk yang sudah diperbarui Velopack) dibuang dulu supaya tidak tercampur dengan versi baru.
+Type: filesandordirs; Name: "{app}\current"
+Type: filesandordirs; Name: "{app}\packages"
 Type: filesandordirs; Name: "{app}\web"
 
+[UninstallDelete]
+; Pembaruan Velopack menambah berkas yang tidak dicatat installer. Yang dihapus hanya folder milik Velopack dan
+; log-nya, lalu folder program bila sudah kosong, supaya tidak pernah menghapus berkas lain milik pengguna.
+; Data pengguna ada di folder lain (%LOCALAPPDATA%\iMove) dan ditangani di CurUninstallStepChanged.
+Type: filesandordirs; Name: "{app}\current"
+Type: filesandordirs; Name: "{app}\packages"
+Type: files; Name: "{app}\*.log"
+Type: dirifempty; Name: "{app}"
+
 [Files]
-Source: "..\publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\portable\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
 Source: "..\THIRD_PARTY_NOTICES.md"; DestDir: "{app}"; Flags: ignoreversion
 

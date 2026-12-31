@@ -10,6 +10,7 @@ iMove memakai karya pihak lain berikut. Terima kasih untuk semua pembuatnya.
 | [Lucide](https://lucide.dev/) | ISC | Ikon antarmuka |
 | [.NET](https://dotnet.microsoft.com/) dan WPF (.NET Foundation dan kontributor) | MIT | Runtime aplikasi Windows, ikut di installer |
 | [Microsoft Edge WebView2 SDK](https://www.nuget.org/packages/Microsoft.Web.WebView2) (Microsoft Corporation) | Lisensi gaya BSD, teks lengkap di bawah | Menampilkan halaman di aplikasi Windows |
+| [Velopack](https://velopack.io/) (Velopack Ltd, Caelan Sayler, Kevin Bost) | MIT | Pembaruan otomatis aplikasi Windows |
 | [Inno Setup](https://jrsoftware.org/isinfo.php) (Jordan Russell, Martijn Laan) dan terjemahan Indonesianya | Lisensi Inno Setup | Installer dan uninstaller |
 | [Vite](https://vite.dev/), [TypeScript](https://www.typescriptlang.org/) | MIT, Apache-2.0 | Build (tidak ikut dibundel) |
 

@@ -3,12 +3,13 @@ using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using Microsoft.Web.WebView2.Core;
+using Velopack;
 
 namespace IMove;
 
 /// <summary>
 /// Jendela utama: menampilkan prototipe iMove dari folder web/ di samping iMove.exe, tanpa server dan tanpa internet
-/// (kecuali video YouTube dan peta Detail, sama seperti di browser).
+/// (kecuali video YouTube, peta Detail, dan pengecekan pembaruan).
 /// </summary>
 public partial class MainWindow : Window
 {
@@ -16,6 +17,9 @@ public partial class MainWindow : Window
     private const string Host = "imove.example";
 
     private const string UnduhWebView2 = "https://developer.microsoft.com/microsoft-edge/webview2/";
+
+    private Pembaruan? pembaruan;
+    private UpdateInfo? pembaruanSiap;
 
     public MainWindow()
     {
@@ -82,7 +86,46 @@ public partial class MainWindow : Window
         };
 
         inti.Navigate($"https://{Host}/index.html");
+        _ = CekPembaruanAsync();
     }
+
+    private async Task CekPembaruanAsync()
+    {
+        try
+        {
+            pembaruan = new Pembaruan();
+            if (!pembaruan.Aktif) return;
+            pembaruan.SamakanVersiDiDaftarAplikasi();
+            // Beri waktu halaman pertama dimuat dulu supaya pengecekan tidak memperlambat pembukaan.
+            await Task.Delay(TimeSpan.FromSeconds(5));
+            var info = await pembaruan.SiapkanAsync();
+            if (info is null) return;
+            if (Pembaruan.ModeUji)
+            {
+                pembaruan.PasangDanMulaiUlang(info);
+                return;
+            }
+            pembaruanSiap = info;
+            TeksPembaruan.Text =
+                $"iMove versi {info.TargetFullRelease.Version} sudah diunduh. Mulai ulang untuk memakainya, " +
+                "atau pilih Nanti saja dan pembaruan terpasang sendiri saat iMove dibuka lagi.";
+            BilahPembaruan.Visibility = Visibility.Visible;
+        }
+        catch (Exception ex)
+        {
+            // Offline atau GitHub tidak bisa dihubungi: iMove tetap jalan seperti biasa dan mencoba lagi lain kali.
+            Debug.WriteLine($"Pembaruan dilewati: {ex.Message}");
+        }
+    }
+
+    private void MulaiUlang_Click(object sender, RoutedEventArgs e)
+    {
+        if (pembaruan is null || pembaruanSiap is null) return;
+        TombolMulaiUlang.IsEnabled = false;
+        pembaruan.PasangDanMulaiUlang(pembaruanSiap);
+    }
+
+    private void Nanti_Click(object sender, RoutedEventArgs e) => BilahPembaruan.Visibility = Visibility.Collapsed;
 
     private static bool MilikAplikasi(string alamat) =>
         Uri.TryCreate(alamat, UriKind.Absolute, out var uri)

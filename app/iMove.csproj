@@ -1,6 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!--
-  Aplikasi Windows iMove, versi awal: jendela WPF yang menampilkan prototipe (prototype/dist) lewat WebView2.
+  Aplikasi Windows iMove, versi awal: jendela WPF yang menampilkan prototipe (prototype/dist) lewat WebView2,
+  dengan pembaruan otomatis lewat Velopack.
   Build: jalankan `npm run build` di folder prototype dulu, lalu `dotnet publish app/iMove.csproj -c Release -o publish`.
 -->
 <Project Sdk="Microsoft.NET.Sdk">
@@ -14,6 +15,8 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>iMove</AssemblyName>
     <RootNamespace>IMove</RootNamespace>
+    <!-- Main sendiri (Program.cs) supaya Velopack bisa berjalan paling awal. -->
+    <StartupObject>IMove.Program</StartupObject>
     <ApplicationIcon>ikon.ico</ApplicationIcon>
 
     <Version>0.1.0</Version>
@@ -42,6 +45,8 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4443.33" />
+    <!-- Pembaruan otomatis. Versinya harus sama dengan alat vpk di .github/workflows/windows.yml. -->
+    <PackageReference Include="Velopack" Version="1.2.161" />
   </ItemGroup>
 
   <ItemGroup>

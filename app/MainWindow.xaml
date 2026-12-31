@@ -10,5 +10,22 @@
         WindowStartupLocation="CenterScreen"
         WindowState="Maximized"
         Background="#EEF1EF">
-    <wv2:WebView2 x:Name="Web" />
+    <DockPanel>
+        <!-- Muncul hanya bila pembaruan sudah diunduh. Warna dari token --aksen-muda, --aksen, dan --tinta. -->
+        <Border x:Name="BilahPembaruan" DockPanel.Dock="Top" Visibility="Collapsed"
+                Background="#DCEFE3" BorderBrush="#23794B" BorderThickness="0,0,0,1" Padding="16,8">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="TombolMulaiUlang" Content="Mulai ulang sekarang" Click="MulaiUlang_Click"
+                            MinHeight="40" Padding="16,6" Margin="12,0,0,0" FontSize="16"
+                            Background="#23794B" Foreground="White" BorderBrush="#23794B" />
+                    <Button Content="Nanti saja" Click="Nanti_Click"
+                            MinHeight="40" Padding="16,6" Margin="8,0,0,0" FontSize="16" />
+                </StackPanel>
+                <TextBlock x:Name="TeksPembaruan" VerticalAlignment="Center" TextWrapping="Wrap"
+                           FontSize="16" Foreground="#1A2421" />
+            </DockPanel>
+        </Border>
+        <wv2:WebView2 x:Name="Web" />
+    </DockPanel>
 </Window>
