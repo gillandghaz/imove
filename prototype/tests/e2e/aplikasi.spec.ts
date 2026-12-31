@@ -87,7 +87,10 @@ test.describe('Navigasi', () => {
     await siapkan(page);
     await page.goto('./#/edukasi');
     await expect(page.getByRole('heading', { level: 1, name: 'Edukasi' })).toBeVisible();
-    await page.getByRole('navigation', { name: 'Navigasi utama' }).getByRole('link', { name: 'Beranda' }).click();
+    await page
+      .getByRole('navigation', { name: 'Navigasi utama' })
+      .getByRole('link', { name: 'Beranda', exact: true })
+      .click();
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Rani');
     // Kartu video di Beranda dulu juga memicu pendengar milik Edukasi, sehingga layar berpindah ke Edukasi.
     await page.locator('main [data-video]').first().click();
