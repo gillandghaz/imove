@@ -14,6 +14,9 @@
 
 ## Tahap 2: aplikasi Windows
 
+- [x] Versi awal: prototipe dalam jendela WPF lewat WebView2 di folder `app/`, dengan installer dan uninstaller Inno Setup
+- [ ] Coba installer dan uninstaller di beberapa komputer Windows sekolah
+- [ ] Putuskan: tetap memakai WebView2, atau pindahkan halaman satu per satu ke WPF asli
 - [ ] Proyek .NET 8 WPF di folder `app/` yang membaca `data/`
 - [ ] Semua halaman prototipe dalam WPF dengan token desain yang sama
 - [ ] Installer dan uninstaller

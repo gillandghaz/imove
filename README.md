@@ -72,6 +72,31 @@ npm run dev        # buka alamat yang muncul di terminal
 | `npm run peta:unduh-jabar`, `peta:ekstrak-jabar`, `peta:jabar` | Mengunduh ekstrak OSM Pulau Jawa dan menyusun ubin jalan se-Jawa Barat (ekstrak butuh Python dan pyosmium) |
 | `npm run peta:poi` | Menggabungkan tempat usaha dari OpenStreetMap dan Overture Maps menjadi `data/peta/poi.json` |
 
+## Aplikasi Windows (versi awal)
+
+Versi awal aplikasi Windows ada di folder [`app/`](app/): jendela WPF (.NET 10) yang menampilkan prototipe yang sama
+lewat Microsoft Edge WebView2, jadi semua fitur prototipe langsung ikut. Installer dan uninstaller dibuat dengan
+[Inno Setup](https://jrsoftware.org/isinfo.php) dari [`installer/imove.iss`](installer/imove.iss).
+
+- **Installer**: dipasang per pengguna tanpa hak admin ke `%LOCALAPPDATA%\Programs\iMove`, membuat shortcut Start Menu
+  (dan desktop bila dicentang), serta terdaftar di Settings › Apps. Runtime .NET sudah ikut, jadi tidak perlu memasang
+  apa pun lagi.
+- **Uninstaller**: dari Settings › Apps atau Start Menu. Program, shortcut, dan entri registri dihapus. Data pengguna
+  (nama panggilan, kontak keluarga, tempat tersimpan, kemajuan) ada di `%LOCALAPPDATA%\iMove` dan hanya dihapus kalau
+  dijawab **Ya** saat ditanya.
+
+Installer dibangun oleh workflow [Aplikasi Windows](.github/workflows/windows.yml) di setiap pull request yang mengubah
+aplikasi atau isinya, dan di setiap tag `v*`. Unduh dari tab Actions, bagian Artifacts. Workflow itu juga mencoba
+memasang, membuka, dan melepas aplikasi di Windows.
+
+Membangun sendiri di Windows (butuh Node.js 22, .NET SDK 10, dan Inno Setup 6.3 atau lebih baru):
+
+```sh
+cd prototype && npm ci && npm run build && cd ..
+dotnet publish app/iMove.csproj -c Release -o publish
+iscc installer\imove.iss      # perlu installer\Indonesian.isl, lihat workflow
+```
+
 ## Struktur
 
 ```
@@ -81,6 +106,8 @@ prototype/     Prototipe tampilan (Vite + TypeScript tanpa framework)
   src/         Halaman, komponen, gaya (CSS berlapis), dan logika
   scripts/     Pengolah peta, validasi data, pemeriksa privasi
   tests/       Uji unit dan uji end-to-end
+app/           Aplikasi Windows versi awal (WPF + WebView2)
+installer/     Installer dan uninstaller (Inno Setup)
 docs/          Desain, arsitektur, dan peta jalan
 ```
 

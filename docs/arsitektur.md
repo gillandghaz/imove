@@ -97,11 +97,28 @@ Pengguna bisa menyimpan titik mana saja dengan nama dan detail alamat (blok, nom
 tidak pernah memuat nomor rumah. Data ini hanya ada di `localStorage` (`tempatKu`), tidak pernah dikirim, dan selalu
 didahulukan di pencarian.
 
+## Tahap 2a: versi awal aplikasi Windows (sekarang)
+
+```
+prototype/dist ──► publish/web/ ──► WebView2 (https://imove.example/) di jendela WPF
+```
+
+- `app/` adalah jendela WPF (.NET 10, self-contained win-x64) berisi satu kontrol WebView2. Folder `web/` di samping
+  `iMove.exe` dipetakan ke alamat tiruan `https://imove.example/` (`SetVirtualHostNameToFolderMapping`), jadi `fetch`
+  ubin peta, router hash, dan `localStorage` berjalan seperti di browser tanpa server lokal.
+- Data WebView2 (termasuk `localStorage`) disimpan di `%LOCALAPPDATA%\iMove\WebView2`, terpisah dari folder program.
+- Tautan ke luar dibuka di browser bawaan Windows. Hanya `http`, `https`, dan `tel` yang diteruskan.
+- `installer/imove.iss` (Inno Setup) memasang per pengguna ke `%LOCALAPPDATA%\Programs\iMove` tanpa hak admin, membuat
+  shortcut, mendaftar di Settings › Apps, memberi tahu bila WebView2 Runtime tidak ada, dan meminta aplikasi ditutup
+  (lewat mutex bernama) sebelum memperbarui atau melepas. Uninstaller bertanya dulu sebelum menghapus data pengguna.
+- Pembaruan versi awal ini masih dengan menjalankan installer versi baru di atas yang lama. Pembaruan otomatis
+  (Velopack) direncanakan di bawah.
+
 ## Tahap 2: aplikasi Windows (C# + WPF)
 
 | Bagian | Rencana |
 | --- | --- |
-| Runtime | .NET 8 LTS, WPF, pola MVVM (CommunityToolkit.Mvvm) |
+| Runtime | .NET 10 LTS (.NET 8 berhenti didukung 10 November 2026), WPF, pola MVVM (CommunityToolkit.Mvvm) |
 | Isi | Membaca folder `data/` yang sama (disalin saat build) |
 | Peta | Mapsui dengan ubin jalan (`data/peta/ubin/`) untuk peta ringkas dan pencarian rute (logika `rute.ts` dipindahkan ke C#), ubin OSM untuk peta detail |
 | Video | WebView2 untuk YouTube, `MediaElement` untuk MP4 lokal di folder `video/` |
