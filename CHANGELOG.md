@@ -8,6 +8,7 @@ dan versinya mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 ### Ditambahkan
 
 - Versi awal aplikasi Windows: prototipe dalam jendela WPF lewat WebView2, dengan installer per pengguna (tanpa hak admin, shortcut Start Menu dan desktop, terdaftar di Settings › Apps) dan uninstaller yang bertanya dulu sebelum menghapus data pengguna. Dibangun dan diuji otomatis di runner Windows.
+- Pembaruan otomatis aplikasi Windows tanpa menjalankan installer lagi: iMove mengunduh paket delta dari GitHub Releases di latar belakang, lalu menawarkan Mulai ulang sekarang atau memasangnya saat dibuka lagi.
 - Peta ringkas kini bisa diperkecil sampai seluruh Indonesia: Sumatra, Kalimantan, Sulawesi, Bali, Nusa Tenggara, dan pulau lain ikut tergambar.
 - Label nama di peta ringkas seperti di peta detail: laut, pulau, provinsi, kabupaten/kota, kecamatan, desa, kampung, perumahan, sekolah, toko, dan nama jalan, muncul sesuai zoom tanpa saling menumpuk.
 - Peta ringkas bergaya peta jalan: laut biru dengan bentuk pulau dari garis pantai, danau, waduk, dan sungai biru, jalan kecil putih bergaris tepi, jalan raya kuning, dan jalan tol oranye. Lebar jalan mengikuti zoom.

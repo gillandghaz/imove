@@ -111,8 +111,14 @@ prototype/dist ──► publish/web/ ──► WebView2 (https://imove.example/
 - `installer/imove.iss` (Inno Setup) memasang per pengguna ke `%LOCALAPPDATA%\Programs\iMove` tanpa hak admin, membuat
   shortcut, mendaftar di Settings › Apps, memberi tahu bila WebView2 Runtime tidak ada, dan meminta aplikasi ditutup
   (lewat mutex bernama) sebelum memperbarui atau melepas. Uninstaller bertanya dulu sebelum menghapus data pengguna.
-- Pembaruan versi awal ini masih dengan menjalankan installer versi baru di atas yang lama. Pembaruan otomatis
-  (Velopack) direncanakan di bawah.
+- **Pembaruan otomatis (Velopack).** Installer berisi paket portable Velopack: `iMove.exe` kecil sebagai peluncur,
+  `Update.exe`, dan aplikasinya di `current\`. Saat dibuka, `Pembaruan.cs` mengecek `releases.win.json` di pra-rilis
+  GitHub terbaru (atau folder/alamat di `IMOVE_SUMBER_PEMBARUAN`), mengunduh paket delta bila ada, memeriksa SHA-256,
+  dan menampilkan bilah **Mulai ulang sekarang**. Pembaruan yang sudah diunduh juga dipasang otomatis saat iMove dibuka
+  lagi. Setelah diperbarui, versi di Settings › Apps disamakan. Uninstaller menghapus folder `current\` dan `packages\`
+  milik Velopack juga.
+- **Rilis.** Tag `v*` membangun ulang, mengambil rilis sebelumnya supaya `vpk pack` bisa membuat paket delta, lalu
+  menerbitkan pra-rilis berisi installer, `SHA256SUMS.txt`, `releases.win.json`, dan paket `.nupkg`.
 
 ## Tahap 2: aplikasi Windows (C# + WPF)
 

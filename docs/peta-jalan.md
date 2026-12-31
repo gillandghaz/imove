@@ -15,6 +15,8 @@
 ## Tahap 2: aplikasi Windows
 
 - [x] Versi awal: prototipe dalam jendela WPF lewat WebView2 di folder `app/`, dengan installer dan uninstaller Inno Setup
+- [x] Pembaruan otomatis lewat Velopack dari pra-rilis GitHub, diuji otomatis di CI
+- [ ] Rilis pertama (tag `v0.1.0`) supaya pembaruan otomatis punya sumber
 - [ ] Coba installer dan uninstaller di beberapa komputer Windows sekolah
 - [ ] Putuskan: tetap memakai WebView2, atau pindahkan halaman satu per satu ke WPF asli
 - [ ] Proyek .NET 8 WPF di folder `app/` yang membaca `data/`

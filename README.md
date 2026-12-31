@@ -81,21 +81,26 @@ lewat Microsoft Edge WebView2, jadi semua fitur prototipe langsung ikut. Install
 - **Installer**: dipasang per pengguna tanpa hak admin ke `%LOCALAPPDATA%\Programs\iMove`, membuat shortcut Start Menu
   (dan desktop bila dicentang), serta terdaftar di Settings › Apps. Runtime .NET sudah ikut, jadi tidak perlu memasang
   apa pun lagi.
+- **Pembaruan otomatis**: saat dibuka, iMove mengecek rilis terbaru di
+  [GitHub Releases](https://github.com/gillandghaz/imove/releases), mengunduh paket delta (atau paket penuh) di latar
+  belakang lewat [Velopack](https://velopack.io/), memeriksa SHA-256-nya, lalu menawarkan **Mulai ulang sekarang**.
+  Kalau dipilih **Nanti saja**, pembaruan terpasang sendiri saat iMove dibuka lagi. Installer tidak perlu dijalankan lagi.
+  Untuk sekolah tanpa akses GitHub, sumbernya bisa diganti ke folder jaringan lewat variabel lingkungan
+  `IMOVE_SUMBER_PEMBARUAN`.
 - **Uninstaller**: dari Settings › Apps atau Start Menu. Program, shortcut, dan entri registri dihapus. Data pengguna
   (nama panggilan, kontak keluarga, tempat tersimpan, kemajuan) ada di `%LOCALAPPDATA%\iMove` dan hanya dihapus kalau
   dijawab **Ya** saat ditanya.
 
-Installer dibangun oleh workflow [Aplikasi Windows](.github/workflows/windows.yml) di setiap pull request yang mengubah
-aplikasi atau isinya, dan di setiap tag `v*`. Unduh dari tab Actions, bagian Artifacts. Workflow itu juga mencoba
-memasang, membuka, dan melepas aplikasi di Windows.
+Installer dan paket pembaruan dibangun oleh workflow [Aplikasi Windows](.github/workflows/windows.yml) di setiap pull
+request yang mengubah aplikasi atau isinya. Unduh dari tab Actions, bagian Artifacts. Workflow itu juga mencoba memasang,
+membuka, memperbarui ke versi uji tanpa installer, dan melepas aplikasi di Windows.
 
-Membangun sendiri di Windows (butuh Node.js 22, .NET SDK 10, dan Inno Setup 6.3 atau lebih baru):
+Untuk merilis versi baru: naikkan `<Version>` di `app/iMove.csproj`, lalu buat tag yang sama (misalnya `v0.2.0`). Workflow
+menerbitkan pra-rilis GitHub berisi installer dan paket pembaruan, dan aplikasi yang sudah terpasang memperbarui dirinya.
+Repositori ini publik, jadi rilisnya juga bisa dilihat siapa saja.
 
-```sh
-cd prototype && npm ci && npm run build && cd ..
-dotnet publish app/iMove.csproj -c Release -o publish
-iscc installer\imove.iss      # perlu installer\Indonesian.isl, lihat workflow
-```
+Membangun sendiri di Windows (butuh Node.js 22, .NET SDK 10, alat `vpk` 1.2.161, dan Inno Setup 6.3 atau lebih baru).
+Urutan lengkapnya ada di komentar atas [`installer/imove.iss`](installer/imove.iss).
 
 ## Struktur
 
