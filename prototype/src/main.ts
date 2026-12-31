@@ -78,7 +78,19 @@ function kerangka(app: HTMLElement) {
 
 let bersihkan: (() => void) | undefined;
 
-function render(utama: HTMLElement, transisi = true) {
+/**
+ * Setiap halaman memasang pendengar klik pada wadahnya. Kalau wadahnya dipakai ulang, pendengar halaman lama ikut
+ * berjalan di halaman baru (misalnya klik video di Beranda malah membuka Edukasi). Karena itu setiap ganti halaman
+ * memakai elemen `.utama` baru yang bersih, dengan id, kelas, dan atribut yang sama.
+ */
+function wadahBaru(): HTMLElement {
+  const lama = document.querySelector<HTMLElement>('.utama')!;
+  const baru = lama.cloneNode(false) as HTMLElement;
+  lama.replaceWith(baru);
+  return baru;
+}
+
+function render(transisi = true) {
   const { rute, param, nav } = cariRute(location.hash);
   document.querySelectorAll<HTMLAnchorElement>('[data-nav]').forEach((a) => {
     if (a.dataset['nav'] === nav) a.setAttribute('aria-current', 'page');
@@ -86,7 +98,8 @@ function render(utama: HTMLElement, transisi = true) {
   });
   const ganti = () => {
     bersihkan?.();
-    utama.replaceChildren();
+    bersihkan = undefined;
+    const utama = wadahBaru();
     bersihkan = rute.tampil(utama, param) ?? undefined;
     document.title = `${rute.judul} | iMove`;
     utama.scrollTop = 0;
@@ -104,7 +117,6 @@ function mulai() {
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => terapkanPengaturan(simpanan.get()));
 
   kerangka(app);
-  const utama = app.querySelector<HTMLElement>('.utama')!;
   const offline = app.querySelector<HTMLElement>('[data-offline]')!;
   const cekJaringan = () => (offline.hidden = navigator.onLine);
   addEventListener('online', cekJaringan);
@@ -112,11 +124,11 @@ function mulai() {
   cekJaringan();
 
   if (!location.hash) history.replaceState(null, '', '#/beranda');
-  addEventListener('hashchange', () => render(utama));
-  render(utama, false);
+  addEventListener('hashchange', () => render());
+  render(false);
 
   if (!simpanan.get().sudahSambutan)
-    void import('./komponen/sambutan').then((m) => m.bukaSambutan(() => render(utama, false)));
+    void import('./komponen/sambutan').then((m) => m.bukaSambutan(() => render(false)));
 }
 
 mulai();
