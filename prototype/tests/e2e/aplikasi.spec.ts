@@ -1,0 +1,173 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+
+/** Lewati layar sambutan dan blokir semua permintaan ke luar supaya uji stabil dan offline. */
+async function siapkan(page: Page, keadaan: Record<string, unknown> = {}) {
+  await page.addInitScript((k) => {
+    localStorage.setItem('imove:keadaan', JSON.stringify({ versi: 1, sudahSambutan: true, nama: 'Rani', ...k }));
+  }, keadaan);
+  await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+}
+
+async function cekAksesibilitas(page: Page) {
+  const hasil = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+  const berat = hasil.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+  expect(berat.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+}
+
+test.describe('Beranda', () => {
+  test('menyapa pengguna dan menampilkan empat menu', async ({ page }) => {
+    await siapkan(page);
+    await page.goto('./#/beranda');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Rani');
+    const menu = page.getByRole('navigation', { name: 'Menu belajar' }).getByRole('link');
+    await expect(menu).toHaveCount(4);
+    await expect(menu.nth(0)).toContainText('Panduan Lalu Lintas');
+    await expect(menu.nth(1)).toContainText('Kamus Rambu');
+    await expect(menu.nth(2)).toContainText('Kuis Seru');
+    await expect(menu.nth(3)).toContainText('Doa Perjalanan');
+    await cekAksesibilitas(page);
+  });
+
+  test('sambutan muncul sekali untuk pengguna baru', async ({ page }) => {
+    await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+    await page.goto('./#/beranda');
+    const dialog = page.getByRole('dialog', { name: 'Selamat datang di iMove' });
+    await expect(dialog).toBeVisible();
+    await dialog.getByLabel('Siapa nama panggilanmu?').fill('Bima');
+    await dialog.getByRole('button', { name: 'Mulai' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Bima');
+    await page.reload();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+  });
+
+  test('tombol darurat membuka nomor penting dan bisa ditutup dengan Esc', async ({ page }) => {
+    await siapkan(page);
+    await page.goto('./#/beranda');
+    await page.getByRole('button', { name: 'Darurat' }).first().click();
+    const dialog = page.getByRole('dialog', { name: 'Darurat' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('link', { name: /112/ })).toHaveAttribute('href', 'tel:112');
+    await cekAksesibilitas(page);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+  });
+
+  test('kontak keluarga tersimpan di perangkat', async ({ page }) => {
+    await siapkan(page);
+    await page.goto('./#/beranda');
+    await page.getByRole('button', { name: 'Darurat' }).first().click();
+    const dialog = page.getByRole('dialog', { name: 'Darurat' });
+    await dialog.getByLabel('Nama').fill('Ibu');
+    await dialog.getByLabel('Nomor HP').fill('0812 3456 7890');
+    await dialog.getByRole('button', { name: 'Simpan kontak' }).click();
+    await expect(dialog.getByRole('link', { name: '0812 3456 7890' })).toHaveAttribute('href', 'tel:081234567890');
+  });
+});
+
+test.describe('Navigasi', () => {
+  test('rel lampu menandai halaman aktif', async ({ page }) => {
+    await siapkan(page);
+    await page.goto('./#/beranda');
+    const nav = page.getByRole('navigation', { name: 'Navigasi utama' });
+    for (const [label, judul] of [
+      ['Peta Aman', 'Peta Aman'],
+      ['Edukasi', 'Edukasi'],
+      ['Lainnya', 'Lainnya'],
+    ]) {
+      await nav.getByRole('link', { name: label }).click();
+      await expect(nav.getByRole('link', { name: label })).toHaveAttribute('aria-current', 'page');
+      await expect(page.getByRole('heading', { level: 1, name: judul })).toBeVisible();
+    }
+  });
+});
+
+test.describe('Peta Aman', () => {
+  test('filter pesepeda mengganti daftar rute dan titik rawan bisa dibuka', async ({ page }) => {
+    await siapkan(page);
+    await page.goto('./#/peta');
+    const rute = page.locator('[data-daftar-rute] button');
+    await expect(rute.first()).toBeVisible();
+    const jumlahJalan = await rute.count();
+    await page.getByRole('button', { name: 'Pesepeda' }).click();
+    await expect(page.getByRole('button', { name: 'Pesepeda' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(rute.first()).toContainText('Dari arah Ciawi');
+    expect(await rute.count()).not.toBe(jumlahJalan);
+    await page.locator('[data-daftar-titik] button').first().click();
+    await expect(page.locator('.detail-titik')).toContainText('Yang sebaiknya dilakukan');
+    await cekAksesibilitas(page);
+  });
+
+  test('tetap bisa dipakai tanpa internet', async ({ page, context }) => {
+    await siapkan(page);
+    await page.goto('./#/peta');
+    await expect(page.locator('.leaflet-overlay-pane path').first()).toBeAttached();
+    await context.setOffline(true);
+    await expect(page.locator('[data-offline]')).toBeVisible();
+    await page.getByRole('button', { name: 'Pesepeda' }).click();
+    await expect(page.locator('.leaflet-overlay-pane path').first()).toBeAttached();
+    await context.setOffline(false);
+  });
+});
+
+test.describe('Edukasi', () => {
+  test('video dikelompokkan per topik dan menampilkan durasi', async ({ page }) => {
+    await siapkan(page);
+    await page.goto('./#/edukasi');
+    await expect(page.getByRole('heading', { level: 2 })).toHaveCount(4);
+    await expect(page.locator('.kartu-video .durasi').first()).toHaveText(/\d+:\d{2}/);
+    await page.getByRole('button', { name: /Memahami Rambu/ }).click();
+    await expect(page.getByRole('heading', { level: 2 })).toHaveCount(1);
+    await cekAksesibilitas(page);
+  });
+});
+
+test.describe('Kamus Rambu', () => {
+  test('pencarian menyaring rambu dan detail bisa dibuka', async ({ page }) => {
+    await siapkan(page);
+    await page.goto('./#/rambu');
+    await page.getByLabel('Cari rambu').fill('sepeda');
+    await expect(page.locator('.kartu-rambu')).toHaveCount(2);
+    await page.locator('.kartu-rambu').first().click();
+    await expect(page.getByRole('dialog')).toContainText('Artinya');
+    await cekAksesibilitas(page);
+  });
+});
+
+test.describe('Kuis Seru', () => {
+  test('bisa diselesaikan dengan keyboard dan menyimpan skor', async ({ page }) => {
+    await siapkan(page);
+    await page.goto('./#/kuis');
+    await page.getByRole('button', { name: 'Mulai kuis' }).click();
+    for (let i = 0; i < 10; i++) {
+      await expect(page.getByText(`Soal ${i + 1} dari 10`)).toBeVisible();
+      await page.keyboard.press('1');
+      await expect(page.locator('.umpan')).toBeVisible();
+      await page.locator('[data-lanjut]').click();
+    }
+    await expect(page.getByRole('heading', { name: /Lampu (hijau|kuning|merah)/ })).toBeVisible();
+    await cekAksesibilitas(page);
+    const k = await page.evaluate(() => JSON.parse(localStorage.getItem('imove:keadaan') ?? '{}'));
+    expect(k.kuisDimainkan).toBe(1);
+  });
+});
+
+test.describe('Doa dan Lainnya', () => {
+  test('doa tampil dengan teks Arab', async ({ page }) => {
+    await siapkan(page);
+    await page.goto('./#/doa');
+    await expect(page.locator('.arab[lang="ar"]')).toHaveCount(4);
+    await cekAksesibilitas(page);
+  });
+
+  test('ukuran teks dan tema bisa diubah', async ({ page }) => {
+    await siapkan(page);
+    await page.goto('./#/lainnya');
+    await page.getByRole('button', { name: 'Sangat besar' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-ukuran', 'sangat-besar');
+    await page.getByRole('button', { name: 'Gelap' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-tema', 'gelap');
+    await cekAksesibilitas(page);
+  });
+});

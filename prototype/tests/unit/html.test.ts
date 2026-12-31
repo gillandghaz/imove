@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { describe, expect, it } from 'vitest';
+import { html, mentah } from '../../src/lib/html';
+
+describe('html', () => {
+  it('meng-escape nilai teks', () => {
+    expect(html`<p>${'<b>"x"</b>'}</p>`.isi).toBe('<p>&lt;b&gt;&quot;x&quot;&lt;/b&gt;</p>');
+  });
+
+  it('menyisipkan HTML mentah dan daftar apa adanya', () => {
+    const isi = html`<ul>
+        ${['a', 'b'].map((x) => html`<li>${x}</li>`)}
+      </ul>
+      ${mentah('<hr>')}`;
+    expect(isi.isi).toBe('<ul><li>a</li><li>b</li></ul><hr>');
+  });
+
+  it('mengabaikan null, undefined, dan false', () => {
+    expect(html`${null}${undefined}${false}${0}`.isi).toBe('0');
+  });
+});
