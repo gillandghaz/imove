@@ -8,10 +8,8 @@ describe('html', () => {
   });
 
   it('menyisipkan HTML mentah dan daftar apa adanya', () => {
-    const isi = html`<ul>
-        ${['a', 'b'].map((x) => html`<li>${x}</li>`)}
-      </ul>
-      ${mentah('<hr>')}`;
+    const daftar = ['a', 'b'].map((x) => html`<li>${x}</li>`);
+    const isi = html`<ul>${daftar}</ul>${mentah('<hr>')}`;
     expect(isi.isi).toBe('<ul><li>a</li><li>b</li></ul><hr>');
   });
 

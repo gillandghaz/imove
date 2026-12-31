@@ -25,7 +25,7 @@ const [video, kuis, rambu, panduan, doa, darurat, tips, titik, rute, atur] = awa
 
 const simbolGambar =
   (await readFile(resolve(folder, '../prototype/src/rambu/gambar.ts'), 'utf8'))
-    .match(/^\s{2}'?([a-z0-9-]+)'?: /gm)
+    .match(/^\s{2}'?([a-z0-9-]+)'?:/gm)
     ?.map((s) => s.trim().replace(/'|:/g, '')) ?? [];
 
 unik(video.video, 'video');
