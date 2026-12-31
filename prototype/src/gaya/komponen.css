@@ -247,6 +247,7 @@
   /* ---------- Formulir ---------- */
   .isian {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--r-2);
   }
   .isian label {

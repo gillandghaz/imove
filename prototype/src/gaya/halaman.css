@@ -1183,6 +1183,7 @@
   }
   .pengaturan {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--r-5);
   }
   .pengaturan h2 {
@@ -1198,9 +1199,12 @@
   }
   .segmen.penuh {
     display: flex;
+    flex-wrap: wrap;
+    border-radius: 22px;
   }
   .segmen.penuh button {
-    flex: 1;
+    flex: 1 1 auto;
+    min-width: 0;
     justify-content: center;
     padding-inline: var(--r-2);
   }

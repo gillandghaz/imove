@@ -13,7 +13,11 @@ describe('html', () => {
     expect(isi.isi).toBe('<ul><li>a</li><li>b</li></ul><hr>');
   });
 
-  it('mengabaikan null, undefined, dan false', () => {
-    expect(html`${null}${undefined}${false}${0}`.isi).toBe('0');
+  it('mengabaikan null dan undefined', () => {
+    expect(html`${null}${undefined}${0}`.isi).toBe('0');
+  });
+
+  it('menulis boolean sebagai teks untuk atribut ARIA', () => {
+    expect(html`<button aria-pressed="${false}"></button>`.isi).toBe('<button aria-pressed="false"></button>');
   });
 });

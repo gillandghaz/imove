@@ -28,7 +28,8 @@ export function escape(teks: string): string {
 type Nilai = string | number | boolean | null | undefined | HtmlMentah | Nilai[];
 
 function ubah(nilai: Nilai): string {
-  if (nilai === null || nilai === undefined || nilai === false) return '';
+  // Boolean ditulis apa adanya ("true"/"false") supaya atribut ARIA seperti aria-pressed selalu bernilai valid.
+  if (nilai === null || nilai === undefined) return '';
   if (Array.isArray(nilai)) return nilai.map(ubah).join('');
   if (adalahMentah(nilai)) return nilai.isi;
   return escape(String(nilai));
