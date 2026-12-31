@@ -112,6 +112,8 @@ interface Titik {
 const BATAS_JABAR = L.latLngBounds([-7.9, 106.3], [-5.8, 108.9]);
 /** Batas geser peta: Indonesia dan sekitarnya, supaya pulau-pulau lain bisa dilihat. Rute tetap hanya di Jawa Barat. */
 const BATAS_PETA = L.latLngBounds([-12, 94], [8, 142]);
+/** Tingkat zoom saat sebuah tempat dipilih, cukup dekat untuk melihat jalan dan bangunan di sekitarnya. */
+const ZOOM_FOKUS = 17.5;
 
 type Mode = 'jelajah' | 'tempat' | 'arah';
 type Kolom = 'dari' | 'ke';
@@ -261,6 +263,8 @@ export function tampilPeta(wadah: HTMLElement): () => void {
   };
   let hasil: HasilRute | null = null;
   let lokasiSaya: LatLon | null = null;
+  /** Tombol Mulai di kartu tempat: navigasi langsung dimulai begitu rute dari lokasi saya selesai dihitung. */
+  let mulaiOtomatis = false;
   let diLuar = false;
 
   const titikDari = (c: number[]): LatLon[] => {
@@ -985,6 +989,10 @@ export function tampilPeta(wadah: HTMLElement): () => void {
       gambarGarisRute(geser);
       gambarPin();
       tampilPanel();
+      if (mulaiOtomatis) {
+        mulaiOtomatis = false;
+        if (h) void mulaiNavigasi(false);
+      }
     })();
   }
 
@@ -1063,10 +1071,17 @@ export function tampilPeta(wadah: HTMLElement): () => void {
     const tp = keadaan.tempat!;
     const x = tp.sekolahId ? sekolah.find((y) => y.id === tp.sekolahId) : undefined;
     return html`${kotakCari()}
-      <div class="kartu-panel">
+      <div class="kartu-panel" role="region" aria-label="Keterangan tempat">
         <div class="kartu-tempat">
-          <p class="tempat-jenis">${tp.jenis === 'pin' ? 'Titik dipilih' : NAMA_JENIS[tp.jenis ?? 'jalan']}</p>
-          <h2>${tp.jenis === 'pin' ? alamatLengkap(tp.posisi).utama : tp.nama}</h2>
+          <div class="tempat-kepala">
+            <div>
+              <p class="tempat-jenis">${tp.jenis === 'pin' ? 'Titik dipilih' : NAMA_JENIS[tp.jenis ?? 'jalan']}</p>
+              <h2>${tp.jenis === 'pin' ? alamatLengkap(tp.posisi).utama : tp.nama}</h2>
+            </div>
+            <button class="tombol-ikon tutup-kartu" data-tutup-tempat aria-label="Tutup keterangan tempat">
+              ${ikon('tutup', 18)}
+            </button>
+          </div>
           <div class="tempat-alamat">
             ${ikon('pin', 16)}
             <span
@@ -1149,8 +1164,8 @@ export function tampilPeta(wadah: HTMLElement): () => void {
             <button class="aksi-bulat utama" data-rute-ke>
               <span>${ikon('rute', 20)}</span>Rute
             </button>
-            <button class="aksi-bulat" data-berangkat-dari>
-              <span>${ikon('titik', 20)}</span>Berangkat dari sini
+            <button class="aksi-bulat" data-mulai-ke aria-label="Mulai navigasi dari lokasi saya ke sini">
+              <span>${ikon('lurus', 20)}</span>Mulai
             </button>
             ${
               tp.simpananId
@@ -1164,6 +1179,9 @@ export function tampilPeta(wadah: HTMLElement): () => void {
                   <span>${ikon('simpan', 20)}</span>Simpan
                 </button>`
             }
+            <button class="aksi-bulat" data-berangkat-dari>
+              <span>${ikon('titik', 20)}</span>Berangkat dari sini
+            </button>
           </div>
         </div>
       </div>`;
@@ -1379,14 +1397,49 @@ export function tampilPeta(wadah: HTMLElement): () => void {
   }
 
   // ---------- Tindakan ----------
+  const kurangGerak = () =>
+    document.documentElement.dataset['gerak'] === 'kurang' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /**
+   * Zoom ke tempat yang dipilih seperti Google Maps: peta terbang ke tempat itu, lalu tempatnya diletakkan di tengah
+   * bagian peta yang tidak tertutup kartu keterangan (kanan kartu di layar lebar, di atas kartu di layar sempit).
+   */
+  function fokusKe(p: LatLon, animasi = true) {
+    const z = Math.max(peta.getZoom(), ZOOM_FOKUS);
+    const kotakPeta = elPeta.getBoundingClientRect();
+    const kartu = elPanel.querySelector('.kartu-panel')?.getBoundingClientRect();
+    const cari = elPanel.querySelector('.kotak-cari')?.getBoundingClientRect();
+    let x = kotakPeta.width / 2;
+    let y = kotakPeta.height / 2;
+    if (kartu && kartu.width) {
+      if (lebar()) x = (kartu.right - kotakPeta.left + kotakPeta.width) / 2;
+      else {
+        const atas = cari ? cari.bottom - kotakPeta.top : 0;
+        y = Math.max(atas + 40, (atas + kartu.top - kotakPeta.top) / 2);
+      }
+    }
+    const geser = L.point(x - kotakPeta.width / 2, y - kotakPeta.height / 2);
+    const pusat = peta.unproject(peta.project(p, z).subtract(geser), z);
+    if (animasi && !kurangGerak()) peta.flyTo(pusat, z, { duration: 1.1, easeLinearity: 0.2 });
+    else peta.setView(pusat, z, { animate: false });
+  }
+
+  /** Kembali ke tampilan awal peta: seluruh Kecamatan Caringin. */
+  function kembaliKeCaringin() {
+    if (!batasKec.length) return;
+    const batas = L.latLngBounds(titikDari(batasKec));
+    if (kurangGerak()) peta.fitBounds(batas, { paddingTopLeft: geserKiri(), animate: false });
+    else peta.flyToBounds(batas, { duration: 0.9, paddingTopLeft: geserKiri() });
+  }
+
   function pilihTempat(tp: Titik & { jenis?: JenisTempat | 'pin' }) {
     keadaan.mode = 'tempat';
     keadaan.tempat = tp;
     keadaan.menyimpan = false;
     if (tp.sekolahId) simpanan.ubah({ sekolahKu: tp.sekolahId });
-    peta.flyTo(tp.posisi, Math.max(peta.getZoom(), 16), { duration: 0.6 });
     gambarPin();
     tampilPanel();
+    fokusKe(tp.posisi);
   }
 
   function bukaArah(isi: Partial<Record<Kolom, Titik | null>>) {
@@ -1403,6 +1456,7 @@ export function tampilPeta(wadah: HTMLElement): () => void {
 
   function pakaiLokasi(kolom: Kolom | null) {
     if (!('geolocation' in navigator)) {
+      mulaiOtomatis = false;
       toast('Perangkat ini tidak bisa membaca lokasi. Ketuk peta untuk memilih titik.');
       return;
     }
@@ -1410,6 +1464,7 @@ export function tampilPeta(wadah: HTMLElement): () => void {
       (pos) => {
         const p: LatLon = [pos.coords.latitude, pos.coords.longitude];
         if (!BATAS_JABAR.contains(p)) {
+          mulaiOtomatis = false;
           toast('Lokasimu di luar wilayah peta. Ketuk peta untuk memilih titik.');
           return;
         }
@@ -1420,7 +1475,10 @@ export function tampilPeta(wadah: HTMLElement): () => void {
           else hitungRute();
         } else peta.flyTo(p, 17, { duration: 0.6 });
       },
-      () => toast('Lokasi tidak bisa dibaca. Izinkan akses lokasi atau ketuk peta.'),
+      () => {
+        mulaiOtomatis = false;
+        toast('Lokasi tidak bisa dibaca. Izinkan akses lokasi atau ketuk peta.');
+      },
       { enableHighAccuracy: true, timeout: 8000 },
     );
   }
@@ -1729,14 +1787,28 @@ export function tampilPeta(wadah: HTMLElement): () => void {
     } else if ('tutupTempat' in d) {
       keadaan.mode = 'jelajah';
       keadaan.tempat = null;
+      keadaan.menyimpan = false;
       gambarPin();
       tampilPanel();
+      kembaliKeCaringin();
+      elPanel.querySelector<HTMLInputElement>('#cari-tempat')?.focus({ preventScroll: true });
     } else if ('bukaArah' in d) bukaArah({ dari: keadaan.dari, ke: keadaan.ke });
     else if ('ruteKe' in d && keadaan.tempat) {
       const { jenis: _j, ...tp } = keadaan.tempat;
       void _j;
       const tujuan = { ...tp, nama: tp.nama === 'Titik dipilih' ? alamat(tp.posisi) : tp.nama };
       bukaArah({ ke: tujuan, dari: keadaan.dari ?? (lokasiSaya ? { nama: 'Lokasi saya', posisi: lokasiSaya } : null) });
+    } else if ('mulaiKe' in d && keadaan.tempat) {
+      // Seperti tombol Mulai di Google Maps: rute dari lokasi saya ke tempat ini, lalu navigasi langsung berjalan.
+      const { jenis: _j, ...tp } = keadaan.tempat;
+      void _j;
+      const tujuan = { ...tp, nama: tp.nama === 'Titik dipilih' ? alamat(tp.posisi) : tp.nama };
+      mulaiOtomatis = true;
+      if (lokasiSaya) bukaArah({ ke: tujuan, dari: { nama: 'Lokasi saya', posisi: lokasiSaya } });
+      else {
+        bukaArah({ ke: tujuan, dari: null });
+        pakaiLokasi('dari');
+      }
     } else if ('berangkatDari' in d && keadaan.tempat) {
       const { jenis: _j, ...tp } = keadaan.tempat;
       void _j;
@@ -1763,6 +1835,7 @@ export function tampilPeta(wadah: HTMLElement): () => void {
       tampilPanel();
     } else if ('dekati' in d && keadaan.tempat) peta.flyTo(keadaan.tempat.posisi, 18, { duration: 0.6 });
     else if ('tutupArah' in d) {
+      mulaiOtomatis = false;
       keadaan.mode = keadaan.tempat ? 'tempat' : 'jelajah';
       keadaan.pilihDiPeta = null;
       grupRute.clearLayers();
@@ -1893,9 +1966,9 @@ export function tampilPeta(wadah: HTMLElement): () => void {
     gambarRawan();
     if (keadaan.mode === 'arah' && keadaan.dari && keadaan.ke) hitungRute();
     else if (keadaan.tempat) {
-      peta.setView(keadaan.tempat.posisi, 16, { animate: false });
       gambarPin();
       tampilPanel();
+      fokusKe(keadaan.tempat.posisi, false);
     } else peta.fitBounds(L.latLngBounds(titikDari(batasKec)), { paddingTopLeft: geserKiri(), animate: false });
     // Lapisan dasar digambar setelah posisi awal peta tetap, supaya tidak memuat ubin yang langsung ditinggalkan.
     dasarSiap = true;
