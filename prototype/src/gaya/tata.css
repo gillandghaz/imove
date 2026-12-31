@@ -106,7 +106,14 @@
     min-width: 0;
     min-height: 0;
     overflow: auto;
+    /* Ruang batang gulir selalu disediakan, supaya isi tidak bergeser saat halaman berubah dari panjang ke pendek
+       (misalnya ganti tag topik di Edukasi). */
+    scrollbar-gutter: stable;
     view-transition-name: isi;
+  }
+  /* Peta layar penuh tidak pernah digulir, jadi tidak perlu ruang batang gulir. */
+  .utama:has(> .layar-peta) {
+    scrollbar-gutter: auto;
   }
   .halaman {
     min-height: 100%;
