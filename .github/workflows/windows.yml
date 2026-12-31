@@ -1,0 +1,137 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Membangun aplikasi Windows (WPF + WebView2) beserta installer dan uninstaller-nya (Inno Setup),
+# lalu mencoba memasang, membuka, dan melepasnya di runner Windows. Hasilnya bisa diunduh dari tab Actions.
+name: Aplikasi Windows
+
+on:
+  pull_request:
+    paths: [app/**, installer/**, prototype/**, data/**, .github/workflows/windows.yml]
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: 'true'
+  DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
+  # Terjemahan Indonesia resmi-komunitas dari repositori Inno Setup, dikunci ke satu commit dan dicek SHA-256-nya.
+  ISL_URL: https://raw.githubusercontent.com/jrsoftware/issrc/c2913c993858a781fcb455bac8b8949c1c366cb8/Files/Languages/Unofficial/Indonesian.isl
+  ISL_SHA256: eda27ca7d4b0bd666d7ed0cc91a856842a0101d7cff12417998cfd1e12c92fba
+
+jobs:
+  bangun:
+    name: Aplikasi, installer, dan uji pasang
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: prototype/.nvmrc
+          cache: npm
+          cache-dependency-path: prototype/package-lock.json
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build prototipe
+        working-directory: prototype
+        run: |
+          npm ci
+          npm run build
+
+      - name: Tentukan versi
+        id: versi
+        run: |
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            $versi = $env:GITHUB_REF_NAME.TrimStart('v')
+          } else {
+            $versi = ([xml](Get-Content app/iMove.csproj -Raw)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+          }
+          if ($versi -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') { throw "Versi tidak sah: $versi" }
+          "versi=$versi" >> $env:GITHUB_OUTPUT
+          "angka=$(($versi -split '-')[0])" >> $env:GITHUB_OUTPUT
+
+      - name: Publish aplikasi
+        env:
+          VERSI: ${{ steps.versi.outputs.versi }}
+        run: dotnet publish app/iMove.csproj -c Release -o publish "-p:Version=$env:VERSI"
+
+      - name: Siapkan Inno Setup
+        run: |
+          Invoke-WebRequest $env:ISL_URL -OutFile installer/Indonesian.isl
+          $hash = (Get-FileHash installer/Indonesian.isl -Algorithm SHA256).Hash.ToLower()
+          if ($hash -ne $env:ISL_SHA256) { throw "SHA-256 Indonesian.isl tidak cocok: $hash" }
+          function Cari { Get-ChildItem "${env:ProgramFiles(x86)}\Inno Setup*\ISCC.exe", "$env:ProgramFiles\Inno Setup*\ISCC.exe" -ErrorAction SilentlyContinue | Select-Object -First 1 }
+          $iscc = Cari
+          if (-not $iscc) { choco install innosetup -y --no-progress; $iscc = Cari }
+          if (-not $iscc) { throw 'ISCC.exe tidak ditemukan' }
+          & $iscc.FullName /? | Select-Object -First 1
+          "ISCC=$($iscc.FullName)" >> $env:GITHUB_ENV
+
+      - name: Build installer
+        env:
+          VERSI: ${{ steps.versi.outputs.versi }}
+          ANGKA: ${{ steps.versi.outputs.angka }}
+        run: |
+          & $env:ISCC "/DVersiAplikasi=$env:VERSI" "/DVersiAngka=$env:ANGKA" installer/imove.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC gagal ($LASTEXITCODE)" }
+          Push-Location installer/keluaran
+          Get-ChildItem *.exe | ForEach-Object { '{0}  {1}' -f (Get-FileHash $_ -Algorithm SHA256).Hash.ToLower(), $_.Name } |
+            Set-Content SHA256SUMS.txt -Encoding ascii
+          Get-ChildItem | Format-Table Name, @{ n = 'MB'; e = { [math]::Round($_.Length / 1MB, 1) } }
+          Pop-Location
+          $mb = (Get-ChildItem publish -Recurse -File | Measure-Object Length -Sum).Sum / 1MB
+          "Ukuran setelah dipasang: {0:N0} MB" -f $mb
+
+      - name: Uji pasang, buka, dan lepas
+        run: |
+          $setup = Get-ChildItem installer/keluaran/*.exe | Select-Object -First 1
+          $p = Start-Process $setup.FullName -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/LOG=pasang.log' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { Get-Content pasang.log; throw "Installer keluar dengan kode $($p.ExitCode)" }
+
+          $folder = Join-Path $env:LOCALAPPDATA 'Programs\iMove'
+          foreach ($b in 'iMove.exe', 'web\index.html', 'unins000.exe') {
+            if (-not (Test-Path (Join-Path $folder $b))) { throw "Tidak terpasang: $b" }
+          }
+          $kunci = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{6C373F6C-8611-4959-9895-C100966938BC}_is1'
+          if (-not (Test-Path $kunci)) { throw 'Tidak terdaftar di Apps & features' }
+          $start = Join-Path ([Environment]::GetFolderPath('Programs')) 'iMove.lnk'
+          if (-not (Test-Path $start)) { throw 'Shortcut Start Menu tidak ada' }
+
+          # Buka aplikasi sebentar: harus tetap berjalan dan WebView2 membuat folder datanya.
+          $app = Start-Process (Join-Path $folder 'iMove.exe') -PassThru
+          Start-Sleep -Seconds 20
+          if ($app.HasExited) { throw "iMove langsung tertutup (kode $($app.ExitCode))" }
+          $data = Join-Path $env:LOCALAPPDATA 'iMove\WebView2'
+          if (-not (Test-Path $data)) { throw 'Folder data WebView2 tidak dibuat' }
+          Stop-Process -Id $app.Id -Force
+          Start-Sleep -Seconds 3
+
+          # Lepas tanpa tanya: program, shortcut, dan entri registri hilang, data pengguna tetap.
+          Start-Process (Join-Path $folder 'unins000.exe') -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait
+          $exe = Join-Path $folder 'iMove.exe'
+          for ($i = 0; $i -lt 60 -and ((Test-Path $exe) -or (Test-Path $kunci)); $i++) { Start-Sleep -Seconds 1 }
+          if (Test-Path $exe) { throw 'Uninstaller tidak menghapus iMove.exe' }
+          if (Test-Path $kunci) { throw 'Entri Apps & features masih ada' }
+          if (Test-Path $start) { throw 'Shortcut Start Menu masih ada' }
+          if (-not (Test-Path $data)) { throw 'Data pengguna ikut terhapus padahal tidak dipilih' }
+          'Pasang, buka, dan lepas berhasil.'
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: imove-windows-${{ steps.versi.outputs.versi }}
+          path: installer/keluaran/
+          retention-days: 30
+          if-no-files-found: error

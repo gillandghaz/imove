@@ -1,0 +1,59 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!--
+  Aplikasi Windows iMove, versi awal: jendela WPF yang menampilkan prototipe (prototype/dist) lewat WebView2.
+  Build: jalankan `npm run build` di folder prototype dulu, lalu `dotnet publish app/iMove.csproj -c Release -o publish`.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>iMove</AssemblyName>
+    <RootNamespace>IMove</RootNamespace>
+    <ApplicationIcon>ikon.ico</ApplicationIcon>
+
+    <Version>0.1.0</Version>
+    <Product>iMove</Product>
+    <Description>Teman perjalanan ke sekolah: rute aman, rambu, video, dan kuis lalu lintas untuk pelajar.</Description>
+    <Copyright>Kontributor iMove, GPL-3.0-or-later</Copyright>
+    <NeutralLanguage>id</NeutralLanguage>
+
+    <!-- Siswa tidak perlu memasang .NET sendiri: runtime ikut di dalam installer. -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <SatelliteResourceLanguages>id;en</SatelliteResourceLanguages>
+
+    <!-- Build bisa diulang dan tidak menyimpan path komputer pembuatnya. -->
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <PathMap>$(MSBuildProjectDirectory)=/imove/app</PathMap>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+
+    <!-- Supaya proyek tetap bisa direstore dan dicek di Linux/macOS (CI, editor). -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+
+    <FolderWeb>$(MSBuildProjectDirectory)/../prototype/dist</FolderWeb>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4443.33" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="ikon.ico" />
+    <!-- Hasil build prototipe disalin ke folder web/ di samping iMove.exe. -->
+    <Content Include="$(FolderWeb)/**/*" Link="web/%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="CekFolderWeb" BeforeTargets="Build">
+    <Error Condition="!Exists('$(FolderWeb)/index.html')"
+           Text="prototype/dist belum ada. Jalankan `npm ci` lalu `npm run build` di folder prototype dulu." />
+  </Target>
+
+</Project>

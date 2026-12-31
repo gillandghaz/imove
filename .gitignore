@@ -29,3 +29,6 @@ desktop.ini
 # Alat unduh Overture Maps (Python)
 .venv-overture/
 __pycache__/
+
+# Hasil dotnet publish (aplikasi Windows)
+/publish/
