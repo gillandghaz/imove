@@ -82,6 +82,20 @@ test.describe('Navigasi', () => {
       else await expect(page.getByRole('heading', { level: 1, name: judul })).toBeVisible();
     }
   });
+
+  test('klik di satu halaman tidak menjalankan tombol halaman yang dibuka sebelumnya', async ({ page }) => {
+    await siapkan(page);
+    await page.goto('./#/edukasi');
+    await expect(page.getByRole('heading', { level: 1, name: 'Edukasi' })).toBeVisible();
+    await page.getByRole('navigation', { name: 'Navigasi utama' }).getByRole('link', { name: 'Beranda' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Rani');
+    // Kartu video di Beranda dulu juga memicu pendengar milik Edukasi, sehingga layar berpindah ke Edukasi.
+    await page.locator('main [data-video]').first().click();
+    await expect(page.locator('dialog[open]')).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    await expect(page).toHaveURL(/#\/beranda$/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Rani');
+  });
 });
 
 test.describe('Peta Aman', () => {
@@ -102,6 +116,14 @@ test.describe('Peta Aman', () => {
     await cari.press('Enter');
     await expect(page.locator('.kartu-tempat')).toContainText('Kec. Caringin', { timeout: 15_000 });
     await expect(page.locator('.kartu-tempat')).toContainText('Jawa Barat');
+    // Kartu keterangan punya Rute, Mulai, dan tombol X yang mengembalikan peta ke tampilan Caringin.
+    await expect(page.getByRole('button', { name: 'Mulai navigasi dari lokasi saya ke sini' })).toBeVisible();
+    await page.getByRole('button', { name: 'Tutup keterangan tempat' }).click();
+    await expect(page.locator('.kartu-tempat')).toHaveCount(0);
+    await expect(petunjuk).toContainText('sekolah ditampilkan');
+    await cari.fill('smpn 1 caringin');
+    await cari.press('Enter');
+    await expect(page.locator('.kartu-tempat')).toContainText('Kec. Caringin', { timeout: 15_000 });
 
     await page.getByRole('button', { name: 'Rute' }).first().click();
     await expect(page.locator('#kolom-ke')).toHaveValue(/SMP Negeri 1 Caringin/);
@@ -170,8 +192,12 @@ test.describe('Edukasi', () => {
     await page.goto('./#/edukasi');
     await expect(page.getByRole('heading', { level: 2 })).toHaveCount(4);
     await expect(page.locator('.kartu-video .durasi').first()).toHaveText(/\d+:\d{2}/);
+    const semua = await page.getByRole('button', { name: 'Semua topik' }).boundingBox();
     await page.getByRole('button', { name: /Memahami Rambu/ }).click();
     await expect(page.getByRole('heading', { level: 2 })).toHaveCount(1);
+    await expect(page.getByRole('button', { name: /Memahami Rambu/ })).toHaveAttribute('aria-pressed', 'true');
+    // Deretan tag topik tidak bergeser saat topik diganti.
+    expect(await page.getByRole('button', { name: 'Semua topik' }).boundingBox()).toEqual(semua);
     await cekAksesibilitas(page);
   });
 });
