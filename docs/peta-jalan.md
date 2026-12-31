@@ -1,0 +1,22 @@
+# Peta jalan
+
+## Tahap 1: prototipe tampilan (sekarang)
+
+- [x] Beranda, Peta Aman, Edukasi, Lainnya
+- [x] Panduan Lalu Lintas, Kamus Rambu, Kuis Seru, Doa Perjalanan, Darurat
+- [x] Peta OpenStreetMap Caringin dengan rute otomatis dan mode offline
+- [x] Ukuran teks, tema gelap, kurangi gerak
+- [x] CI lengkap dan penerbitan ke GitHub Pages
+- [ ] Uji coba dengan siswa dan orang tua, lalu kumpulkan masukan
+- [ ] Ganti titik sekolah, rute, dan titik rawan dengan hasil survei lapangan
+- [ ] Pemeriksaan teks doa oleh guru Pendidikan Agama Islam
+- [ ] Video MP4 offline untuk kelas tanpa internet
+
+## Tahap 2: aplikasi Windows
+
+- [ ] Proyek .NET 8 WPF di folder `app/` yang membaca `data/`
+- [ ] Semua halaman prototipe dalam WPF dengan token desain yang sama
+- [ ] Installer dan uninstaller
+- [ ] Pembaruan otomatis tanpa menjalankan installer lagi
+- [ ] Workflow rilis Windows dengan `SHA256SUMS.txt`
+- [ ] Rilis v1.0.0
