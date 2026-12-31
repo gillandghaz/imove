@@ -1,0 +1,89 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Memeriksa konsistensi isi folder data/ sebelum dibundel.
+
+import { readFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const folder = resolve(dirname(fileURLToPath(import.meta.url)), '../../data');
+const baca = async (b) => JSON.parse(await readFile(resolve(folder, b), 'utf8'));
+const salah = [];
+const cek = (syarat, pesan) => syarat || salah.push(pesan);
+const unik = (daftar, nama) => {
+  const lihat = new Set();
+  for (const x of daftar) {
+    cek(!lihat.has(x.id), `${nama}: id "${x.id}" dipakai lebih dari sekali`);
+    lihat.add(x.id);
+  }
+};
+
+const [video, kuis, rambu, panduan, doa, darurat, tips, titik, rute, atur] = await Promise.all(
+  ['video', 'kuis', 'rambu', 'panduan', 'doa', 'darurat', 'tips', 'peta/titik', 'peta/rute', 'peta/pengaturan'].map(
+    (n) => baca(`${n}.json`),
+  ),
+);
+
+const simbolGambar =
+  (await readFile(resolve(folder, '../prototype/src/rambu/gambar.ts'), 'utf8'))
+    .match(/^\s{2}'?([a-z0-9-]+)'?: /gm)
+    ?.map((s) => s.trim().replace(/'|:/g, '')) ?? [];
+
+unik(video.video, 'video');
+const topik = new Set(video.topik.map((t) => t.id));
+for (const v of video.video) {
+  cek(topik.has(v.topik), `video ${v.id}: topik "${v.topik}" tidak ada`);
+  cek(Number.isInteger(v.durasi) && v.durasi > 0, `video ${v.id}: durasi harus detik bulat positif`);
+  cek(['youtube', 'berkas'].includes(v.sumber?.jenis), `video ${v.id}: sumber.jenis harus youtube atau berkas`);
+  if (v.sumber?.jenis === 'youtube') cek(/^[\w-]{11}$/.test(v.sumber.id), `video ${v.id}: id YouTube tidak valid`);
+}
+cek(
+  video.video.some((v) => v.id === video.unggulan),
+  'video.unggulan tidak ada di daftar video',
+);
+
+unik(rambu.rambu, 'rambu');
+const kategori = new Set(rambu.kategori.map((k) => k.id));
+for (const r of rambu.rambu) {
+  cek(kategori.has(r.kategori), `rambu ${r.id}: kategori "${r.kategori}" tidak ada`);
+  cek(simbolGambar.includes(r.simbol), `rambu ${r.id}: simbol "${r.simbol}" belum digambar di gambar.ts`);
+}
+
+unik(kuis.soal, 'kuis');
+cek(kuis.soal.length >= kuis.jumlahPerPutaran, 'kuis: bank soal lebih sedikit dari jumlah per putaran');
+for (const s of kuis.soal) {
+  cek(s.pilihan.length >= 2 && s.pilihan.length <= 4, `kuis ${s.id}: harus 2 sampai 4 pilihan`);
+  cek(
+    Number.isInteger(s.benar) && s.benar >= 0 && s.benar < s.pilihan.length,
+    `kuis ${s.id}: indeks jawaban benar di luar pilihan`,
+  );
+  cek(new Set(s.pilihan).size === s.pilihan.length, `kuis ${s.id}: ada pilihan kembar`);
+  if (s.rambu)
+    cek(
+      rambu.rambu.some((r) => r.id === s.rambu),
+      `kuis ${s.id}: rambu "${s.rambu}" tidak ada`,
+    );
+}
+
+unik(panduan.bab, 'panduan');
+unik(doa.doa, 'doa');
+for (const d of doa.doa) cek(/[؀-ۿ]/.test(d.arab), `doa ${d.id}: teks arab kosong`);
+cek(
+  darurat.nomor.some((n) => n.nomor === '112'),
+  'darurat: nomor 112 wajib ada',
+);
+cek(tips.tips.length >= 7, 'tips: minimal 7 supaya tidak berulang dalam seminggu');
+
+const [s, b, u, t] = atur.batas;
+const diDalam = ([lat, lon]) => lat >= s && lat <= u && lon >= b && lon <= t;
+cek(diDalam(atur.sekolah.posisi), 'peta: posisi sekolah di luar batas peta');
+unik(titik.titik, 'titik');
+for (const x of titik.titik) cek(diDalam(x.posisi), `titik ${x.id}: di luar batas peta`);
+for (const r of rute.rute) cek(r.segmen.length > 0, `rute ${r.id}: tidak punya segmen`);
+
+if (salah.length) {
+  console.error(`Data tidak valid (${salah.length}):\n  ${salah.join('\n  ')}`);
+  process.exit(1);
+}
+console.log(
+  `Data valid: ${video.video.length} video, ${rambu.rambu.length} rambu, ${kuis.soal.length} soal, ${panduan.bab.length} bab, ${doa.doa.length} doa, ${rute.rute.length} rute.`,
+);
