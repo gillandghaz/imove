@@ -1,0 +1,31 @@
+name: Laporan bug
+description: Ada yang tidak berjalan seperti seharusnya
+labels: [bug]
+body:
+  - type: textarea
+    id: masalah
+    attributes:
+      label: Apa yang terjadi?
+      description: Jelaskan masalahnya dan apa yang seharusnya terjadi.
+    validations:
+      required: true
+  - type: textarea
+    id: langkah
+    attributes:
+      label: Langkah untuk mengulang
+      placeholder: |
+        1. Buka halaman ...
+        2. Tekan ...
+        3. Muncul ...
+    validations:
+      required: true
+  - type: input
+    id: perangkat
+    attributes:
+      label: Perangkat dan versi
+      placeholder: Windows 11, iMove 0.1.0
+  - type: textarea
+    id: gambar
+    attributes:
+      label: Screenshot
+      description: Pastikan screenshot tidak memuat nama, nomor HP, atau data pribadi lain.

@@ -1,0 +1,23 @@
+name: Usulan fitur atau isi
+description: Ide fitur baru, video, rambu, soal kuis, atau titik rawan
+labels: [usulan]
+body:
+  - type: dropdown
+    id: jenis
+    attributes:
+      label: Jenis usulan
+      options: [Fitur, Video, Rambu, Soal kuis, Titik rawan atau rute, Lainnya]
+    validations:
+      required: true
+  - type: textarea
+    id: usulan
+    attributes:
+      label: Usulan
+      description: Jelaskan idenya dan siapa yang terbantu.
+    validations:
+      required: true
+  - type: textarea
+    id: sumber
+    attributes:
+      label: Sumber
+      description: Untuk aturan lalu lintas atau titik rawan, sertakan sumber atau hasil pengamatan.
