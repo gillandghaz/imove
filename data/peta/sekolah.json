@@ -1,0 +1,883 @@
+{
+ "atribusi": "Data peta © kontributor OpenStreetMap (ODbL 1.0)",
+ "sekolah": [
+  {
+   "id": "osm-n13438935910",
+   "nama": "SD Ilmu Quran Al Islam",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7114,
+    106.8285
+   ],
+   "jarakRaya": 680
+  },
+  {
+   "id": "osm-n13438938605",
+   "nama": "SD Negeri 01 Pasirmuncang",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7211,
+    106.8199
+   ],
+   "jarakRaya": 10
+  },
+  {
+   "id": "osm-n13438936514",
+   "nama": "SD Negeri Balandongan",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6779,
+    106.8235
+   ],
+   "jarakRaya": 2210
+  },
+  {
+   "id": "osm-n13438936637",
+   "nama": "SD Negeri Batukembar",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6965,
+    106.8408
+   ],
+   "jarakRaya": 360
+  },
+  {
+   "id": "osm-n13438935906",
+   "nama": "SD Negeri Caringin 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7053,
+    106.8204
+   ],
+   "jarakRaya": 190
+  },
+  {
+   "id": "osm-n13438936927",
+   "nama": "SD Negeri Caringin 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7036,
+    106.8246
+   ],
+   "jarakRaya": 10
+  },
+  {
+   "id": "osm-n13438935907",
+   "nama": "SD Negeri Caringin 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7029,
+    106.8176
+   ],
+   "jarakRaya": 570
+  },
+  {
+   "id": "osm-n13438936811",
+   "nama": "SD Negeri Cibeling",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.741,
+    106.8436
+   ],
+   "jarakRaya": 2560
+  },
+  {
+   "id": "osm-n13438936517",
+   "nama": "SD Negeri Ciherangpondok",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6779,
+    106.8234
+   ],
+   "jarakRaya": 2220
+  },
+  {
+   "id": "osm-n13438936512",
+   "nama": "SD Negeri Cikereteg 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6881,
+    106.8366
+   ],
+   "jarakRaya": 570
+  },
+  {
+   "id": "osm-n13438936513",
+   "nama": "SD Negeri Cikereteg 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6912,
+    106.8432
+   ],
+   "jarakRaya": 20
+  },
+  {
+   "id": "osm-n13438936639",
+   "nama": "SD Negeri Cikereteg 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6954,
+    106.8552
+   ],
+   "jarakRaya": 1210
+  },
+  {
+   "id": "osm-n13438938166",
+   "nama": "SD Negeri Cimande 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7109,
+    106.8384
+   ],
+   "jarakRaya": 1260
+  },
+  {
+   "id": "osm-n13438938167",
+   "nama": "SD Negeri Cimande 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7248,
+    106.846
+   ],
+   "jarakRaya": 2820
+  },
+  {
+   "id": "osm-n13438938169",
+   "nama": "SD Negeri Cimande 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7337,
+    106.8658
+   ],
+   "jarakRaya": 4890
+  },
+  {
+   "id": "osm-n13438938170",
+   "nama": "SD Negeri Cimande 04",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7111,
+    106.8384
+   ],
+   "jarakRaya": 1280
+  },
+  {
+   "id": "osm-n13438936816",
+   "nama": "SD Negeri Cinagara 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7312,
+    106.8215
+   ],
+   "jarakRaya": 110
+  },
+  {
+   "id": "osm-n13438936817",
+   "nama": "SD Negeri Cinagara 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7411,
+    106.8436
+   ],
+   "jarakRaya": 2570
+  },
+  {
+   "id": "osm-n13438938061",
+   "nama": "SD Negeri Cinagara 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7445,
+    106.8357
+   ],
+   "jarakRaya": 1940
+  },
+  {
+   "id": "osm-n13438931544",
+   "nama": "SD Negeri Cipare",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7227,
+    106.8727
+   ],
+   "jarakRaya": 4680
+  },
+  {
+   "id": "osm-n13438938608",
+   "nama": "SD Negeri Cipopokol",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7251,
+    106.8397
+   ],
+   "jarakRaya": 2120
+  },
+  {
+   "id": "osm-n13438935909",
+   "nama": "SD Negeri Curug Deng-deng",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7109,
+    106.8328
+   ],
+   "jarakRaya": 970
+  },
+  {
+   "id": "osm-n13438938304",
+   "nama": "SD Negeri Lebakpari",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7234,
+    106.8179
+   ],
+   "jarakRaya": 260
+  },
+  {
+   "id": "osm-n13438938305",
+   "nama": "SD Negeri Muarajaya",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.719,
+    106.8165
+   ],
+   "jarakRaya": 370
+  },
+  {
+   "id": "osm-n13438938174",
+   "nama": "SD Negeri Nanggeleng",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7328,
+    106.8658
+   ],
+   "jarakRaya": 4890
+  },
+  {
+   "id": "osm-n13438931542",
+   "nama": "SD Negeri Pancawati 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7171,
+    106.8672
+   ],
+   "jarakRaya": 3810
+  },
+  {
+   "id": "osm-n13438931547",
+   "nama": "SD Negeri Pancawati 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7051,
+    106.8556
+   ],
+   "jarakRaya": 1970
+  },
+  {
+   "id": "osm-n13438938060",
+   "nama": "SD Negeri Pasirbuncir",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7468,
+    106.825
+   ],
+   "jarakRaya": 1270
+  },
+  {
+   "id": "osm-n13438938604",
+   "nama": "SD Negeri Pasirmuncang 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7249,
+    106.8247
+   ],
+   "jarakRaya": 470
+  },
+  {
+   "id": "osm-n13438931548",
+   "nama": "SD Negeri Pasirtengah",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7175,
+    106.8525
+   ],
+   "jarakRaya": 2900
+  },
+  {
+   "id": "osm-n13438938607",
+   "nama": "SD Negeri Selaawi",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7149,
+    106.8221
+   ],
+   "jarakRaya": 220
+  },
+  {
+   "id": "osm-n13438937751",
+   "nama": "SD Negeri Tangkil 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7368,
+    106.8454
+   ],
+   "jarakRaya": 2660
+  },
+  {
+   "id": "osm-n13438936925",
+   "nama": "SD Negeri Tarikolot",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.721,
+    106.844
+   ],
+   "jarakRaya": 2540
+  },
+  {
+   "id": "osm-n13438936815",
+   "nama": "SDIT Al Hasanah",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7464,
+    106.8561
+   ],
+   "jarakRaya": 4060
+  },
+  {
+   "id": "osm-n13438938177",
+   "nama": "SDIT Al Muchtari",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.70783,
+    106.83757
+   ],
+   "jarakRaya": 950
+  },
+  {
+   "id": "osm-n13438936641",
+   "nama": "SDS It At-thoriq",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6914,
+    106.8457
+   ],
+   "jarakRaya": 90
+  },
+  {
+   "id": "osm-n13438936931",
+   "nama": "SMA Negeri 1 Caringin",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7047,
+    106.8248
+   ],
+   "jarakRaya": 130
+  },
+  {
+   "id": "osm-n13438935908",
+   "nama": "SMAS Darul Faizin",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7023,
+    106.8164
+   ],
+   "jarakRaya": 720
+  },
+  {
+   "id": "osm-n13438937752",
+   "nama": "SMAS Purwa Bhakti",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7338,
+    106.8337
+   ],
+   "jarakRaya": 1340
+  },
+  {
+   "id": "osm-n13438936923",
+   "nama": "SMK 98 Ciawi",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.74814,
+    106.89845
+   ],
+   "jarakRaya": 8070
+  },
+  {
+   "id": "osm-n13438938172",
+   "nama": "SMK Farmako Medika Plus",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7081,
+    106.8377
+   ],
+   "jarakRaya": 980
+  },
+  {
+   "id": "osm-n13438936818",
+   "nama": "SMK Nahdlatul Ulama Al-minhaj",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7321,
+    106.8286
+   ],
+   "jarakRaya": 800
+  },
+  {
+   "id": "osm-n13438936932",
+   "nama": "SMK Putra Mandiri Bangsa",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.699,
+    106.8236
+   ],
+   "jarakRaya": 500
+  },
+  {
+   "id": "osm-n13438936643",
+   "nama": "SMKS Al Watasi",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7028,
+    106.8539
+   ],
+   "jarakRaya": 1650
+  },
+  {
+   "id": "osm-n13438938175",
+   "nama": "SMKS Bhakti Candra",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7247,
+    106.8459
+   ],
+   "jarakRaya": 2810
+  },
+  {
+   "id": "osm-n13438936510",
+   "nama": "SMKS Humanika 1",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6908,
+    106.8398
+   ],
+   "jarakRaya": 260
+  },
+  {
+   "id": "osm-n13438936638",
+   "nama": "SMKS It Napala",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7004,
+    106.854
+   ],
+   "jarakRaya": 1450
+  },
+  {
+   "id": "osm-n13438936814",
+   "nama": "SMKS Karya Nyata",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7413,
+    106.847
+   ],
+   "jarakRaya": 2930
+  },
+  {
+   "id": "osm-n13438936926",
+   "nama": "SMKS Sirojul Huda 3",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7218,
+    106.8472
+   ],
+   "jarakRaya": 2820
+  },
+  {
+   "id": "osm-n13438936515",
+   "nama": "SMKS Teknologi Indonesia",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6983,
+    106.8342
+   ],
+   "jarakRaya": 80
+  },
+  {
+   "id": "osm-n13438938168",
+   "nama": "SMKS Ti Darul Furqon",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7184,
+    106.8294
+   ],
+   "jarakRaya": 1040
+  },
+  {
+   "id": "osm-n13438936518",
+   "nama": "SMKS Yapas Bogor",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6911,
+    106.84
+   ],
+   "jarakRaya": 220
+  },
+  {
+   "id": "osm-n13438936813",
+   "nama": "SMP Al Minhaj",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7318,
+    106.8288
+   ],
+   "jarakRaya": 830
+  },
+  {
+   "id": "osm-n13438938176",
+   "nama": "SMP Alquran Darul Furqon",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7188,
+    106.8296
+   ],
+   "jarakRaya": 1070
+  },
+  {
+   "id": "osm-n13438938306",
+   "nama": "SMP Bhakti Candra",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.72353,
+    106.8176
+   ],
+   "jarakRaya": 290
+  },
+  {
+   "id": "osm-n13438936930",
+   "nama": "SMP Hayatan Toyyiba",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.70244,
+    106.82969
+   ],
+   "jarakRaya": 30
+  },
+  {
+   "id": "osm-n13438936511",
+   "nama": "SMP Humanika",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6908,
+    106.8397
+   ],
+   "jarakRaya": 270
+  },
+  {
+   "id": "osm-n13438931543",
+   "nama": "SMP Islam Pancawati",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.70645,
+    106.85176
+   ],
+   "jarakRaya": 1890
+  },
+  {
+   "id": "osm-n13438938173",
+   "nama": "SMP Islam Terpadu Annur Cimande",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7041,
+    106.8349
+   ],
+   "jarakRaya": 460
+  },
+  {
+   "id": "osm-n13438936812",
+   "nama": "SMP Karya Nyata",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7332,
+    106.8308
+   ],
+   "jarakRaya": 1020
+  },
+  {
+   "id": "osm-n13438936928",
+   "nama": "SMP Negeri 1 Caringin",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7005,
+    106.8202
+   ],
+   "jarakRaya": 530
+  },
+  {
+   "id": "osm-n13438938606",
+   "nama": "SMP Negeri 2 Caringin",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.72469,
+    106.82606
+   ],
+   "jarakRaya": 620
+  },
+  {
+   "id": "osm-n13438936929",
+   "nama": "SMP PGRI 221 Caringin",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7038,
+    106.8245
+   ],
+   "jarakRaya": 30
+  },
+  {
+   "id": "osm-n13438938059",
+   "nama": "SMP Yasmida",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7576,
+    106.8492
+   ],
+   "jarakRaya": 4000
+  },
+  {
+   "id": "osm-n13438931545",
+   "nama": "SMPIT Karakter Bangsa",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.70871,
+    106.85832
+   ],
+   "jarakRaya": 2470
+  },
+  {
+   "id": "osm-n13438938171",
+   "nama": "SMPn Satu Atap Caringin",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7248,
+    106.8459
+   ],
+   "jarakRaya": 2810
+  },
+  {
+   "id": "osm-n13438936516",
+   "nama": "SMPS Bina Cipta Insani dan SMKS Bina Cipta Insani Caringin",
+   "jenjang": [
+    "smp",
+    "sma"
+   ],
+   "posisi": [
+    -6.6931,
+    106.8352
+   ],
+   "jarakRaya": 100
+  },
+  {
+   "id": "osm-n13438936924",
+   "nama": "SMPS Islam Cimande",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7256,
+    106.8595
+   ],
+   "jarakRaya": 4070
+  },
+  {
+   "id": "osm-n13438938178",
+   "nama": "SMPS IT Nurushibyan Cimande",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7094,
+    106.8379
+   ],
+   "jarakRaya": 1100
+  },
+  {
+   "id": "osm-n13438936640",
+   "nama": "SMPS Mandiri Caringin",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6988,
+    106.8563
+   ],
+   "jarakRaya": 1510
+  },
+  {
+   "id": "osm-n13438936642",
+   "nama": "SMPS Plus Alwatasi",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7024,
+    106.8545
+   ],
+   "jarakRaya": 1660
+  },
+  {
+   "id": "osm-n13438931546",
+   "nama": "SMPS Tarbiyatul Huda",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.72,
+    106.8663
+   ],
+   "jarakRaya": 4000
+  },
+  {
+   "id": "osm-n13438936519",
+   "nama": "SMPS Teknologi Indonesia dan SMKS Tekindo",
+   "jenjang": [
+    "smp",
+    "sma"
+   ],
+   "posisi": [
+    -6.6983,
+    106.8343
+   ],
+   "jarakRaya": 90
+  }
+ ]
+}

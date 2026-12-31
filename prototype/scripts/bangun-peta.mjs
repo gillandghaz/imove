@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Mengubah data OpenStreetMap mentah (.cache/osm-caringin.json) menjadi:
-//   data/peta/dasar.json  : jalan, sungai, bangunan, zebra cross (untuk peta offline)
-//   data/peta/rute.json   : rute aman hasil pencarian jalur terpendek per moda
+// Mengolah data OpenStreetMap mentah di .cache/ menjadi:
+//   data/peta/jaringan.json : ruas jalan antarsimpang (untuk peta offline dan pencarian rute di aplikasi),
+//                             sungai, zebra cross, lampu lalu lintas, kantor polisi, dan batas kecamatan
+//   data/peta/sekolah.json  : semua sekolah bernama beserta jenjang dan jaraknya ke Jalan Raya
+// Koordinat disimpan sebagai bilangan bulat derajat × 100000 (ketelitian ±1 m) supaya berkas kecil.
 // Data OpenStreetMap © kontributor OpenStreetMap, lisensi ODbL 1.0.
 
 import { readFile, writeFile } from 'node:fs/promises';
@@ -12,18 +14,22 @@ const akar = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const folderPeta = resolve(akar, '../data/peta');
 const baca = async (berkas) => JSON.parse(await readFile(berkas, 'utf8'));
 
-let osm;
+let jalan, sekolahMentah, batasMentah;
 try {
-  osm = await baca(resolve(akar, '.cache/osm-caringin.json'));
+  jalan = await baca(resolve(akar, '.cache/osm-jalan.json'));
+  sekolahMentah = await baca(resolve(akar, '.cache/osm-sekolah.json'));
+  batasMentah = await baca(resolve(akar, '.cache/osm-batas.json'));
 } catch {
-  console.error('Data mentah belum ada. Jalankan `npm run peta:unduh` dulu.');
+  console.error('Data mentah belum lengkap. Jalankan `npm run peta:unduh` dulu.');
   process.exit(1);
 }
-const rencana = await baca(resolve(folderPeta, 'rencana-rute.json'));
 
-const bulat = (n) => Math.round(n * 1e5) / 1e5;
-const titikKe = (p) => [bulat(p.lat), bulat(p.lon)];
+const ATRIBUSI = 'Data peta © kontributor OpenStreetMap (ODbL 1.0)';
+const bulat = (n) => Math.round(n * 1e5);
+const ke = (p) => [bulat(p.lat), bulat(p.lon)];
 
+/** Urutan kelas dipakai sebagai indeks di berkas keluaran. */
+const KELAS = ['raya', 'tol', 'sedang', 'kecil', 'setapak'];
 const KELAS_JALAN = {
   trunk: 'raya',
   trunk_link: 'raya',
@@ -47,13 +53,6 @@ const KELAS_JALAN = {
   steps: 'setapak',
 };
 
-// Biaya relatif per meter. Infinity = tidak boleh dilewati.
-const BIAYA = {
-  pejalan: { raya: 2.2, tol: Infinity, sedang: 1.4, kecil: 1, setapak: 1 },
-  sepeda: { raya: 1.6, tol: Infinity, sedang: 1.2, kecil: 1, setapak: 1.6 },
-};
-
-/** Jarak dua titik [lat, lon] dalam meter (haversine). */
 function jarak(a, b) {
   const r = 6371000;
   const rad = Math.PI / 180;
@@ -63,142 +62,140 @@ function jarak(a, b) {
   return 2 * r * Math.asin(Math.sqrt(h));
 }
 
-const dasar = { jalan: [], sungai: [], bangunan: [], zebra: [], polisi: [] };
-/** @type {Map<number, {pos: number[], tetangga: {ke: number, panjang: number, kelas: string, tangga: boolean}[]}>} */
-const graf = new Map();
-
-for (const el of osm.elements) {
-  if (el.type === 'node') {
-    if (el.tags?.highway === 'crossing') dasar.zebra.push(titikKe(el));
-    if (el.tags?.amenity === 'police')
-      dasar.polisi.push({ nama: el.tags.name ?? 'Kantor polisi', posisi: titikKe(el) });
-    continue;
-  }
-  const garis = el.geometry.map(titikKe);
-  if (el.tags.building) {
-    dasar.bangunan.push(garis);
-    continue;
-  }
-  if (el.tags.waterway) {
-    dasar.sungai.push({ jenis: el.tags.waterway === 'river' ? 'sungai' : 'kali', c: garis });
-    continue;
-  }
-  const kelas = KELAS_JALAN[el.tags.highway];
-  if (!kelas) continue;
-  dasar.jalan.push({ k: kelas, ...(kelas === 'raya' ? { n: 'Jl. Raya Ciawi–Sukabumi' } : {}), c: garis });
-
-  const satuArah = el.tags.oneway === 'yes';
-  for (let i = 0; i < el.nodes.length; i++) {
-    const id = el.nodes[i];
-    if (!graf.has(id)) graf.set(id, { pos: garis[i], tetangga: [] });
-  }
-  for (let i = 1; i < el.nodes.length; i++) {
-    const a = el.nodes[i - 1];
-    const b = el.nodes[i];
-    const panjang = jarak(garis[i - 1], garis[i]);
-    const sisi = { panjang, kelas, tangga: el.tags.highway === 'steps', satuArah };
-    graf.get(a).tetangga.push({ ke: b, ...sisi });
-    graf.get(b).tetangga.push({ ke: a, ...sisi, melawanArah: satuArah });
-  }
+// ---------- Jaringan jalan ----------
+const jalanOsm = jalan.elements.filter((e) => e.type === 'way' && KELAS_JALAN[e.tags.highway]);
+const pakai = new Map();
+for (const w of jalanOsm) {
+  w.nodes.forEach((n, i) => {
+    const ujung = i === 0 || i === w.nodes.length - 1;
+    pakai.set(n, (pakai.get(n) ?? 0) + (ujung ? 2 : 1));
+  });
 }
 
-/** Simpul graf terdekat yang boleh dilewati moda tertentu. */
-function simpulTerdekat(pos, moda) {
-  let terbaik = null;
-  let min = Infinity;
-  for (const [id, s] of graf) {
-    if (!s.tetangga.some((t) => Number.isFinite(BIAYA[moda][t.kelas]))) continue;
-    const d = jarak(pos, s.pos);
-    if (d < min) {
-      min = d;
-      terbaik = id;
+const indeksSimpul = new Map();
+const simpul = [];
+const idSimpul = (osmId, pos) => {
+  if (!indeksSimpul.has(osmId)) {
+    indeksSimpul.set(osmId, simpul.length);
+    simpul.push(pos);
+  }
+  return indeksSimpul.get(osmId);
+};
+
+const ruas = [];
+for (const w of jalanOsm) {
+  const kelas = KELAS.indexOf(KELAS_JALAN[w.tags.highway]);
+  const nama = KELAS[kelas] === 'raya' ? 'Jl. Raya Ciawi–Sukabumi' : w.tags.name;
+  const satuArah = w.tags.oneway === 'yes';
+  const tangga = w.tags.highway === 'steps';
+  let mulai = 0;
+  for (let i = 1; i < w.nodes.length; i++) {
+    const potong = i === w.nodes.length - 1 || (pakai.get(w.nodes[i]) ?? 0) > 1;
+    if (!potong) continue;
+    const geom = w.geometry.slice(mulai, i + 1).map(ke);
+    const datar = [];
+    for (const [lat, lon] of geom) {
+      if (datar.length && datar.at(-2) === lat && datar.at(-1) === lon) continue;
+      datar.push(lat, lon);
     }
-  }
-  return { id: terbaik, selisih: min };
-}
-
-/** Dijkstra sederhana dengan antrean prioritas berbasis array terurut. */
-function cariJalur(dari, ke, moda) {
-  const jarakKe = new Map([[dari, 0]]);
-  const asal = new Map();
-  const antrean = [[0, dari]];
-  const selesai = new Set();
-  while (antrean.length) {
-    antrean.sort((x, y) => x[0] - y[0]);
-    const [biaya, id] = antrean.shift();
-    if (selesai.has(id)) continue;
-    selesai.add(id);
-    if (id === ke) break;
-    for (const t of graf.get(id).tetangga) {
-      let faktor = BIAYA[moda][t.kelas];
-      if (t.tangga && moda === 'sepeda') faktor = Infinity;
-      if (t.melawanArah && moda === 'sepeda') faktor = Infinity;
-      if (!Number.isFinite(faktor)) continue;
-      const baru = biaya + t.panjang * faktor;
-      if (baru < (jarakKe.get(t.ke) ?? Infinity)) {
-        jarakKe.set(t.ke, baru);
-        asal.set(t.ke, { dari: id, sisi: t });
-        antrean.push([baru, t.ke]);
-      }
+    if (datar.length >= 4) {
+      const r = {
+        a: idSimpul(w.nodes[mulai], geom[0]),
+        b: idSimpul(w.nodes[i], geom.at(-1)),
+        k: kelas,
+        c: datar,
+      };
+      if (nama && KELAS[kelas] !== 'kecil' && KELAS[kelas] !== 'setapak') r.n = nama;
+      if (satuArah) r.o = 1;
+      if (tangga) r.t = 1;
+      ruas.push(r);
     }
+    mulai = i;
   }
-  if (!asal.has(ke) && dari !== ke) return null;
-  const langkah = [];
-  for (let id = ke; id !== dari; id = asal.get(id).dari) langkah.unshift({ id, sisi: asal.get(id).sisi });
-  return langkah;
 }
 
-const KECEPATAN = { pejalan: 70, sepeda: 200 }; // meter per menit
-const hasil = [];
+const sungai = jalan.elements
+  .filter((e) => e.type === 'way' && e.tags.waterway === 'river')
+  .map((w) => w.geometry.flatMap((p) => ke(p)));
+const titikNode = (syarat) => jalan.elements.filter((e) => e.type === 'node' && syarat(e.tags)).map((e) => ke(e));
+const zebra = titikNode((t) => t.highway === 'crossing');
+const lampu = titikNode((t) => t.highway === 'traffic_signals');
+const polisi = jalan.elements
+  .filter((e) => e.type === 'node' && e.tags.amenity === 'police')
+  .map((e) => ({ nama: e.tags.name ?? 'Kantor polisi', posisi: ke(e) }));
 
-for (const r of rencana.rute) {
-  const simpul = r.titik.map((p) => {
-    const s = simpulTerdekat(p, r.moda);
-    if (s.selisih > 120)
-      console.warn(`  ! ${r.id}: titik ${p} berjarak ${Math.round(s.selisih)} m dari jalan terdekat`);
-    return s.id;
+// ---------- Batas kecamatan: sambung potongan garis "outer" menjadi satu cincin ----------
+const potongan = batasMentah.elements[0].members.filter((m) => m.role === 'outer').map((m) => m.geometry.map(ke));
+const cincin = potongan.shift();
+const sama = (p, q) => p[0] === q[0] && p[1] === q[1];
+while (potongan.length) {
+  const akhir = cincin.at(-1);
+  const i = potongan.findIndex((g) => sama(g[0], akhir) || sama(g.at(-1), akhir));
+  if (i < 0) break;
+  const g = potongan.splice(i, 1)[0];
+  cincin.push(...(sama(g[0], akhir) ? g : g.reverse()).slice(1));
+}
+// Sederhanakan: buang titik yang berjarak < 25 m dari titik sebelumnya.
+const batas = [];
+for (const p of cincin) {
+  const sebelum = batas.at(-1);
+  if (!sebelum || jarak([sebelum[0] / 1e5, sebelum[1] / 1e5], [p[0] / 1e5, p[1] / 1e5]) > 25) batas.push(p);
+}
+
+// ---------- Sekolah ----------
+const titikRaya = ruas
+  .filter((r) => KELAS[r.k] === 'raya')
+  .flatMap((r) => {
+    const t = [];
+    for (let i = 0; i < r.c.length; i += 2) t.push([r.c[i] / 1e5, r.c[i + 1] / 1e5]);
+    return t;
   });
 
-  const segmen = [];
-  let total = 0;
-  let panjangRaya = 0;
-  let awal = graf.get(simpul[0]).pos;
-  for (let i = 1; i < simpul.length; i++) {
-    const langkah = cariJalur(simpul[i - 1], simpul[i], r.moda);
-    if (!langkah) {
-      console.error(`Rute ${r.id} tidak bisa dihubungkan antara titik ${i - 1} dan ${i}.`);
-      process.exit(1);
-    }
-    for (const { id, sisi } of langkah) {
-      const status = sisi.kelas === 'raya' ? 'waspada' : 'aman';
-      const pos = graf.get(id).pos;
-      const terakhir = segmen.at(-1);
-      if (terakhir && terakhir.status === status) terakhir.c.push(pos);
-      else segmen.push({ status, c: [terakhir ? terakhir.c.at(-1) : awal, pos] });
-      total += sisi.panjang;
-      if (status === 'waspada') panjangRaya += sisi.panjang;
-      awal = pos;
-    }
-  }
-
-  hasil.push({
-    id: r.id,
-    nama: r.nama,
-    moda: r.moda,
-    ringkasan: r.ringkasan,
-    jarak: Math.round(total / 10) * 10,
-    menit: Math.max(1, Math.round(total / KECEPATAN[r.moda])),
-    persenAman: Math.round(((total - panjangRaya) / total) * 100),
-    segmen,
-  });
-  console.log(
-    `  ${r.id}: ${Math.round(total)} m, ${Math.round(((total - panjangRaya) / total) * 100)}% di jalan tenang`,
-  );
+function jenjang(nama) {
+  const kata = nama.trim().split(/\s+/)[0].toUpperCase();
+  if (/^(SMA|SMAN|SMAS|SMK|SMKN|SMKS|MA|MAN|MAS)$/.test(kata)) return 'sma';
+  if (/^(SMP|SMPN|SMPS|SMPIT|MTS|MTSN|MTSS)$/.test(kata)) return 'smp';
+  if (/^(SD|SDN|SDS|SDIT|MI|MIN|MIS)$/.test(kata)) return 'sd';
+  return null;
 }
 
-const atribusi = 'Data peta © kontributor OpenStreetMap (ODbL 1.0)';
-await writeFile(resolve(folderPeta, 'dasar.json'), JSON.stringify({ atribusi, ...dasar }) + '\n');
-await writeFile(resolve(folderPeta, 'rute.json'), JSON.stringify({ atribusi, rute: hasil }) + '\n');
+const sekolah = [];
+for (const e of sekolahMentah.elements) {
+  const nama = e.tags.name?.trim();
+  if (!nama) continue;
+  const pos = e.type === 'node' ? [e.lat, e.lon] : [e.center.lat, e.center.lon];
+  const bagian = nama.split(';').map((s) => s.trim());
+  const daftarJenjang = [...new Set(bagian.map(jenjang).filter(Boolean))];
+  if (!daftarJenjang.length) continue;
+  const jarakRaya = Math.min(...titikRaya.map((t) => jarak(pos, t)));
+  sekolah.push({
+    id: `osm-${e.type[0]}${e.id}`,
+    nama: bagian.join(' dan '),
+    jenjang: daftarJenjang,
+    posisi: [Math.round(pos[0] * 1e5) / 1e5, Math.round(pos[1] * 1e5) / 1e5],
+    jarakRaya: Math.round(jarakRaya / 10) * 10,
+  });
+}
+sekolah.sort((x, y) => x.nama.localeCompare(y.nama, 'id'));
+
+await writeFile(
+  resolve(folderPeta, 'jaringan.json'),
+  JSON.stringify({
+    atribusi: ATRIBUSI,
+    kelas: KELAS,
+    simpul: simpul.length,
+    ruas,
+    sungai,
+    zebra,
+    lampu,
+    polisi,
+    batas,
+  }) + '\n',
+);
+await writeFile(resolve(folderPeta, 'sekolah.json'), JSON.stringify({ atribusi: ATRIBUSI, sekolah }, null, 1) + '\n');
+
+const hitung = (j) => sekolah.filter((s) => s.jenjang.includes(j)).length;
 console.log(
-  `Selesai: ${dasar.jalan.length} jalan, ${dasar.bangunan.length} bangunan, ${dasar.zebra.length} zebra cross, ${hasil.length} rute.`,
+  `Selesai: ${ruas.length} ruas, ${simpul.length} simpang, ${zebra.length} zebra cross, ${sekolah.length} sekolah ` +
+    `(SMP ${hitung('smp')}, SMA/SMK ${hitung('sma')}, SD ${hitung('sd')}), batas ${batas.length} titik.`,
 );

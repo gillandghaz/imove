@@ -1,22 +1,16 @@
 {
-  "$catatan": "Pusat peta, batas unduhan OpenStreetMap, dan letak sekolah. Ganti koordinat sekolah sesuai lokasi sebenarnya, lalu jalankan `npm run peta` di folder prototype.",
-  "nama": "Caringin, Kabupaten Bogor",
+  "$catatan": "Wilayah peta: satu kecamatan dari OpenStreetMap (relasiOsm). Jalankan npm run peta:unduh lalu npm run peta di folder prototype setelah mengubah berkas ini.",
+  "nama": "Kecamatan Caringin, Kabupaten Bogor",
+  "relasiOsm": 19957680,
   "pusat": [
-    -6.706,
-    106.827
+    -6.729,
+    106.86
   ],
-  "zoom": 16,
+  "zoom": 14,
   "batas": [
-    -6.7215,
-    106.8125,
-    -6.6985,
-    106.8395
-  ],
-  "sekolah": {
-    "nama": "Sekolah",
-    "posisi": [
-      -6.70923,
-      106.82716
-    ]
-  }
+    -6.792,
+    106.805,
+    -6.668,
+    106.945
+  ]
 }
