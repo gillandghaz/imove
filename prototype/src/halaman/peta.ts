@@ -23,6 +23,7 @@ const keadaan = {
   moda: 'pejalan' as Moda,
   lapisan: 'ringkas' as Lapisan,
   cari: '',
+  hanyaCaringin: false,
   berangkat: null as LatLon | null,
 };
 
@@ -74,6 +75,7 @@ export function tampilPeta(wadah: HTMLElement): () => void {
                 </button>`,
             )}
           </div>
+          <label class="saklar saklar-kecil"><span>Hanya Kecamatan Caringin</span><input type="checkbox" data-hanya-caringin /></label>
           <p class="jumlah" data-jumlah aria-live="polite"></p>
           <ul role="list" class="daftar-sekolah" data-daftar-sekolah></ul>
         </aside>
@@ -211,7 +213,10 @@ export function tampilPeta(wadah: HTMLElement): () => void {
     const j = simpanan.get().jenjangPeta;
     const kata = keadaan.cari.trim().toLowerCase();
     return sekolah.filter(
-      (x) => x.jenjang.some((y) => j.includes(y)) && (!kata || x.nama.toLowerCase().includes(kata)),
+      (x) =>
+        x.jenjang.some((y) => j.includes(y)) &&
+        (!keadaan.hanyaCaringin || x.caringin) &&
+        (!kata || x.nama.toLowerCase().includes(kata)),
     );
   }
 
@@ -255,6 +260,8 @@ export function tampilPeta(wadah: HTMLElement): () => void {
             <span class="baris-sekolah-meta">
               ${x.jenjang.map((j) => html`<span class="lencana ${WARNA_JENJANG[j] === 'aspal' ? '' : WARNA_JENJANG[j]}">${NAMA_JENJANG[j]}</span>`)}
               ${x.jarakRaya <= 100 ? html`<span class="lencana kuning">Dekat Jalan Raya</span>` : ''}
+              ${x.caringin ? '' : html`<span class="lencana">Luar Kec. Caringin</span>`}
+              ${x.sumber ? html`<span class="lencana" title="${x.sumber}">Lokasi dari data sekolah</span>` : ''}
             </span>
           </button>
         </li>`,
@@ -405,6 +412,11 @@ export function tampilPeta(wadah: HTMLElement): () => void {
       keadaan.berangkat = null;
       hitungRute();
     }
+  });
+  wadah.querySelector<HTMLInputElement>('[data-hanya-caringin]')!.addEventListener('change', (e) => {
+    keadaan.hanyaCaringin = (e.target as HTMLInputElement).checked;
+    gambarSekolah();
+    daftarSekolah();
   });
   wadah.querySelector<HTMLInputElement>('#cari-sekolah')!.addEventListener('input', (e) => {
     keadaan.cari = (e.target as HTMLInputElement).value;

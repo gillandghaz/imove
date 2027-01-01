@@ -50,6 +50,13 @@ describe('cariRute pada data Caringin', () => {
   const g = bangunGraf(jaringan as unknown as DataJaringan);
   const sekolah = dataSekolah.sekolah;
 
+  it('MILBoS ada di daftar dan bisa dicapai', () => {
+    const milbos = sekolah.find((s) => s.nama.startsWith('MILBoS'))!;
+    expect(milbos.jenjang).toEqual(['smp', 'sma']);
+    expect(milbos.caringin).toBe(true);
+    expect(cariRute(g, [-6.7101, 106.8259], milbos.posisi as [number, number], 'pejalan')).not.toBeNull();
+  });
+
   it('menemukan rute dari sekolah ke sekolah lain dan menandai penyeberangan Jalan Raya', () => {
     const dari = sekolah.find((s) => s.nama.startsWith('SMP Negeri 1'))!;
     const ke = sekolah.find((s) => s.nama.startsWith('SMA Negeri 1'))!;
@@ -59,9 +66,9 @@ describe('cariRute pada data Caringin', () => {
     expect(r!.menit).toBeGreaterThan(0);
   });
 
-  it('setiap sekolah bisa dicapai pejalan kaki dari pusat kecamatan', () => {
+  it('setiap sekolah di Kecamatan Caringin bisa dicapai pejalan kaki dari pusat kecamatan', () => {
     const pusat: [number, number] = [-6.7101, 106.8259];
-    const gagal = sekolah.filter((s) => !cariRute(g, pusat, s.posisi as [number, number], 'pejalan'));
+    const gagal = sekolah.filter((s) => s.caringin && !cariRute(g, pusat, s.posisi as [number, number], 'pejalan'));
     expect(gagal.map((s) => s.nama)).toEqual([]);
   });
 });

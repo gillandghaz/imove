@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Mengunduh data OpenStreetMap untuk satu kecamatan lewat Overpass API ke prototype/.cache/:
 //   osm-jalan.json   : jalan, sungai, zebra cross, lampu lalu lintas, kantor polisi (dalam kotak batas)
-//   osm-sekolah.json : semua sekolah di dalam wilayah kecamatan
+//   osm-sekolah.json : semua sekolah di dalam kotak batas (kecamatan dan sekitarnya)
 //   osm-batas.json   : garis batas kecamatan
 // Data OpenStreetMap © kontributor OpenStreetMap, lisensi ODbL 1.0.
 
@@ -13,7 +13,6 @@ const akar = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const atur = JSON.parse(await readFile(resolve(akar, '../data/peta/pengaturan.json'), 'utf8'));
 const [selatan, barat, utara, timur] = atur.batas;
 const kotak = `(${selatan},${barat},${utara},${timur})`;
-const area = 3600000000 + atur.relasiOsm;
 
 const jenisJalan =
   'motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|track|path|footway|pedestrian|cycleway|steps|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link';
@@ -25,7 +24,7 @@ const KUERI = {
     node["highway"~"^(crossing|traffic_signals)$"]${kotak};
     node["amenity"="police"]${kotak};
   );out geom;`,
-  'osm-sekolah.json': `[out:json][timeout:120];area(${area})->.a;nwr["amenity"="school"](area.a);out center tags;`,
+  'osm-sekolah.json': `[out:json][timeout:120];nwr["amenity"="school"]${kotak};out center tags;`,
   'osm-batas.json': `[out:json][timeout:60];rel(${atur.relasiOsm});out geom;`,
 };
 

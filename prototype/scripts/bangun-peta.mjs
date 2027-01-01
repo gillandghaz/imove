@@ -159,7 +159,33 @@ function jenjang(nama) {
   return null;
 }
 
+/** Titik di dalam poligon (ray casting) dengan koordinat bilangan bulat ×1e5. */
+function diDalamBatas(pos) {
+  const x = pos[1] * 1e5;
+  const y = pos[0] * 1e5;
+  let dalam = false;
+  for (let i = 0, j = cincin.length - 1; i < cincin.length; j = i++) {
+    const [yi, xi] = cincin[i];
+    const [yj, xj] = cincin[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) dalam = !dalam;
+  }
+  return dalam;
+}
+
 const sekolah = [];
+const tambahSekolah = (id, nama, daftarJenjang, pos, sumber) => {
+  const jarakRaya = Math.min(...titikRaya.map((t) => jarak(pos, t)));
+  sekolah.push({
+    id,
+    nama,
+    jenjang: daftarJenjang,
+    posisi: [Math.round(pos[0] * 1e5) / 1e5, Math.round(pos[1] * 1e5) / 1e5],
+    jarakRaya: Math.round(jarakRaya / 10) * 10,
+    caringin: diDalamBatas(pos),
+    ...(sumber ? { sumber } : {}),
+  });
+};
+
 for (const e of sekolahMentah.elements) {
   const nama = e.tags.name?.trim();
   if (!nama) continue;
@@ -167,14 +193,15 @@ for (const e of sekolahMentah.elements) {
   const bagian = nama.split(';').map((s) => s.trim());
   const daftarJenjang = [...new Set(bagian.map(jenjang).filter(Boolean))];
   if (!daftarJenjang.length) continue;
-  const jarakRaya = Math.min(...titikRaya.map((t) => jarak(pos, t)));
-  sekolah.push({
-    id: `osm-${e.type[0]}${e.id}`,
-    nama: bagian.join(' dan '),
-    jenjang: daftarJenjang,
-    posisi: [Math.round(pos[0] * 1e5) / 1e5, Math.round(pos[1] * 1e5) / 1e5],
-    jarakRaya: Math.round(jarakRaya / 10) * 10,
-  });
+  tambahSekolah(`osm-${e.type[0]}${e.id}`, bagian.join(' dan '), daftarJenjang, pos);
+}
+
+// Sekolah yang belum ada di OpenStreetMap, dari data/peta/sekolah-tambahan.json.
+const tambahan = await baca(resolve(folderPeta, 'sekolah-tambahan.json'));
+for (const t of tambahan.sekolah) {
+  const kembar = sekolah.some((s) => s.nama.toLowerCase() === t.nama.toLowerCase() || jarak(s.posisi, t.posisi) < 30);
+  if (kembar) console.warn(`  ! ${t.nama} sudah ada di OpenStreetMap, hapus dari sekolah-tambahan.json`);
+  else tambahSekolah(t.id, t.nama, t.jenjang, t.posisi, t.sumber);
 }
 sekolah.sort((x, y) => x.nama.localeCompare(y.nama, 'id'));
 
@@ -197,5 +224,5 @@ await writeFile(resolve(folderPeta, 'sekolah.json'), JSON.stringify({ atribusi: 
 const hitung = (j) => sekolah.filter((s) => s.jenjang.includes(j)).length;
 console.log(
   `Selesai: ${ruas.length} ruas, ${simpul.length} simpang, ${zebra.length} zebra cross, ${sekolah.length} sekolah ` +
-    `(SMP ${hitung('smp')}, SMA/SMK ${hitung('sma')}, SD ${hitung('sd')}), batas ${batas.length} titik.`,
+    `(SMP ${hitung('smp')}, SMA/SMK ${hitung('sma')}, SD ${hitung('sd')}; ${sekolah.filter((s) => s.caringin).length} di Kec. Caringin), batas ${batas.length} titik.`,
 );

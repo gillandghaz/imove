@@ -2,6 +2,125 @@
  "atribusi": "Data peta © kontributor OpenStreetMap (ODbL 1.0)",
  "sekolah": [
   {
+   "id": "osm-w164451669",
+   "nama": "MI Al Falah",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.66552,
+    106.84537
+   ],
+   "jarakRaya": 50,
+   "caringin": false
+  },
+  {
+   "id": "osm-w519208671",
+   "nama": "MI NuruSibyan",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.64977,
+    106.81261
+   ],
+   "jarakRaya": 2300,
+   "caringin": false
+  },
+  {
+   "id": "manual-milbos",
+   "nama": "MILBoS (MTs dan MA)",
+   "jenjang": [
+    "smp",
+    "sma"
+   ],
+   "posisi": [
+    -6.7442,
+    106.8667
+   ],
+   "jarakRaya": 5120,
+   "caringin": true,
+   "sumber": "Maghfirah Islamic Leadership Boarding School, NPSN 70006621 (MTs) dan 70028615 (MA), Desa Tangkil, Kecamatan Caringin"
+  },
+  {
+   "id": "osm-w164453162",
+   "nama": "MTS Al Amanah",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.65732,
+    106.84587
+   ],
+   "jarakRaya": 50,
+   "caringin": false
+  },
+  {
+   "id": "osm-w654614819",
+   "nama": "MTs Darul Quran",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.68244,
+    106.93462
+   ],
+   "jarakRaya": 30,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938206",
+   "nama": "SD Al Amaniyyah",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6556,
+    106.9021
+   ],
+   "jarakRaya": 630,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438909220",
+   "nama": "SD Amaliah",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6554,
+    106.8499
+   ],
+   "jarakRaya": 250,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935858",
+   "nama": "SD Arrofiiyah",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6892,
+    106.8534
+   ],
+   "jarakRaya": 740,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936348",
+   "nama": "SD Highscope Indonesia Rancamaya",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6618,
+    106.8399
+   ],
+   "jarakRaya": 550,
+   "caringin": false
+  },
+  {
    "id": "osm-n13438935910",
    "nama": "SD Ilmu Quran Al Islam",
    "jenjang": [
@@ -11,7 +130,86 @@
     -6.7114,
     106.8285
    ],
-   "jarakRaya": 680
+   "jarakRaya": 680,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438936358",
+   "nama": "SD Kinderfield Bogor",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.67129,
+    106.84303
+   ],
+   "jarakRaya": 430,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936648",
+   "nama": "SD Melati Tunas Bangsa",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6516,
+    106.9043
+   ],
+   "jarakRaya": 130,
+   "caringin": false
+  },
+  {
+   "id": "osm-r7523740",
+   "nama": "SD N 1 Cibeureum 1",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.64633,
+    106.78099
+   ],
+   "jarakRaya": 4870,
+   "caringin": false
+  },
+  {
+   "id": "osm-r7516364",
+   "nama": "SD N KERTAMAYA",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.64987,
+    106.8266
+   ],
+   "jarakRaya": 1410,
+   "caringin": false
+  },
+  {
+   "id": "osm-w1044661926",
+   "nama": "SD Negeri 01 Cipayung",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.65093,
+    106.89031
+   ],
+   "jarakRaya": 30,
+   "caringin": false
+  },
+  {
+   "id": "osm-w1288614507",
+   "nama": "SD Negeri 01 Gadog",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.65489,
+    106.86212
+   ],
+   "jarakRaya": 20,
+   "caringin": false
   },
   {
    "id": "osm-n13438938605",
@@ -23,7 +221,73 @@
     -6.7211,
     106.8199
    ],
-   "jarakRaya": 10
+   "jarakRaya": 10,
+   "caringin": true
+  },
+  {
+   "id": "osm-w1288614675",
+   "nama": "SD Negeri 02 Gadog",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.65511,
+    106.86208
+   ],
+   "jarakRaya": 40,
+   "caringin": false
+  },
+  {
+   "id": "osm-w1288846473",
+   "nama": "SD Negeri 05 Cipayung",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.651,
+    106.89023
+   ],
+   "jarakRaya": 20,
+   "caringin": false
+  },
+  {
+   "id": "osm-w1044661925",
+   "nama": "SD Negeri 06 Cipayung",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.65102,
+    106.89013
+   ],
+   "jarakRaya": 20,
+   "caringin": false
+  },
+  {
+   "id": "osm-w1288614517",
+   "nama": "SD Negeri 06 Gadog",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.65505,
+    106.86236
+   ],
+   "jarakRaya": 40,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438928676",
+   "nama": "SD Negeri Babakan",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7336,
+    106.797
+   ],
+   "jarakRaya": 1320,
+   "caringin": false
   },
   {
    "id": "osm-n13438936514",
@@ -35,7 +299,47 @@
     -6.6779,
     106.8235
    ],
-   "jarakRaya": 2210
+   "jarakRaya": 2210,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438937592",
+   "nama": "SD Negeri Banjarsari 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.677,
+    106.8579
+   ],
+   "jarakRaya": 1050,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937598",
+   "nama": "SD Negeri Banjarwaru",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6687,
+    106.8567
+   ],
+   "jarakRaya": 620,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438909225",
+   "nama": "SD Negeri Banjarwaru 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6691,
+    106.8476
+   ],
+   "jarakRaya": 110,
+   "caringin": false
   },
   {
    "id": "osm-n13438936637",
@@ -47,7 +351,86 @@
     -6.6965,
     106.8408
    ],
-   "jarakRaya": 360
+   "jarakRaya": 360,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438938028",
+   "nama": "SD Negeri Batulayang",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6775,
+    106.9473
+   ],
+   "jarakRaya": 700,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937988",
+   "nama": "SD Negeri Bendungan 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6681,
+    106.8654
+   ],
+   "jarakRaya": 1140,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936351",
+   "nama": "SD Negeri Bojong Kerta",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6664,
+    106.8376
+   ],
+   "jarakRaya": 900,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936094",
+   "nama": "SD Negeri Bojongkiharib",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.74797,
+    106.80437
+   ],
+   "jarakRaya": 290,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937840",
+   "nama": "SD Negeri Bojongmurni",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7043,
+    106.8996
+   ],
+   "jarakRaya": 4390,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438931574",
+   "nama": "SD Negeri Campedak",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6681,
+    106.8014
+   ],
+   "jarakRaya": 4650,
+   "caringin": false
   },
   {
    "id": "osm-n13438935906",
@@ -59,7 +442,8 @@
     -6.7053,
     106.8204
    ],
-   "jarakRaya": 190
+   "jarakRaya": 190,
+   "caringin": true
   },
   {
    "id": "osm-n13438936927",
@@ -71,7 +455,8 @@
     -6.7036,
     106.8246
    ],
-   "jarakRaya": 10
+   "jarakRaya": 10,
+   "caringin": true
   },
   {
    "id": "osm-n13438935907",
@@ -83,7 +468,216 @@
     -6.7029,
     106.8176
    ],
-   "jarakRaya": 570
+   "jarakRaya": 570,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438935849",
+   "nama": "SD Negeri Ciadeg 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.71187,
+    106.81344
+   ],
+   "jarakRaya": 780,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935848",
+   "nama": "SD Negeri Ciadeg 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7183,
+    106.809
+   ],
+   "jarakRaya": 1210,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936085",
+   "nama": "SD Negeri Ciadeg 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7064,
+    106.8149
+   ],
+   "jarakRaya": 790,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935846",
+   "nama": "SD Negeri Ciadeg 04",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7144,
+    106.7994
+   ],
+   "jarakRaya": 2300,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935847",
+   "nama": "SD Negeri Ciadeg 05",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7159,
+    106.8112
+   ],
+   "jarakRaya": 980,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936103",
+   "nama": "SD Negeri Ciadeg 06",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7486,
+    106.8042
+   ],
+   "jarakRaya": 310,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937986",
+   "nama": "SD Negeri Ciawi 01 Bogor",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6623,
+    106.8533
+   ],
+   "jarakRaya": 60,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937987",
+   "nama": "SD Negeri Ciawi 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6622,
+    106.8536
+   ],
+   "jarakRaya": 30,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438909221",
+   "nama": "SD Negeri Ciawi 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6625,
+    106.8468
+   ],
+   "jarakRaya": 190,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438886772",
+   "nama": "SD Negeri Cibalung 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6884,
+    106.812
+   ],
+   "jarakRaya": 2150,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438886773",
+   "nama": "SD Negeri Cibalung 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.683,
+    106.8099
+   ],
+   "jarakRaya": 2780,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438886774",
+   "nama": "SD Negeri Cibalung 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6899,
+    106.8035
+   ],
+   "jarakRaya": 2670,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935988",
+   "nama": "SD Negeri Cibandawa",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.736,
+    106.8186
+   ],
+   "jarakRaya": 70,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936138",
+   "nama": "SD Negeri Cibedug 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.695,
+    106.8749
+   ],
+   "jarakRaya": 3110,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936137",
+   "nama": "SD Negeri Cibedug 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7043,
+    106.8956
+   ],
+   "jarakRaya": 4740,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936139",
+   "nama": "SD Negeri Cibedug 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6959,
+    106.8782
+   ],
+   "jarakRaya": 3480,
+   "caringin": false
   },
   {
    "id": "osm-n13438936811",
@@ -95,7 +689,229 @@
     -6.741,
     106.8436
    ],
-   "jarakRaya": 2560
+   "jarakRaya": 2560,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438936123",
+   "nama": "SD Negeri Cibeureum 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6909,
+    106.9414
+   ],
+   "jarakRaya": 400,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936124",
+   "nama": "SD Negeri Cibeureum 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7005,
+    106.9433
+   ],
+   "jarakRaya": 1490,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936125",
+   "nama": "SD Negeri Cibeureum 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6908,
+    106.941
+   ],
+   "jarakRaya": 390,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936126",
+   "nama": "SD Negeri Cibeureum 04",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6969,
+    106.9398
+   ],
+   "jarakRaya": 1060,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936668",
+   "nama": "SD Negeri Cibeureum 1",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.64621,
+    106.78106
+   ],
+   "jarakRaya": 4860,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936664",
+   "nama": "SD Negeri Cibeureum 2",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6497,
+    106.7799
+   ],
+   "jarakRaya": 5180,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935612",
+   "nama": "SD Negeri Cibogo",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7422,
+    106.783
+   ],
+   "jarakRaya": 2100,
+   "caringin": false
+  },
+  {
+   "id": "osm-w1547917092",
+   "nama": "SD Negeri Cibogo",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.65708,
+    106.87721
+   ],
+   "jarakRaya": 320,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935974",
+   "nama": "SD Negeri Ciburayut 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7185,
+    106.792
+   ],
+   "jarakRaya": 3040,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935975",
+   "nama": "SD Negeri Ciburayut 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7213,
+    106.7952
+   ],
+   "jarakRaya": 2610,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935625",
+   "nama": "SD Negeri Ciburial",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6816,
+    106.9589
+   ],
+   "jarakRaya": 580,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935991",
+   "nama": "SD Negeri Ciburuy",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7303,
+    106.8064
+   ],
+   "jarakRaya": 1310,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936570",
+   "nama": "SD Negeri Cigombong 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7445,
+    106.8026
+   ],
+   "jarakRaya": 70,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936574",
+   "nama": "SD Negeri Cigombong 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.74441,
+    106.80269
+   ],
+   "jarakRaya": 60,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936575",
+   "nama": "SD Negeri Cigombong 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7439,
+    106.8029
+   ],
+   "jarakRaya": 70,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936576",
+   "nama": "SD Negeri Cigombong 04",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7441,
+    106.8027
+   ],
+   "jarakRaya": 70,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936101",
+   "nama": "SD Negeri Cigombong 05",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7628,
+    106.8396
+   ],
+   "jarakRaya": 3640,
+   "caringin": false
   },
   {
    "id": "osm-n13438936517",
@@ -107,7 +923,60 @@
     -6.6779,
     106.8234
    ],
-   "jarakRaya": 2220
+   "jarakRaya": 2220,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438938960",
+   "nama": "SD Negeri Cihideung",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.691,
+    106.7872
+   ],
+   "jarakRaya": 4180,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438928674",
+   "nama": "SD Negeri Cijambu",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7392,
+    106.7989
+   ],
+   "jarakRaya": 720,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936499",
+   "nama": "SD Negeri Cijeruk 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7073,
+    106.7963
+   ],
+   "jarakRaya": 2740,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936500",
+   "nama": "SD Negeri Cijeruk 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7094,
+    106.7953
+   ],
+   "jarakRaya": 2800,
+   "caringin": false
   },
   {
    "id": "osm-n13438936512",
@@ -119,7 +988,8 @@
     -6.6881,
     106.8366
    ],
-   "jarakRaya": 570
+   "jarakRaya": 570,
+   "caringin": true
   },
   {
    "id": "osm-n13438936513",
@@ -131,7 +1001,8 @@
     -6.6912,
     106.8432
    ],
-   "jarakRaya": 20
+   "jarakRaya": 20,
+   "caringin": true
   },
   {
    "id": "osm-n13438936639",
@@ -143,7 +1014,86 @@
     -6.6954,
     106.8552
    ],
-   "jarakRaya": 1210
+   "jarakRaya": 1210,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438937535",
+   "nama": "SD Negeri Cikopo",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6832,
+    106.8973
+   ],
+   "jarakRaya": 3280,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936302",
+   "nama": "SD Negeri Cilember 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6514,
+    106.9148
+   ],
+   "jarakRaya": 550,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936301",
+   "nama": "SD Negeri Cilember 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6549,
+    106.9234
+   ],
+   "jarakRaya": 980,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936099",
+   "nama": "SD Negeri Ciletuh",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7678,
+    106.8203
+   ],
+   "jarakRaya": 1980,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936951",
+   "nama": "SD Negeri Cileungsi 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7025,
+    106.8667
+   ],
+   "jarakRaya": 2700,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936952",
+   "nama": "SD Negeri Cileungsi 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7018,
+    106.8692
+   ],
+   "jarakRaya": 2910,
+   "caringin": false
   },
   {
    "id": "osm-n13438938166",
@@ -155,7 +1105,8 @@
     -6.7109,
     106.8384
    ],
-   "jarakRaya": 1260
+   "jarakRaya": 1260,
+   "caringin": true
   },
   {
    "id": "osm-n13438938167",
@@ -167,7 +1118,8 @@
     -6.7248,
     106.846
    ],
-   "jarakRaya": 2820
+   "jarakRaya": 2820,
+   "caringin": true
   },
   {
    "id": "osm-n13438938169",
@@ -179,7 +1131,8 @@
     -6.7337,
     106.8658
    ],
-   "jarakRaya": 4890
+   "jarakRaya": 4890,
+   "caringin": true
   },
   {
    "id": "osm-n13438938170",
@@ -191,7 +1144,8 @@
     -6.7111,
     106.8384
    ],
-   "jarakRaya": 1280
+   "jarakRaya": 1280,
+   "caringin": true
   },
   {
    "id": "osm-n13438936816",
@@ -203,7 +1157,8 @@
     -6.7312,
     106.8215
    ],
-   "jarakRaya": 110
+   "jarakRaya": 110,
+   "caringin": true
   },
   {
    "id": "osm-n13438936817",
@@ -215,7 +1170,8 @@
     -6.7411,
     106.8436
    ],
-   "jarakRaya": 2570
+   "jarakRaya": 2570,
+   "caringin": true
   },
   {
    "id": "osm-n13438938061",
@@ -227,7 +1183,21 @@
     -6.7445,
     106.8357
    ],
-   "jarakRaya": 1940
+   "jarakRaya": 1940,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438938929",
+   "nama": "SD Negeri Cipaok",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6881,
+    106.7991
+   ],
+   "jarakRaya": 3180,
+   "caringin": false
   },
   {
    "id": "osm-n13438931544",
@@ -239,7 +1209,268 @@
     -6.7227,
     106.8727
    ],
-   "jarakRaya": 4680
+   "jarakRaya": 4680,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438936681",
+   "nama": "SD Negeri Cipayung 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.651,
+    106.8903
+   ],
+   "jarakRaya": 20,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936690",
+   "nama": "SD Negeri Cipayung 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6525,
+    106.8953
+   ],
+   "jarakRaya": 230,
+   "caringin": false
+  },
+  {
+   "id": "osm-w1547917091",
+   "nama": "SD Negeri Cipayung 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.65683,
+    106.87721
+   ],
+   "jarakRaya": 300,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936683",
+   "nama": "SD Negeri Cipayung 04",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6421,
+    106.894
+   ],
+   "jarakRaya": 930,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936684",
+   "nama": "SD Negeri Cipayung 05",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6508,
+    106.8902
+   ],
+   "jarakRaya": 40,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936685",
+   "nama": "SD Negeri Cipayung 06",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6512,
+    106.8902
+   ],
+   "jarakRaya": 10,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936686",
+   "nama": "SD Negeri Cipayung 07",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6455,
+    106.8864
+   ],
+   "jarakRaya": 660,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936650",
+   "nama": "SD Negeri Cipayung Girang 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6454,
+    106.9081
+   ],
+   "jarakRaya": 670,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936651",
+   "nama": "SD Negeri Cipayung Girang 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6546,
+    106.8963
+   ],
+   "jarakRaya": 470,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936652",
+   "nama": "SD Negeri Cipayung Girang 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6547,
+    106.8962
+   ],
+   "jarakRaya": 480,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938955",
+   "nama": "SD Negeri Cipelang 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6935,
+    106.7945
+   ],
+   "jarakRaya": 3330,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938958",
+   "nama": "SD Negeri Cipelang 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.695,
+    106.7952
+   ],
+   "jarakRaya": 3190,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935986",
+   "nama": "SD Negeri Cipetir 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7302,
+    106.8062
+   ],
+   "jarakRaya": 1320,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935605",
+   "nama": "SD Negeri Cipetir 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.745,
+    106.782
+   ],
+   "jarakRaya": 2080,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938927",
+   "nama": "SD Negeri Cipicung 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.67,
+    106.8063
+   ],
+   "jarakRaya": 4190,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938932",
+   "nama": "SD Negeri Cipicung 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6699,
+    106.8063
+   ],
+   "jarakRaya": 4200,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938933",
+   "nama": "SD Negeri Cipicung 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6829,
+    106.7904
+   ],
+   "jarakRaya": 4300,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938934",
+   "nama": "SD Negeri Cipicung 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6788,
+    106.8002
+   ],
+   "jarakRaya": 3800,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938935",
+   "nama": "SD Negeri Cipicung 04",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6686,
+    106.8152
+   ],
+   "jarakRaya": 3350,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938931",
+   "nama": "SD Negeri Cipicung 05",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6622,
+    106.8098
+   ],
+   "jarakRaya": 3570,
+   "caringin": false
   },
   {
    "id": "osm-n13438938608",
@@ -251,7 +1482,177 @@
     -6.7251,
     106.8397
    ],
-   "jarakRaya": 2120
+   "jarakRaya": 2120,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438936624",
+   "nama": "SD Negeri Ciranjang",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.64781,
+    106.80248
+   ],
+   "jarakRaya": 3020,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438928675",
+   "nama": "SD Negeri Cisalada 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7335,
+    106.7904
+   ],
+   "jarakRaya": 1850,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938579",
+   "nama": "SD Negeri Cisalada 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7322,
+    106.7857
+   ],
+   "jarakRaya": 2360,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938773",
+   "nama": "SD Negeri Cisarua 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6785,
+    106.9304
+   ],
+   "jarakRaya": 50,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938774",
+   "nama": "SD Negeri Cisarua 04",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.68156,
+    106.93798
+   ],
+   "jarakRaya": 370,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938775",
+   "nama": "SD Negeri Cisarua 05",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6744,
+    106.941
+   ],
+   "jarakRaya": 1130,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938707",
+   "nama": "SD Negeri Citapen 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7083,
+    106.8774
+   ],
+   "jarakRaya": 4050,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938708",
+   "nama": "SD Negeri Citapen 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7081,
+    106.8773
+   ],
+   "jarakRaya": 4030,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936122",
+   "nama": "SD Negeri Citeko 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6866,
+    106.9336
+   ],
+   "jarakRaya": 350,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938658",
+   "nama": "SD Negeri Citeko 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6899,
+    106.932
+   ],
+   "jarakRaya": 680,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938659",
+   "nama": "SD Negeri Citeko 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6827,
+    106.9234
+   ],
+   "jarakRaya": 850,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935978",
+   "nama": "SD Negeri Citiis",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7144,
+    106.7916
+   ],
+   "jarakRaya": 3150,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938817",
+   "nama": "SD Negeri Cukanggaleuh",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7364,
+    106.7898
+   ],
+   "jarakRaya": 1730,
+   "caringin": false
   },
   {
    "id": "osm-n13438935909",
@@ -263,7 +1664,307 @@
     -6.7109,
     106.8328
    ],
-   "jarakRaya": 970
+   "jarakRaya": 970,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438939060",
+   "nama": "SD Negeri Gadog 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6549,
+    106.8624
+   ],
+   "jarakRaya": 20,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438939061",
+   "nama": "SD Negeri Gadog 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6551,
+    106.862
+   ],
+   "jarakRaya": 40,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937694",
+   "nama": "SD Negeri Gadog 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6735,
+    106.8971
+   ],
+   "jarakRaya": 2460,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438939058",
+   "nama": "SD Negeri Gadog 05",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6625,
+    106.8732
+   ],
+   "jarakRaya": 940,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438939059",
+   "nama": "SD Negeri Gadog 06",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6552,
+    106.8623
+   ],
+   "jarakRaya": 50,
+   "caringin": false
+  },
+  {
+   "id": "osm-n5222651625",
+   "nama": "SD Negeri Gegerbitung",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.70649,
+    106.78543
+   ],
+   "jarakRaya": 3930,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936493",
+   "nama": "SD Negeri Gegerbitung",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7066,
+    106.7853
+   ],
+   "jarakRaya": 3940,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938952",
+   "nama": "SD Negeri Gintung Cilejet 04",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6949,
+    106.7952
+   ],
+   "jarakRaya": 3200,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438909251",
+   "nama": "SD Negeri Gunung Mas",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7072,
+    106.9649
+   ],
+   "jarakRaya": 880,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936823",
+   "nama": "SD Negeri Harjasari I",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.65625,
+    106.84481
+   ],
+   "jarakRaya": 210,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936820",
+   "nama": "SD Negeri Harjasari II",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.66127,
+    106.84229
+   ],
+   "jarakRaya": 280,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938957",
+   "nama": "SD Negeri Jagabita 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6933,
+    106.7946
+   ],
+   "jarakRaya": 3320,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935240",
+   "nama": "SD Negeri Jambuluwuk 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6912,
+    106.8805
+   ],
+   "jarakRaya": 3560,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937536",
+   "nama": "SD Negeri Jambuluwuk 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6925,
+    106.8888
+   ],
+   "jarakRaya": 4440,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935208",
+   "nama": "SD Negeri Jogjogan 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.663,
+    106.9305
+   ],
+   "jarakRaya": 830,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935210",
+   "nama": "SD Negeri Jogjogan 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6615,
+    106.935
+   ],
+   "jarakRaya": 1300,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936494",
+   "nama": "SD Negeri Kawungluwuk",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7133,
+    106.784
+   ],
+   "jarakRaya": 3990,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936732",
+   "nama": "SD Negeri Kertamaya",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.65001,
+    106.82673
+   ],
+   "jarakRaya": 1410,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936567",
+   "nama": "SD Negeri Kilenjong",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7367,
+    106.813
+   ],
+   "jarakRaya": 470,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938207",
+   "nama": "SD Negeri Kopo 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.67,
+    106.9261
+   ],
+   "jarakRaya": 50,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938210",
+   "nama": "SD Negeri Kopo 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6733,
+    106.919
+   ],
+   "jarakRaya": 880,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938208",
+   "nama": "SD Negeri Kopo 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6614,
+    106.9058
+   ],
+   "jarakRaya": 850,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937801",
+   "nama": "SD Negeri Langensari",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6582,
+    106.7907
+   ],
+   "jarakRaya": 4750,
+   "caringin": false
   },
   {
    "id": "osm-n13438938304",
@@ -275,7 +1976,99 @@
     -6.7234,
     106.8179
    ],
-   "jarakRaya": 260
+   "jarakRaya": 260,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438938573",
+   "nama": "SD Negeri Lemahduhur",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7295,
+    106.799
+   ],
+   "jarakRaya": 1610,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936497",
+   "nama": "SD Negeri Lengis",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7099,
+    106.7903
+   ],
+   "jarakRaya": 3340,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938150",
+   "nama": "SD Negeri Leuwimalang",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6629,
+    106.9257
+   ],
+   "jarakRaya": 480,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936084",
+   "nama": "SD Negeri Maseng",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7006,
+    106.8142
+   ],
+   "jarakRaya": 1020,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938345",
+   "nama": "SD Negeri Megamendung 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6455,
+    106.91
+   ],
+   "jarakRaya": 730,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938346",
+   "nama": "SD Negeri Megamendung 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6453,
+    106.9128
+   ],
+   "jarakRaya": 870,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938348",
+   "nama": "SD Negeri Megamendung 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.645,
+    106.9128
+   ],
+   "jarakRaya": 900,
+   "caringin": false
   },
   {
    "id": "osm-n13438938305",
@@ -287,7 +2080,60 @@
     -6.719,
     106.8165
    ],
-   "jarakRaya": 370
+   "jarakRaya": 370,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438936661",
+   "nama": "SD Negeri Muarasari 1",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.64323,
+    106.83515
+   ],
+   "jarakRaya": 240,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936663",
+   "nama": "SD Negeri Muarasari 2",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.64694,
+    106.83549
+   ],
+   "jarakRaya": 520,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936662",
+   "nama": "SD Negeri Muarasari 3",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.64348,
+    106.83514
+   ],
+   "jarakRaya": 260,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936670",
+   "nama": "SD Negeri Mulyaharja 2",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.65147,
+    106.79133
+   ],
+   "jarakRaya": 4290,
+   "caringin": false
   },
   {
    "id": "osm-n13438938174",
@@ -299,7 +2145,73 @@
     -6.7328,
     106.8658
    ],
-   "jarakRaya": 4890
+   "jarakRaya": 4890,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438937583",
+   "nama": "SD Negeri Pajajaran 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6832,
+    106.872
+   ],
+   "jarakRaya": 2520,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937582",
+   "nama": "SD Negeri Pajajaran 02 dan SD Negeri Banjarsari 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6831,
+    106.8721
+   ],
+   "jarakRaya": 2530,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438931577",
+   "nama": "SD Negeri Palasari 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6554,
+    106.7997
+   ],
+   "jarakRaya": 3770,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438931578",
+   "nama": "SD Negeri Palasari 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6739,
+    106.7969
+   ],
+   "jarakRaya": 4450,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438931576",
+   "nama": "SD Negeri Palasari 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6543,
+    106.8026
+   ],
+   "jarakRaya": 3440,
+   "caringin": false
   },
   {
    "id": "osm-n13438931542",
@@ -311,7 +2223,8 @@
     -6.7171,
     106.8672
    ],
-   "jarakRaya": 3810
+   "jarakRaya": 3810,
+   "caringin": true
   },
   {
    "id": "osm-n13438931547",
@@ -323,7 +2236,151 @@
     -6.7051,
     106.8556
    ],
-   "jarakRaya": 1970
+   "jarakRaya": 1970,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438931538",
+   "nama": "SD Negeri Pandansari 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6509,
+    106.8525
+   ],
+   "jarakRaya": 600,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935992",
+   "nama": "SD Negeri Pangarakan 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7355,
+    106.8181
+   ],
+   "jarakRaya": 150,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438826181",
+   "nama": "SD Negeri Pangarakan 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7423,
+    106.8213
+   ],
+   "jarakRaya": 640,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438886776",
+   "nama": "SD Negeri Pangerasan",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6705,
+    106.8178
+   ],
+   "jarakRaya": 3130,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935979",
+   "nama": "SD Negeri Panyarang",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.721,
+    106.7844
+   ],
+   "jarakRaya": 3280,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938620",
+   "nama": "SD Negeri Pasir Angin 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6445,
+    106.8568
+   ],
+   "jarakRaya": 1230,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938574",
+   "nama": "SD Negeri Pasir Jawa 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7275,
+    106.7914
+   ],
+   "jarakRaya": 2230,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938578",
+   "nama": "SD Negeri Pasir Jawa 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7285,
+    106.7887
+   ],
+   "jarakRaya": 2350,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938621",
+   "nama": "SD Negeri Pasirangin 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6499,
+    106.8668
+   ],
+   "jarakRaya": 360,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438939062",
+   "nama": "SD Negeri Pasirangin 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6551,
+    106.8624
+   ],
+   "jarakRaya": 50,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938619",
+   "nama": "SD Negeri Pasirangin 04",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.645,
+    106.8752
+   ],
+   "jarakRaya": 960,
+   "caringin": false
   },
   {
    "id": "osm-n13438938060",
@@ -335,7 +2392,8 @@
     -6.7468,
     106.825
    ],
-   "jarakRaya": 1270
+   "jarakRaya": 1270,
+   "caringin": true
   },
   {
    "id": "osm-n13438938604",
@@ -347,7 +2405,8 @@
     -6.7249,
     106.8247
    ],
-   "jarakRaya": 470
+   "jarakRaya": 470,
+   "caringin": true
   },
   {
    "id": "osm-n13438931548",
@@ -359,7 +2418,60 @@
     -6.7175,
     106.8525
    ],
-   "jarakRaya": 2900
+   "jarakRaya": 2900,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438936532",
+   "nama": "SD Negeri Rancamaya 1",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.66662,
+    106.83074
+   ],
+   "jarakRaya": 1630,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936533",
+   "nama": "SD Negeri Rancamaya 2",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.67523,
+    106.83041
+   ],
+   "jarakRaya": 1880,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438909247",
+   "nama": "SD Negeri Sampay 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6964,
+    106.953
+   ],
+   "jarakRaya": 1100,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438909248",
+   "nama": "SD Negeri Sampay 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.696,
+    106.9528
+   ],
+   "jarakRaya": 1100,
+   "caringin": false
   },
   {
    "id": "osm-n13438938607",
@@ -371,7 +2483,372 @@
     -6.7149,
     106.8221
    ],
-   "jarakRaya": 220
+   "jarakRaya": 220,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438935981",
+   "nama": "SD Negeri Selaawi 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7205,
+    106.8053
+   ],
+   "jarakRaya": 1600,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935982",
+   "nama": "SD Negeri Selaawi 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7191,
+    106.8034
+   ],
+   "jarakRaya": 1820,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936572",
+   "nama": "SD Negeri Siliwangi",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7477,
+    106.7977
+   ],
+   "jarakRaya": 370,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938818",
+   "nama": "SD Negeri Sindangsari",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7349,
+    106.7976
+   ],
+   "jarakRaya": 1160,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438931540",
+   "nama": "SD Negeri Sindangsari 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6507,
+    106.8529
+   ],
+   "jarakRaya": 650,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938791",
+   "nama": "SD Negeri Sindangsari 1",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.64287,
+    106.84252
+   ],
+   "jarakRaya": 330,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938792",
+   "nama": "SD Negeri Sindangsari 2",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6428,
+    106.8421
+   ],
+   "jarakRaya": 310,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935983",
+   "nama": "SD Negeri Srogol 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7363,
+    106.8182
+   ],
+   "jarakRaya": 70,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935984",
+   "nama": "SD Negeri Srogol 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7362,
+    106.8183
+   ],
+   "jarakRaya": 70,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438826182",
+   "nama": "SD Negeri Srogol 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7428,
+    106.8216
+   ],
+   "jarakRaya": 700,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438939057",
+   "nama": "SD Negeri Sukabirus",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.665,
+    106.8773
+   ],
+   "jarakRaya": 1200,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438826152",
+   "nama": "SD Negeri Sukagalih 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6877,
+    106.9094
+   ],
+   "jarakRaya": 2480,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438826153",
+   "nama": "SD Negeri Sukagalih 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6947,
+    106.9145
+   ],
+   "jarakRaya": 2460,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938197",
+   "nama": "SD Negeri Sukagalih 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6932,
+    106.9226
+   ],
+   "jarakRaya": 1760,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438826154",
+   "nama": "SD Negeri Sukagalih 04",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6949,
+    106.9144
+   ],
+   "jarakRaya": 2480,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937221",
+   "nama": "SD Negeri Sukaharja 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6673,
+    106.7797
+   ],
+   "jarakRaya": 6310,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937692",
+   "nama": "SD Negeri Sukakarya",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6758,
+    106.9
+   ],
+   "jarakRaya": 2440,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937600",
+   "nama": "SD Negeri Sukamahi 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6752,
+    106.8887
+   ],
+   "jarakRaya": 2610,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937631",
+   "nama": "SD Negeri Sukamahi 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6753,
+    106.879
+   ],
+   "jarakRaya": 2350,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937601",
+   "nama": "SD Negeri Sukamaju",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6848,
+    106.8845
+   ],
+   "jarakRaya": 3490,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935607",
+   "nama": "SD Negeri Sukamanah",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7482,
+    106.7844
+   ],
+   "jarakRaya": 1730,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937476",
+   "nama": "SD Negeri Sukamanah 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6917,
+    106.9019
+   ],
+   "jarakRaya": 3420,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937538",
+   "nama": "SD Negeri Sukamanah 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.691,
+    106.8927
+   ],
+   "jarakRaya": 4270,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937749",
+   "nama": "SD Negeri Tajurhalang 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6669,
+    106.7939
+   ],
+   "jarakRaya": 5110,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937802",
+   "nama": "SD Negeri Tajurhalang 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6728,
+    106.7809
+   ],
+   "jarakRaya": 5810,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937800",
+   "nama": "SD Negeri Tajurhalang 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6756,
+    106.7857
+   ],
+   "jarakRaya": 5200,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937750",
+   "nama": "SD Negeri Tajurhalang 04",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6665,
+    106.7946
+   ],
+   "jarakRaya": 5020,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937803",
+   "nama": "SD Negeri Tajurhalang 05",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6652,
+    106.7857
+   ],
+   "jarakRaya": 5650,
+   "caringin": false
   },
   {
    "id": "osm-n13438937751",
@@ -383,7 +2860,21 @@
     -6.7368,
     106.8454
    ],
-   "jarakRaya": 2660
+   "jarakRaya": 2660,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438937748",
+   "nama": "SD Negeri Tanjungsari",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6772,
+    106.7934
+   ],
+   "jarakRaya": 4450,
+   "caringin": false
   },
   {
    "id": "osm-n13438936925",
@@ -395,7 +2886,151 @@
     -6.721,
     106.844
    ],
-   "jarakRaya": 2540
+   "jarakRaya": 2540,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438935855",
+   "nama": "SD Negeri Telukpinang 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6769,
+    106.8489
+   ],
+   "jarakRaya": 70,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935856",
+   "nama": "SD Negeri Telukpinang 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6771,
+    106.8487
+   ],
+   "jarakRaya": 40,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937963",
+   "nama": "SD Negeri Telukpinang 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6833,
+    106.8404
+   ],
+   "jarakRaya": 750,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935627",
+   "nama": "SD Negeri Tugu Utara 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6831,
+    106.9523
+   ],
+   "jarakRaya": 140,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438909218",
+   "nama": "SD Negeri Tugu Utara 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6835,
+    106.9522
+   ],
+   "jarakRaya": 90,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935609",
+   "nama": "SD Negeri Tugujaya 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7353,
+    106.782
+   ],
+   "jarakRaya": 2540,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935608",
+   "nama": "SD Negeri Tugujaya 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7527,
+    106.7808
+   ],
+   "jarakRaya": 2060,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935207",
+   "nama": "SD Nur Izzati",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6598,
+    106.9345
+   ],
+   "jarakRaya": 1390,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938776",
+   "nama": "SD Permata Bangsa",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6846,
+    106.9366
+   ],
+   "jarakRaya": 50,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937596",
+   "nama": "SD Plus Baitussurur",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6844,
+    106.8632
+   ],
+   "jarakRaya": 1550,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935990",
+   "nama": "SDIT Al Fatih",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7306,
+    106.8122
+   ],
+   "jarakRaya": 920,
+   "caringin": false
   },
   {
    "id": "osm-n13438936815",
@@ -407,7 +3042,8 @@
     -6.7464,
     106.8561
    ],
-   "jarakRaya": 4060
+   "jarakRaya": 4060,
+   "caringin": true
   },
   {
    "id": "osm-n13438938177",
@@ -419,7 +3055,281 @@
     -6.70783,
     106.83757
    ],
-   "jarakRaya": 950
+   "jarakRaya": 950,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438935611",
+   "nama": "SDIT Al Ummah",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.74478,
+    106.79718
+   ],
+   "jarakRaya": 570,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938153",
+   "nama": "SDIT Al-furqon",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6624,
+    106.9221
+   ],
+   "jarakRaya": 230,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937961",
+   "nama": "SDIT Alif",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6844,
+    106.8443
+   ],
+   "jarakRaya": 330,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937537",
+   "nama": "SDIT Ar Rahman",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6892,
+    106.9005
+   ],
+   "jarakRaya": 3460,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438931575",
+   "nama": "SDIT Ar-rahmah Islamic School",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6506,
+    106.8045
+   ],
+   "jarakRaya": 3020,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936692",
+   "nama": "SDIT Assa Adah",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6542,
+    106.8884
+   ],
+   "jarakRaya": 280,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438909219",
+   "nama": "SDIT Hikmatus Sholawat",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6501,
+    106.8509
+   ],
+   "jarakRaya": 510,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936569",
+   "nama": "SDIT Insan Karima",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.7422,
+    106.8019
+   ],
+   "jarakRaya": 250,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938577",
+   "nama": "SDIT Kurnia",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.73187,
+    106.78783
+   ],
+   "jarakRaya": 2180,
+   "caringin": false
+  },
+  {
+   "id": "osm-n6228670929",
+   "nama": "SDIT NUR IZZATI",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.65997,
+    106.93479
+   ],
+   "jarakRaya": 1390,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936127",
+   "nama": "SDIT Nurul Yaqien",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6953,
+    106.9507
+   ],
+   "jarakRaya": 1190,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936819",
+   "nama": "SDIT Permata Bunda",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.65642,
+    106.84419
+   ],
+   "jarakRaya": 260,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937579",
+   "nama": "SDIT Raudlatul Jannah",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6794,
+    106.8652
+   ],
+   "jarakRaya": 1810,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938660",
+   "nama": "SDIT Wadi Al Ahgaff",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.67878,
+    106.92855
+   ],
+   "jarakRaya": 150,
+   "caringin": false
+  },
+  {
+   "id": "osm-n2120434655",
+   "nama": "SDN Ciawi 1 2 3",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6622,
+    106.85363
+   ],
+   "jarakRaya": 30,
+   "caringin": false
+  },
+  {
+   "id": "osm-w1046999588",
+   "nama": "SDN CIPAYUNG GIRANG 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.65455,
+    106.89632
+   ],
+   "jarakRaya": 470,
+   "caringin": false
+  },
+  {
+   "id": "osm-w1047000464",
+   "nama": "SDN CIPAYUNG GIRANG 03",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6547,
+    106.89633
+   ],
+   "jarakRaya": 480,
+   "caringin": false
+  },
+  {
+   "id": "osm-w485047668",
+   "nama": "SDN Harjasari 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.65623,
+    106.84496
+   ],
+   "jarakRaya": 190,
+   "caringin": false
+  },
+  {
+   "id": "osm-w492481443",
+   "nama": "SDN Harjasari 01",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.65613,
+    106.84497
+   ],
+   "jarakRaya": 200,
+   "caringin": false
+  },
+  {
+   "id": "osm-w485083353",
+   "nama": "SDN Harjasari 02",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.66138,
+    106.84234
+   ],
+   "jarakRaya": 280,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938216",
+   "nama": "SDS Alfajri",
+   "jenjang": [
+    "sd"
+   ],
+   "posisi": [
+    -6.6785,
+    106.9175
+   ],
+   "jarakRaya": 1270,
+   "caringin": false
   },
   {
    "id": "osm-n13438936641",
@@ -431,7 +3341,86 @@
     -6.6914,
     106.8457
    ],
-   "jarakRaya": 90
+   "jarakRaya": 90,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438938572",
+   "nama": "SMA Bina Spora Mandiri",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7294,
+    106.7901
+   ],
+   "jarakRaya": 2170,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936355",
+   "nama": "SMA Cahaya Rancamaya",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.66532,
+    106.83544
+   ],
+   "jarakRaya": 1090,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938571",
+   "nama": "SMA Islam Al Azhar 24",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.73125,
+    106.7832
+   ],
+   "jarakRaya": 2650,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938211",
+   "nama": "SMA Islam Daarul Wasiilah",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6706,
+    106.9172
+   ],
+   "jarakRaya": 790,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937693",
+   "nama": "SMA Islam Terpadu Al Musthafawiyah",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6858,
+    106.901
+   ],
+   "jarakRaya": 3250,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935976",
+   "nama": "SMA Nahdlatul Wathan Bogor",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.71782,
+    106.7785
+   ],
+   "jarakRaya": 3990,
+   "caringin": false
   },
   {
    "id": "osm-n13438936931",
@@ -443,7 +3432,138 @@
     -6.7047,
     106.8248
    ],
-   "jarakRaya": 130
+   "jarakRaya": 130,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438937597",
+   "nama": "SMA Negeri 1 Ciawi Bogor",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6762,
+    106.8612
+   ],
+   "jarakRaya": 1420,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936102",
+   "nama": "SMA Negeri 1 Cigombong",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7492,
+    106.8041
+   ],
+   "jarakRaya": 330,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936496",
+   "nama": "SMA Negeri 1 Cijeruk",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7054,
+    106.7956
+   ],
+   "jarakRaya": 2870,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938151",
+   "nama": "SMA Negeri 1 Cisarua",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6661,
+    106.926
+   ],
+   "jarakRaya": 240,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937599",
+   "nama": "SMA Negeri 1 Megamendung",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.678,
+    106.8882
+   ],
+   "jarakRaya": 2900,
+   "caringin": false
+  },
+  {
+   "id": "osm-n1999517676",
+   "nama": "SMAN 1 Cicurug",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.79907,
+    106.77975
+   ],
+   "jarakRaya": 330,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936568",
+   "nama": "SMAS Al Hasanah",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7414,
+    106.8039
+   ],
+   "jarakRaya": 180,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438826180",
+   "nama": "SMAS Al Kahfi",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7455,
+    106.8207
+   ],
+   "jarakRaya": 800,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438909226",
+   "nama": "SMAS Amaliah",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6557,
+    106.8496
+   ],
+   "jarakRaya": 200,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936121",
+   "nama": "SMAS Cisarua",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6849,
+    106.9351
+   ],
+   "jarakRaya": 110,
+   "caringin": false
   },
   {
    "id": "osm-n13438935908",
@@ -455,7 +3575,73 @@
     -6.7023,
     106.8164
    ],
-   "jarakRaya": 720
+   "jarakRaya": 720,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438937580",
+   "nama": "SMAS Fathan Mubina",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6779,
+    106.8646
+   ],
+   "jarakRaya": 1770,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936097",
+   "nama": "SMAS Gita PGRI",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7493,
+    106.8048
+   ],
+   "jarakRaya": 400,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935994",
+   "nama": "SMAS Harapan Bangsa",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7359,
+    106.8186
+   ],
+   "jarakRaya": 80,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938787",
+   "nama": "SMAS Islam Al Umm",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.64859,
+    106.84647
+   ],
+   "jarakRaya": 270,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937595",
+   "nama": "SMAS PGRI Ciawi",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6772,
+    106.8603
+   ],
+   "jarakRaya": 1310,
+   "caringin": false
   },
   {
    "id": "osm-n13438937752",
@@ -467,7 +3653,34 @@
     -6.7338,
     106.8337
    ],
-   "jarakRaya": 1340
+   "jarakRaya": 1340,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438936578",
+   "nama": "SMAS Sejahtera Yasina",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7525,
+    106.7921
+   ],
+   "jarakRaya": 820,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938790",
+   "nama": "SMAS Yza 1 Bogor Timur",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.65141,
+    106.84551
+   ],
+   "jarakRaya": 30,
+   "caringin": false
   },
   {
    "id": "osm-n13438936923",
@@ -479,7 +3692,47 @@
     -6.74814,
     106.89845
    ],
-   "jarakRaya": 8070
+   "jarakRaya": 8070,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438931537",
+   "nama": "SMK Binasena",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6499,
+    106.8546
+   ],
+   "jarakRaya": 780,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938209",
+   "nama": "SMK Diva Tunas Bangsa",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.66162,
+    106.90807
+   ],
+   "jarakRaya": 670,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938214",
+   "nama": "SMK Fajar Utama",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.65902,
+    106.91185
+   ],
+   "jarakRaya": 170,
+   "caringin": false
   },
   {
    "id": "osm-n13438938172",
@@ -491,7 +3744,60 @@
     -6.7081,
     106.8377
    ],
-   "jarakRaya": 980
+   "jarakRaya": 980,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438936092",
+   "nama": "SMK Gita Prima",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7494,
+    106.8042
+   ],
+   "jarakRaya": 350,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936357",
+   "nama": "SMK Insan Mutiara Awani Bangsa (imaba)",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.66934,
+    106.83391
+   ],
+   "jarakRaya": 1370,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936495",
+   "nama": "SMK Mandiri Berkah",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7101,
+    106.7945
+   ],
+   "jarakRaya": 2880,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938928",
+   "nama": "SMK Nahdlatul Ulama",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.683,
+    106.789
+   ],
+   "jarakRaya": 4420,
+   "caringin": false
   },
   {
    "id": "osm-n13438936818",
@@ -503,7 +3809,21 @@
     -6.7321,
     106.8286
    ],
-   "jarakRaya": 800
+   "jarakRaya": 800,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438936673",
+   "nama": "SMK Nur Rohmah",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.64748,
+    106.78108
+   ],
+   "jarakRaya": 4940,
+   "caringin": false
   },
   {
    "id": "osm-n13438936932",
@@ -515,7 +3835,73 @@
     -6.699,
     106.8236
    ],
-   "jarakRaya": 500
+   "jarakRaya": 500,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438938956",
+   "nama": "SMK Qotrunnada 1",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.695,
+    106.7883
+   ],
+   "jarakRaya": 3910,
+   "caringin": false
+  },
+  {
+   "id": "osm-w519207535",
+   "nama": "SMK Saga Mulya",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.66928,
+    106.84554
+   ],
+   "jarakRaya": 120,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937747",
+   "nama": "SMK Taruma Negara Bogor",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6722,
+    106.7962
+   ],
+   "jarakRaya": 4650,
+   "caringin": false
+  },
+  {
+   "id": "osm-w1288847697",
+   "nama": "SMK YMA Megamendung",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.65061,
+    106.89173
+   ],
+   "jarakRaya": 30,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938196",
+   "nama": "SMKS Agribisnis Dan Agroteknologi Amerta",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6916,
+    106.9135
+   ],
+   "jarakRaya": 2310,
+   "caringin": false
   },
   {
    "id": "osm-n13438936643",
@@ -527,7 +3913,47 @@
     -6.7028,
     106.8539
    ],
-   "jarakRaya": 1650
+   "jarakRaya": 1650,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438909223",
+   "nama": "SMKS Amaliah 1",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6538,
+    106.8486
+   ],
+   "jarakRaya": 90,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438909224",
+   "nama": "SMKS Amaliah 2",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6539,
+    106.849
+   ],
+   "jarakRaya": 130,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936082",
+   "nama": "SMKS Asy Syukur",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7071,
+    106.8003
+   ],
+   "jarakRaya": 2320,
+   "caringin": false
   },
   {
    "id": "osm-n13438938175",
@@ -539,7 +3965,99 @@
     -6.7247,
     106.8459
    ],
-   "jarakRaya": 2810
+   "jarakRaya": 2810,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438936577",
+   "nama": "SMKS Bhakti Kencana",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7527,
+    106.7943
+   ],
+   "jarakRaya": 580,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936658",
+   "nama": "SMKS Bhakti Taruna 3 Bogor",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6421,
+    106.8359
+   ],
+   "jarakRaya": 90,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938154",
+   "nama": "SMKS Bhinneka Nusantara",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6669,
+    106.9274
+   ],
+   "jarakRaya": 280,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936354",
+   "nama": "SMKS Bina Insan Mandiri",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6788,
+    106.8413
+   ],
+   "jarakRaya": 790,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936666",
+   "nama": "SMKS Citra Pariwisata",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.64611,
+    106.78407
+   ],
+   "jarakRaya": 4580,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936655",
+   "nama": "SMKS Gazza Wiguna 1 Megamendung",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6504,
+    106.9068
+   ],
+   "jarakRaya": 120,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936653",
+   "nama": "SMKS Gazza Wiguna 2 Megamendung",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6502,
+    106.9069
+   ],
+   "jarakRaya": 140,
+   "caringin": false
   },
   {
    "id": "osm-n13438936510",
@@ -551,7 +4069,34 @@
     -6.6908,
     106.8398
    ],
-   "jarakRaya": 260
+   "jarakRaya": 260,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438938205",
+   "nama": "SMKS Humanika 2",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6674,
+    106.9223
+   ],
+   "jarakRaya": 140,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936646",
+   "nama": "SMKS Islam Miftahul Huda",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6509,
+    106.9048
+   ],
+   "jarakRaya": 40,
+   "caringin": false
   },
   {
    "id": "osm-n13438936638",
@@ -563,7 +4108,21 @@
     -6.7004,
     106.854
    ],
-   "jarakRaya": 1450
+   "jarakRaya": 1450,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438937473",
+   "nama": "SMKS Karya Insani",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6896,
+    106.902
+   ],
+   "jarakRaya": 3320,
+   "caringin": false
   },
   {
    "id": "osm-n13438936814",
@@ -575,7 +4134,99 @@
     -6.7413,
     106.847
    ],
-   "jarakRaya": 2930
+   "jarakRaya": 2930,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438935209",
+   "nama": "SMKS Kesehatan Al Ikhlas dan SMKS Bm Al Ikhlas",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6628,
+    106.93
+   ],
+   "jarakRaya": 810,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935859",
+   "nama": "SMKS Kusuma Bangsa Yastia",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6795,
+    106.8521
+   ],
+   "jarakRaya": 390,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938709",
+   "nama": "SMKS Muhammadiyah 4",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6915,
+    106.8582
+   ],
+   "jarakRaya": 1310,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936573",
+   "nama": "SMKS Nuansa Bogor",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7485,
+    106.7975
+   ],
+   "jarakRaya": 350,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936571",
+   "nama": "SMKS Pariwisata Bambu Pasundan dan SMKS Mutiara Lido",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7504,
+    106.799
+   ],
+   "jarakRaya": 110,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936654",
+   "nama": "SMKS Plus At Thahirin",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.645,
+    106.9051
+   ],
+   "jarakRaya": 590,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936822",
+   "nama": "SMKS Sagamulia",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6696,
+    106.8455
+   ],
+   "jarakRaya": 130,
+   "caringin": false
   },
   {
    "id": "osm-n13438936926",
@@ -587,7 +4238,21 @@
     -6.7218,
     106.8472
    ],
-   "jarakRaya": 2820
+   "jarakRaya": 2820,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438935241",
+   "nama": "SMKS Sumpah Pemuda 2",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6901,
+    106.8796
+   ],
+   "jarakRaya": 3440,
+   "caringin": false
   },
   {
    "id": "osm-n13438936515",
@@ -599,7 +4264,21 @@
     -6.6983,
     106.8342
    ],
-   "jarakRaya": 80
+   "jarakRaya": 80,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438937474",
+   "nama": "SMKS Terpadu Yapisa",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6894,
+    106.9021
+   ],
+   "jarakRaya": 3300,
+   "caringin": false
   },
   {
    "id": "osm-n13438938168",
@@ -611,7 +4290,86 @@
     -6.7184,
     106.8294
    ],
-   "jarakRaya": 1040
+   "jarakRaya": 1040,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438936566",
+   "nama": "SMKS Triwijaya",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.744,
+    106.8028
+   ],
+   "jarakRaya": 70,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937964",
+   "nama": "SMKS Wijaya Plus",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6814,
+    106.8445
+   ],
+   "jarakRaya": 470,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936353",
+   "nama": "SMKS Wijaya Plus 2",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6766,
+    106.8359
+   ],
+   "jarakRaya": 1310,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938785",
+   "nama": "SMKS Wikrama Bogor",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.64538,
+    106.84405
+   ],
+   "jarakRaya": 250,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937989",
+   "nama": "SMKS Wisata Satria 1",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6616,
+    106.853
+   ],
+   "jarakRaya": 20,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937990",
+   "nama": "SMKS Wisata Satria 2",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6618,
+    106.8529
+   ],
+   "jarakRaya": 40,
+   "caringin": false
   },
   {
    "id": "osm-n13438936518",
@@ -623,7 +4381,112 @@
     -6.6911,
     106.84
    ],
-   "jarakRaya": 220
+   "jarakRaya": 220,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438936356",
+   "nama": "SMKS Yasbam",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6688,
+    106.84295
+   ],
+   "jarakRaya": 390,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936096",
+   "nama": "SMKS Yasina Cigombong",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.7592,
+    106.8001
+   ],
+   "jarakRaya": 70,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936687",
+   "nama": "SMKS Yma Megamendung",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.6507,
+    106.8917
+   ],
+   "jarakRaya": 20,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938789",
+   "nama": "SMKS Yza 1 Bogor",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.65141,
+    106.84538
+   ],
+   "jarakRaya": 20,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938788",
+   "nama": "SMKS Yza 2 Bogor",
+   "jenjang": [
+    "sma"
+   ],
+   "posisi": [
+    -6.65122,
+    106.84554
+   ],
+   "jarakRaya": 50,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438931541",
+   "nama": "SMP Addina",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6498,
+    106.8534
+   ],
+   "jarakRaya": 750,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937581",
+   "nama": "SMP Al Fakhriyah Ciawi",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6814,
+    106.8714
+   ],
+   "jarakRaya": 2460,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937523",
+   "nama": "SMP Al Ikhlas",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6469,
+    106.7802
+   ],
+   "jarakRaya": 4980,
+   "caringin": false
   },
   {
    "id": "osm-n13438936813",
@@ -635,7 +4498,8 @@
     -6.7318,
     106.8288
    ],
-   "jarakRaya": 830
+   "jarakRaya": 830,
+   "caringin": true
   },
   {
    "id": "osm-n13438938176",
@@ -647,7 +4511,60 @@
     -6.7188,
     106.8296
    ],
-   "jarakRaya": 1070
+   "jarakRaya": 1070,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438909222",
+   "nama": "SMP Amaliah",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6558,
+    106.8501
+   ],
+   "jarakRaya": 240,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937472",
+   "nama": "SMP Amerta",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.68962,
+    106.89997
+   ],
+   "jarakRaya": 3530,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936136",
+   "nama": "SMP At Tiin",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7013,
+    106.8827
+   ],
+   "jarakRaya": 4180,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936674",
+   "nama": "SMP Bagus",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.64567,
+    106.78157
+   ],
+   "jarakRaya": 4780,
+   "caringin": false
   },
   {
    "id": "osm-n13438938306",
@@ -659,7 +4576,138 @@
     -6.72353,
     106.8176
    ],
-   "jarakRaya": 290
+   "jarakRaya": 290,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438931539",
+   "nama": "SMP Bina Insan Boarding School",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.649,
+    106.85939
+   ],
+   "jarakRaya": 700,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937842",
+   "nama": "SMP Bojongmurni",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.69531,
+    106.88993
+   ],
+   "jarakRaya": 4680,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936349",
+   "nama": "SMP Cahaya Rancamaya",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.66561,
+    106.8353
+   ],
+   "jarakRaya": 1120,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936689",
+   "nama": "SMP Cibogo Ibs",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6527,
+    106.8838
+   ],
+   "jarakRaya": 90,
+   "caringin": false
+  },
+  {
+   "id": "osm-w519244986",
+   "nama": "SMP dan SMA Cahaya Rancamaya Islamic School",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.66517,
+    106.83557
+   ],
+   "jarakRaya": 1080,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936350",
+   "nama": "SMP Darma Bakti",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.66825,
+    106.84359
+   ],
+   "jarakRaya": 310,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935989",
+   "nama": "SMP Darul Uluum Lido",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7289,
+    106.8121
+   ],
+   "jarakRaya": 940,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938961",
+   "nama": "SMP Global Tekhnology 25",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6946,
+    106.7998
+   ],
+   "jarakRaya": 2740,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935985",
+   "nama": "SMP Harapan Srogol",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7358,
+    106.8188
+   ],
+   "jarakRaya": 80,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936625",
+   "nama": "SMP Harapan Taruna",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6445,
+    106.80604
+   ],
+   "jarakRaya": 2500,
+   "caringin": false
   },
   {
    "id": "osm-n13438936930",
@@ -671,7 +4719,8 @@
     -6.70244,
     106.82969
    ],
-   "jarakRaya": 30
+   "jarakRaya": 30,
+   "caringin": true
   },
   {
    "id": "osm-n13438936511",
@@ -683,7 +4732,99 @@
     -6.6908,
     106.8397
    ],
-   "jarakRaya": 270
+   "jarakRaya": 270,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438938213",
+   "nama": "SMP Islam Al Barokah",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6737,
+    106.9264
+   ],
+   "jarakRaya": 160,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938786",
+   "nama": "SMP Islam Al-umm",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.64864,
+    106.84665
+   ],
+   "jarakRaya": 280,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938198",
+   "nama": "SMP Islam Arafah",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6825,
+    106.9158
+   ],
+   "jarakRaya": 1610,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936083",
+   "nama": "SMP Islam Cijeruk",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.707,
+    106.8003
+   ],
+   "jarakRaya": 2330,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938212",
+   "nama": "SMP Islam Darul Wasilah",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6705,
+    106.9164
+   ],
+   "jarakRaya": 840,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936649",
+   "nama": "SMP Islam Miftahul Huda",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.653,
+    106.9069
+   ],
+   "jarakRaya": 170,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438939063",
+   "nama": "SMP Islam Miftahul Jannah",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6627,
+    106.8705
+   ],
+   "jarakRaya": 1050,
+   "caringin": false
   },
   {
    "id": "osm-n13438931543",
@@ -695,7 +4836,8 @@
     -6.70645,
     106.85176
    ],
-   "jarakRaya": 1890
+   "jarakRaya": 1890,
+   "caringin": true
   },
   {
    "id": "osm-n13438938173",
@@ -707,7 +4849,21 @@
     -6.7041,
     106.8349
    ],
-   "jarakRaya": 460
+   "jarakRaya": 460,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438826155",
+   "nama": "SMP Jakarta Islamic Boy Boarding School",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7044,
+    106.92
+   ],
+   "jarakRaya": 2740,
+   "caringin": false
   },
   {
    "id": "osm-n13438936812",
@@ -719,7 +4875,73 @@
     -6.7332,
     106.8308
    ],
-   "jarakRaya": 1020
+   "jarakRaya": 1020,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438938617",
+   "nama": "SMP Manarul Huda",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6492,
+    106.8777
+   ],
+   "jarakRaya": 450,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936498",
+   "nama": "SMP Manbaul Ulum",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7144,
+    106.781
+   ],
+   "jarakRaya": 4090,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935857",
+   "nama": "SMP Mutiara Bangsa",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6769,
+    106.8492
+   ],
+   "jarakRaya": 100,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937991",
+   "nama": "SMP Nahdlatul Ulama Megamendung",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.66532,
+    106.86393
+   ],
+   "jarakRaya": 850,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935980",
+   "nama": "SMP Nahdlatul Wathan",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7178,
+    106.7784
+   ],
+   "jarakRaya": 4000,
+   "caringin": false
   },
   {
    "id": "osm-n13438936928",
@@ -731,7 +4953,86 @@
     -6.7005,
     106.8202
    ],
-   "jarakRaya": 530
+   "jarakRaya": 530,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438937593",
+   "nama": "SMP Negeri 1 Ciawi",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6753,
+    106.8589
+   ],
+   "jarakRaya": 1180,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936098",
+   "nama": "SMP Negeri 1 Cigombong",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.74885,
+    106.80466
+   ],
+   "jarakRaya": 360,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938954",
+   "nama": "SMP Negeri 1 Cijeruk",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6946,
+    106.7822
+   ],
+   "jarakRaya": 4570,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935206",
+   "nama": "SMP Negeri 1 Cisarua",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6641,
+    106.9302
+   ],
+   "jarakRaya": 710,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938618",
+   "nama": "SMP Negeri 1 Megamendung",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6503,
+    106.867
+   ],
+   "jarakRaya": 320,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936352",
+   "nama": "SMP Negeri 17 Bogor",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.67341,
+    106.84088
+   ],
+   "jarakRaya": 700,
+   "caringin": false
   },
   {
    "id": "osm-n13438938606",
@@ -743,7 +5044,138 @@
     -6.72469,
     106.82606
    ],
-   "jarakRaya": 620
+   "jarakRaya": 620,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438937965",
+   "nama": "SMP Negeri 2 Ciawi",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6818,
+    106.8449
+   ],
+   "jarakRaya": 440,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935993",
+   "nama": "SMP Negeri 2 Cigombong",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7306,
+    106.806
+   ],
+   "jarakRaya": 1290,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938152",
+   "nama": "SMP Negeri 2 Cisarua",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6667,
+    106.9256
+   ],
+   "jarakRaya": 160,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937841",
+   "nama": "SMP Negeri 2 Megamendung",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7128,
+    106.9071
+   ],
+   "jarakRaya": 4420,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935239",
+   "nama": "SMP Negeri 3 Ciawi",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6907,
+    106.8786
+   ],
+   "jarakRaya": 3340,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438886775",
+   "nama": "SMP Pangerasan Education Center",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6709,
+    106.817
+   ],
+   "jarakRaya": 3220,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938778",
+   "nama": "SMP Permata Bangsa",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6845,
+    106.9366
+   ],
+   "jarakRaya": 60,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937594",
+   "nama": "SMP PGRI 1 Ciawi",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6761,
+    106.8587
+   ],
+   "jarakRaya": 1150,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936100",
+   "nama": "SMP PGRI 1 Cigombong",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7535,
+    106.8007
+   ],
+   "jarakRaya": 140,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438931536",
+   "nama": "SMP PGRI 2 Ciawi",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6527,
+    106.8668
+   ],
+   "jarakRaya": 70,
+   "caringin": false
   },
   {
    "id": "osm-n13438936929",
@@ -755,7 +5187,112 @@
     -6.7038,
     106.8245
    ],
-   "jarakRaya": 30
+   "jarakRaya": 30,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438937475",
+   "nama": "SMP PGRI Gadog",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6913,
+    106.902
+   ],
+   "jarakRaya": 3390,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936579",
+   "nama": "SMP Plus Alhasanah",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7414,
+    106.8038
+   ],
+   "jarakRaya": 180,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936656",
+   "nama": "SMP Plus At-thahirin",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.645,
+    106.9053
+   ],
+   "jarakRaya": 600,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938959",
+   "nama": "SMP Plus Miftahul Huda Cijeruk",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.69642,
+    106.7871
+   ],
+   "jarakRaya": 4000,
+   "caringin": false
+  },
+  {
+   "id": "osm-w1547917090",
+   "nama": "SMP Sejahtera 3 Cipayung",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.65647,
+    106.87735
+   ],
+   "jarakRaya": 260,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935242",
+   "nama": "SMP Sumpah Pemuda 2",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6903,
+    106.8795
+   ],
+   "jarakRaya": 3430,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937962",
+   "nama": "SMP Wijaya Plus",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6816,
+    106.8444
+   ],
+   "jarakRaya": 490,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936095",
+   "nama": "SMP Yasina",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7591,
+    106.7999
+   ],
+   "jarakRaya": 50,
+   "caringin": false
   },
   {
    "id": "osm-n13438938059",
@@ -767,7 +5304,138 @@
     -6.7576,
     106.8492
    ],
-   "jarakRaya": 4000
+   "jarakRaya": 4000,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438938657",
+   "nama": "SMP Ypc Cisarua",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6797,
+    106.928
+   ],
+   "jarakRaya": 250,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938344",
+   "nama": "SMP YPM Megamendung",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6449,
+    106.9184
+   ],
+   "jarakRaya": 1270,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937992",
+   "nama": "SMP Yppi Ciawi",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6626,
+    106.8551
+   ],
+   "jarakRaya": 50,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938793",
+   "nama": "SMP Yza 1 Kota Bogor",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.65125,
+    106.84536
+   ],
+   "jarakRaya": 30,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935987",
+   "nama": "SMPIT Al Fatih Cigombong",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7309,
+    106.8121
+   ],
+   "jarakRaya": 930,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438826183",
+   "nama": "SMPIT Al Kahfi",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7465,
+    106.821
+   ],
+   "jarakRaya": 900,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937695",
+   "nama": "SMPIT Al Musthafawiyah dan SMKit Al Musthafawiyah",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6856,
+    106.9011
+   ],
+   "jarakRaya": 3230,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438938777",
+   "nama": "SMPIT Auladul Mahali",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.68467,
+    106.93813
+   ],
+   "jarakRaya": 190,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937630",
+   "nama": "SMPIT Daarut Tauhid",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6717,
+    106.8799
+   ],
+   "jarakRaya": 1970,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937585",
+   "nama": "SMPIT Fathan Mubina",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6784,
+    106.8645
+   ],
+   "jarakRaya": 1760,
+   "caringin": false
   },
   {
    "id": "osm-n13438931545",
@@ -779,7 +5447,21 @@
     -6.70871,
     106.85832
    ],
-   "jarakRaya": 2470
+   "jarakRaya": 2470,
+   "caringin": true
+  },
+  {
+   "id": "osm-n1999517675",
+   "nama": "SMPN 2 Cicurug",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.79969,
+    106.77996
+   ],
+   "jarakRaya": 390,
+   "caringin": false
   },
   {
    "id": "osm-n13438938171",
@@ -791,7 +5473,8 @@
     -6.7248,
     106.8459
    ],
-   "jarakRaya": 2810
+   "jarakRaya": 2810,
+   "caringin": true
   },
   {
    "id": "osm-n13438936516",
@@ -804,7 +5487,34 @@
     -6.6931,
     106.8352
    ],
-   "jarakRaya": 100
+   "jarakRaya": 100,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438938575",
+   "nama": "SMPS Bina Insan Mandiri",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7315,
+    106.7866
+   ],
+   "jarakRaya": 2320,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438937534",
+   "nama": "SMPS Bina Remaja",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6897,
+    106.894
+   ],
+   "jarakRaya": 4070,
+   "caringin": false
   },
   {
    "id": "osm-n13438936924",
@@ -816,7 +5526,47 @@
     -6.7256,
     106.8595
    ],
-   "jarakRaya": 4070
+   "jarakRaya": 4070,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438931579",
+   "nama": "SMPS IT Arrahmah",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6502,
+    106.8044
+   ],
+   "jarakRaya": 3000,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438936647",
+   "nama": "SMPS IT Bina Masyarakat Mandiri (bmm)",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6487,
+    106.9075
+   ],
+   "jarakRaya": 310,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438909246",
+   "nama": "SMPS IT Nurul Yaqien",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6952,
+    106.9518
+   ],
+   "jarakRaya": 1100,
+   "caringin": false
   },
   {
    "id": "osm-n13438938178",
@@ -828,7 +5578,21 @@
     -6.7094,
     106.8379
    ],
-   "jarakRaya": 1100
+   "jarakRaya": 1100,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438937584",
+   "nama": "SMPS IT Roudlotul Jannah",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.6807,
+    106.8646
+   ],
+   "jarakRaya": 1730,
+   "caringin": false
   },
   {
    "id": "osm-n13438936640",
@@ -840,7 +5604,34 @@
     -6.6988,
     106.8563
    ],
-   "jarakRaya": 1510
+   "jarakRaya": 1510,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438938930",
+   "nama": "SMPS Nahdlatul Ulama Bogor",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.683,
+    106.7893
+   ],
+   "jarakRaya": 4390,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935606",
+   "nama": "SMPS PGRI 2 Cigombong",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7453,
+    106.7811
+   ],
+   "jarakRaya": 2160,
+   "caringin": false
   },
   {
    "id": "osm-n13438936642",
@@ -852,7 +5643,21 @@
     -6.7024,
     106.8545
    ],
-   "jarakRaya": 1660
+   "jarakRaya": 1660,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438936950",
+   "nama": "SMPS Purwa Bhakti",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7091,
+    106.8748
+   ],
+   "jarakRaya": 3850,
+   "caringin": false
   },
   {
    "id": "osm-n13438931546",
@@ -864,7 +5669,8 @@
     -6.72,
     106.8663
    ],
-   "jarakRaya": 4000
+   "jarakRaya": 4000,
+   "caringin": true
   },
   {
    "id": "osm-n13438936519",
@@ -877,7 +5683,34 @@
     -6.6983,
     106.8343
    ],
-   "jarakRaya": 90
+   "jarakRaya": 90,
+   "caringin": true
+  },
+  {
+   "id": "osm-n13438935845",
+   "nama": "SMPS Triwijaya",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7117,
+    106.8136
+   ],
+   "jarakRaya": 770,
+   "caringin": false
+  },
+  {
+   "id": "osm-n13438935977",
+   "nama": "SMPS Widyabhakti Cigombong",
+   "jenjang": [
+    "smp"
+   ],
+   "posisi": [
+    -6.7185,
+    106.79
+   ],
+   "jarakRaya": 3150,
+   "caringin": false
   }
  ]
 }

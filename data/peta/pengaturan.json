@@ -1,6 +1,6 @@
 {
-  "$catatan": "Wilayah peta: satu kecamatan dari OpenStreetMap (relasiOsm). Jalankan npm run peta:unduh lalu npm run peta di folder prototype setelah mengubah berkas ini.",
-  "nama": "Kecamatan Caringin, Kabupaten Bogor",
+  "$catatan": "Wilayah peta: kotak batas mencakup Kecamatan Caringin (relasiOsm, garis putus-putus di peta) dan daerah sekitarnya. Jalankan npm run peta:unduh lalu npm run peta di folder prototype setelah mengubah berkas ini.",
+  "nama": "Caringin dan sekitarnya, Kabupaten Bogor",
   "relasiOsm": 19957680,
   "pusat": [
     -6.729,
@@ -8,9 +8,9 @@
   ],
   "zoom": 14,
   "batas": [
-    -6.792,
-    106.805,
-    -6.668,
-    106.945
+    -6.818,
+    106.778,
+    -6.642,
+    106.968
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "$catatan": "Sekolah yang belum tercatat di OpenStreetMap. Posisi diambil dari data sekolah (Lintang/Bujur NPSN) dan perlu dicek ulang di lapangan. Sebaiknya sekolah ini juga ditambahkan ke OpenStreetMap, lalu dihapus dari berkas ini.",
+  "sekolah": [
+    {
+      "id": "manual-milbos",
+      "nama": "MILBoS (MTs dan MA)",
+      "jenjang": ["smp", "sma"],
+      "posisi": [-6.7442, 106.8667],
+      "sumber": "Maghfirah Islamic Leadership Boarding School, NPSN 70006621 (MTs) dan 70028615 (MA), Desa Tangkil, Kecamatan Caringin"
+    }
+  ]
+}

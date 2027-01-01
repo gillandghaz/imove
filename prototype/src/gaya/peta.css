@@ -442,3 +442,23 @@
     padding-inline: 4px;
   }
 }
+
+@layer halaman {
+  .saklar-kecil {
+    min-height: 40px;
+    font-family: var(--huruf-rambu);
+    font-weight: 800;
+    font-size: var(--t-kecil);
+  }
+  .saklar-kecil input {
+    width: 52px;
+    height: 30px;
+  }
+  .saklar-kecil input::after {
+    width: 20px;
+    height: 20px;
+  }
+  .saklar-kecil input:checked::after {
+    transform: translateX(22px);
+  }
+}

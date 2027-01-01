@@ -113,6 +113,10 @@ export interface Sekolah {
   posisi: LatLon;
   /** Jarak ke Jalan Raya terdekat, dalam meter. */
   jarakRaya: number;
+  /** Berada di dalam batas Kecamatan Caringin. */
+  caringin: boolean;
+  /** Diisi bila sekolah belum ada di OpenStreetMap dan ditambahkan manual. */
+  sumber?: string;
 }
 
 export interface TitikRawan {
