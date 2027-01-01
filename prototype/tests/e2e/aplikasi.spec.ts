@@ -78,29 +78,33 @@ test.describe('Navigasi', () => {
     ]) {
       await nav.getByRole('link', { name: label }).click();
       await expect(nav.getByRole('link', { name: label })).toHaveAttribute('aria-current', 'page');
-      await expect(page.getByRole('heading', { level: 1, name: judul })).toBeVisible();
+      if (judul === 'Peta Aman') await expect(page.locator('[data-peta]')).toBeVisible();
+      else await expect(page.getByRole('heading', { level: 1, name: judul })).toBeVisible();
     }
   });
 });
 
 test.describe('Peta Aman', () => {
-  test('menampilkan sekolah per jenjang dan menghitung rute dari titik berangkat', async ({ page }) => {
+  test('alur cari sekolah, rute ke sini, lalu pilih titik berangkat', async ({ page }) => {
     await siapkan(page);
     await page.goto('./#/peta');
-    const jumlah = page.locator('[data-jumlah]');
-    await expect(jumlah).toHaveText(/\d+ sekolah/);
-    const awal = Number((await jumlah.textContent())!.match(/\d+/)![0]);
+    const petunjuk = page.locator('.panel-petunjuk');
+    await expect(petunjuk).toContainText(/[1-9][0-9]* sekolah ditampilkan/, { timeout: 30_000 });
+    const awal = await petunjuk.textContent();
     await page.getByRole('button', { name: 'SD/MI' }).click();
-    await expect(jumlah).not.toHaveText(`${awal} sekolah`);
+    await expect(petunjuk).not.toHaveText(awal!);
 
     await page.getByLabel('Cari sekolah').fill('SMP Negeri 1');
     await page.locator('[data-sekolah]').first().click();
-    await expect(page.locator('[data-sekolah]').first()).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('button', { name: 'Rute ke sini' })).toBeVisible();
+    await page.getByRole('button', { name: 'Rute ke sini' }).click();
+    await expect(page.locator('.dk-teks.kosong')).toContainText('Ketuk peta');
 
     const peta = await page.locator('[data-peta]').boundingBox();
-    await page.locator('[data-peta]').click({ position: { x: peta!.width * 0.5, y: peta!.height * 0.8 } });
-    await expect(page.locator('.ringkasan-rute')).toContainText('jalan tenang');
-    await page.getByRole('button', { name: 'Pesepeda' }).click();
+    await page.locator('[data-peta]').click({ position: { x: peta!.width * 0.7, y: peta!.height * 0.35 } });
+    await expect(page.locator('.ringkasan-rute')).toContainText('menit');
+    await expect(page.locator('.baris-petunjuk').last()).toContainText('Tiba di');
+    await page.getByRole('button', { name: /Sepeda/ }).click();
     await expect(page.locator('.ringkasan-rute')).toContainText('bersepeda');
     await cekAksesibilitas(page);
   });

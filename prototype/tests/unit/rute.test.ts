@@ -34,6 +34,13 @@ describe('cariRute pada jaringan kecil', () => {
     expect(r.segmen.every((s) => s.status === 'aman')).toBe(true);
   });
 
+  it('menyusun petunjuk arah dari mulai sampai tiba', () => {
+    const r = cariRute(g, [0, 0], [0, 0.004], 'pejalan', 'Sekolah Contoh')!;
+    expect(r.petunjuk[0]!.jenis).toBe('mulai');
+    expect(r.petunjuk.at(-1)).toMatchObject({ jenis: 'tiba', teks: 'Tiba di Sekolah Contoh' });
+    expect(r.petunjuk.some((p) => p.jenis === 'kanan' || p.jenis === 'kiri')).toBe(true);
+  });
+
   it('jarak dihitung dalam meter', () => {
     const r = cariRute(g, [0, 0], [0, 0.004], 'pejalan')!;
     expect(r.jarak).toBeGreaterThan(600);

@@ -2,6 +2,7 @@
 // Mengunduh data OpenStreetMap untuk satu kecamatan lewat Overpass API ke prototype/.cache/:
 //   osm-jalan.json   : jalan, sungai, zebra cross, lampu lalu lintas, kantor polisi (dalam kotak batas)
 //   osm-sekolah.json : semua sekolah di dalam kotak batas (kecamatan dan sekitarnya)
+//   osm-fasilitas.json : masjid, fasilitas kesehatan, polisi, pasar, SPBU, dan halte
 //   osm-batas.json   : garis batas kecamatan
 // Data OpenStreetMap © kontributor OpenStreetMap, lisensi ODbL 1.0.
 
@@ -25,6 +26,10 @@ const KUERI = {
     node["amenity"="police"]${kotak};
   );out geom;`,
   'osm-sekolah.json': `[out:json][timeout:120];nwr["amenity"="school"]${kotak};out center tags;`,
+  'osm-fasilitas.json': `[out:json][timeout:120];(
+    nwr["amenity"~"^(place_of_worship|hospital|clinic|doctors|police|marketplace|fuel|bus_station)$"]${kotak};
+    node["highway"="bus_stop"]${kotak};
+  );out center tags;`,
   'osm-batas.json': `[out:json][timeout:60];rel(${atur.relasiOsm});out geom;`,
 };
 

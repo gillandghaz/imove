@@ -14,11 +14,12 @@ const akar = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const folderPeta = resolve(akar, '../data/peta');
 const baca = async (berkas) => JSON.parse(await readFile(berkas, 'utf8'));
 
-let jalan, sekolahMentah, batasMentah;
+let jalan, sekolahMentah, batasMentah, fasilitasMentah;
 try {
   jalan = await baca(resolve(akar, '.cache/osm-jalan.json'));
   sekolahMentah = await baca(resolve(akar, '.cache/osm-sekolah.json'));
   batasMentah = await baca(resolve(akar, '.cache/osm-batas.json'));
+  fasilitasMentah = await baca(resolve(akar, '.cache/osm-fasilitas.json'));
 } catch {
   console.error('Data mentah belum lengkap. Jalankan `npm run peta:unduh` dulu.');
   process.exit(1);
@@ -219,10 +220,39 @@ await writeFile(
     batas,
   }) + '\n',
 );
+// ---------- Fasilitas umum ----------
+const JENIS_FASILITAS = {
+  place_of_worship: 'ibadah',
+  hospital: 'kesehatan',
+  clinic: 'kesehatan',
+  doctors: 'kesehatan',
+  police: 'polisi',
+  marketplace: 'pasar',
+  fuel: 'spbu',
+  bus_station: 'halte',
+  bus_stop: 'halte',
+};
+const NAMA_BAWAAN = {
+  ibadah: 'Tempat ibadah',
+  kesehatan: 'Fasilitas kesehatan',
+  polisi: 'Kantor polisi',
+  pasar: 'Pasar',
+  spbu: 'SPBU',
+  halte: 'Halte',
+};
+const fasilitas = fasilitasMentah.elements
+  .map((e) => {
+    const jenis = JENIS_FASILITAS[e.tags.amenity ?? e.tags.highway];
+    const pos = e.type === 'node' ? [e.lat, e.lon] : [e.center.lat, e.center.lon];
+    return jenis ? { j: jenis, n: e.tags.name?.trim() || NAMA_BAWAAN[jenis], p: [bulat(pos[0]), bulat(pos[1])] } : null;
+  })
+  .filter(Boolean);
+await writeFile(resolve(folderPeta, 'fasilitas.json'), JSON.stringify({ atribusi: ATRIBUSI, fasilitas }) + '\n');
+
 await writeFile(resolve(folderPeta, 'sekolah.json'), JSON.stringify({ atribusi: ATRIBUSI, sekolah }, null, 1) + '\n');
 
 const hitung = (j) => sekolah.filter((s) => s.jenjang.includes(j)).length;
 console.log(
-  `Selesai: ${ruas.length} ruas, ${simpul.length} simpang, ${zebra.length} zebra cross, ${sekolah.length} sekolah ` +
+  `Selesai: ${ruas.length} ruas, ${fasilitas.length} fasilitas, ${simpul.length} simpang, ${zebra.length} zebra cross, ${sekolah.length} sekolah ` +
     `(SMP ${hitung('smp')}, SMA/SMK ${hitung('sma')}, SD ${hitung('sd')}; ${sekolah.filter((s) => s.caringin).length} di Kec. Caringin), batas ${batas.length} titik.`,
 );

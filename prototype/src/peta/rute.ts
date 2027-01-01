@@ -22,6 +22,7 @@ interface Ruas {
   kumulatif: number[];
   satuArah: boolean;
   tangga: boolean;
+  nama?: string;
 }
 
 export interface Graf {
@@ -37,7 +38,18 @@ export interface Penyeberangan {
   jenis: 'zebra' | 'tanpa-zebra' | 'masuk-raya';
 }
 
+export type JenisPetunjuk = 'mulai' | 'lurus' | 'kiri' | 'kanan' | 'menyeberang' | 'zebra' | 'masuk-raya' | 'tiba';
+
+export interface Petunjuk {
+  jenis: JenisPetunjuk;
+  teks: string;
+  /** Jarak yang ditempuh setelah petunjuk ini, dalam meter. */
+  jarak: number;
+  posisi: LatLon;
+}
+
 export interface HasilRute {
+  petunjuk: Petunjuk[];
   segmen: { status: 'aman' | 'waspada'; c: LatLon[] }[];
   jarak: number;
   menit: number;
@@ -94,7 +106,7 @@ export function bangunGraf(data: DataJaringan): Graf {
       if (!sel.has(k)) sel.set(k, []);
       sel.get(k)!.push([ir, i]);
     });
-    return { a: r.a, b: r.b, kelas, titik, kumulatif, satuArah: r.o === 1, tangga: r.t === 1 };
+    return { a: r.a, b: r.b, kelas, titik, kumulatif, satuArah: r.o === 1, tangga: r.t === 1, nama: r.n };
   });
   return { ruas, tetangga, simpulRaya, sel, zebra: data.zebra.map((z) => [z[0]! / 1e5, z[1]! / 1e5] as LatLon) };
 }
@@ -173,7 +185,7 @@ interface Langkah {
   ke: number;
 }
 
-export function cariRute(g: Graf, dari: LatLon, tujuan: LatLon, moda: Moda): HasilRute | null {
+export function cariRute(g: Graf, dari: LatLon, tujuan: LatLon, moda: Moda, tujuanNama = 'tujuan'): HasilRute | null {
   const awal = tempelKeJalan(g, dari, moda);
   const akhir = tempelKeJalan(g, tujuan, moda);
   if (!awal || !akhir) return null;
@@ -250,6 +262,7 @@ export function cariRute(g: Graf, dari: LatLon, tujuan: LatLon, moda: Moda): Has
   }
 
   const segmen: HasilRute['segmen'] = [];
+  const bagian: Bagian[] = [];
   const penyeberangan: Penyeberangan[] = [];
   let total = 0;
   let panjangRaya = 0;
@@ -258,12 +271,13 @@ export function cariRute(g: Graf, dari: LatLon, tujuan: LatLon, moda: Moda): Has
     const c = potong(r, l.dari, l.ke);
     const panjang = Math.abs(r.kumulatif[l.ke]! - r.kumulatif[l.dari]!);
     if (c.length < 2 || panjang === 0) return;
+    bagian.push({ label: labelJalan(r), c, panjang, raya: r.kelas === 'raya', silang: null });
     const status = r.kelas === 'raya' ? 'waspada' : 'aman';
     total += panjang;
     if (status === 'waspada') panjangRaya += panjang;
     const terakhir = segmen.at(-1);
     if (terakhir && terakhir.status === status) terakhir.c.push(...c.slice(1));
-    else segmen.push({ status, c: terakhir ? [terakhir.c.at(-1)!, ...c.slice(1)] : c });
+    else segmen.push({ status, c: terakhir ? [terakhir.c.at(-1)!, ...c.slice(1)] : [...c] });
 
     // Simpang di Jalan Raya yang dilewati: menyeberang lurus, atau masuk/keluar Jalan Raya.
     const berikut = langkah[i + 1];
@@ -275,12 +289,15 @@ export function cariRute(g: Graf, dari: LatLon, tujuan: LatLon, moda: Moda): Has
     if (!rayaSekarang && !rayaBerikut) {
       const adaZebra = g.zebra.some((z) => jarak(z, posisi) < 50);
       penyeberangan.push({ posisi, jenis: adaZebra ? 'zebra' : 'tanpa-zebra' });
+      if (bagian.length) bagian.at(-1)!.silang = adaZebra ? 'zebra' : 'menyeberang';
     } else {
       penyeberangan.push({ posisi, jenis: 'masuk-raya' });
+      if (bagian.length && !rayaSekarang) bagian.at(-1)!.silang = 'masuk-raya';
     }
   });
 
   return {
+    petunjuk: susunPetunjuk(bagian, tujuanNama),
     segmen,
     jarak: total,
     menit: Math.max(1, Math.round(total / KECEPATAN[moda])),
@@ -289,4 +306,107 @@ export function cariRute(g: Graf, dari: LatLon, tujuan: LatLon, moda: Moda): Has
     awal: rAwal.titik[awal.i]!,
     akhir: rAkhir.titik[akhir.i]!,
   };
+}
+
+// ---------- Petunjuk arah ----------
+
+interface Bagian {
+  label: string;
+  c: LatLon[];
+  panjang: number;
+  raya: boolean;
+  /** Kejadian di ujung bagian ini, sebelum bagian berikutnya. */
+  silang: 'zebra' | 'menyeberang' | 'masuk-raya' | null;
+}
+
+function labelJalan(r: Ruas): string {
+  if (r.kelas === 'raya') return r.nama ?? 'Jalan Raya';
+  if (r.nama) return r.nama;
+  if (r.kelas === 'sedang') return 'jalan desa';
+  if (r.kelas === 'setapak') return r.tangga ? 'tangga' : 'jalan setapak';
+  return 'jalan kampung';
+}
+
+function arah(a: LatLon, b: LatLon): number {
+  const rad = Math.PI / 180;
+  const y = Math.sin((b[1] - a[1]) * rad) * Math.cos(b[0] * rad);
+  const x =
+    Math.cos(a[0] * rad) * Math.sin(b[0] * rad) -
+    Math.sin(a[0] * rad) * Math.cos(b[0] * rad) * Math.cos((b[1] - a[1]) * rad);
+  return (Math.atan2(y, x) / rad + 360) % 360;
+}
+
+/** Titik sekitar 20 m dari ujung garis, supaya arah tidak terpengaruh tikungan kecil. */
+function titikSejauh(c: LatLon[], dariAkhir: boolean): [LatLon, LatLon] {
+  const urut = dariAkhir ? [...c].reverse() : c;
+  let d = 0;
+  for (let i = 1; i < urut.length; i++) {
+    d += jarak(urut[i - 1]!, urut[i]!);
+    if (d >= 20) return dariAkhir ? [urut[i]!, urut[0]!] : [urut[0]!, urut[i]!];
+  }
+  return dariAkhir ? [urut.at(-1)!, urut[0]!] : [urut[0]!, urut.at(-1)!];
+}
+
+function belokan(sebelum: Bagian, sesudah: Bagian): number {
+  const [a1, a2] = titikSejauh(sebelum.c, true);
+  const [b1, b2] = titikSejauh(sesudah.c, false);
+  return ((arah(b1, b2) - arah(a1, a2) + 540) % 360) - 180;
+}
+
+const keJalan = (label: string) => (label.startsWith('Jl') || label.startsWith('Jalan') ? label : label);
+
+export function susunPetunjuk(bagian: Bagian[], tujuanNama: string): Petunjuk[] {
+  if (!bagian.length) return [];
+  const hasil: Petunjuk[] = [
+    {
+      jenis: 'mulai',
+      teks: `Mulai lewat ${keJalan(bagian[0]!.label)}`,
+      jarak: bagian[0]!.panjang,
+      posisi: bagian[0]!.c[0]!,
+    },
+  ];
+  for (let i = 1; i < bagian.length; i++) {
+    const sebelum = bagian[i - 1]!;
+    const kini = bagian[i]!;
+    const sudut = belokan(sebelum, kini);
+    const posisi = kini.c[0]!;
+    if (sebelum.silang === 'zebra' || sebelum.silang === 'menyeberang') {
+      hasil.push({
+        jenis: sebelum.silang === 'zebra' ? 'zebra' : 'menyeberang',
+        teks:
+          sebelum.silang === 'zebra'
+            ? 'Menyeberang Jalan Raya di zebra cross'
+            : 'Menyeberang Jalan Raya. Tidak ada zebra cross, menyeberanglah bersama orang dewasa',
+        jarak: 0,
+        posisi,
+      });
+    }
+    const terakhir = hasil.at(-1)!;
+    const samaJalan = kini.label === sebelum.label;
+    if (samaJalan && Math.abs(sudut) < 40 && terakhir.jenis !== 'zebra' && terakhir.jenis !== 'menyeberang') {
+      terakhir.jarak += kini.panjang;
+      continue;
+    }
+    // Belokan kecil di jalan kampung yang pendek digabung supaya petunjuk tidak terlalu banyak.
+    if (kini.panjang < 25 && !kini.raya && i < bagian.length - 1) {
+      terakhir.jarak += kini.panjang;
+      continue;
+    }
+    const jenis: JenisPetunjuk =
+      kini.raya && !sebelum.raya ? 'masuk-raya' : Math.abs(sudut) < 30 ? 'lurus' : sudut > 0 ? 'kanan' : 'kiri';
+    const kata = {
+      lurus: 'Lurus ke',
+      kanan: 'Belok kanan ke',
+      kiri: 'Belok kiri ke',
+      'masuk-raya': 'Masuk ke',
+    } as const;
+    const teks =
+      jenis === 'masuk-raya'
+        ? `${sudut > 30 ? 'Belok kanan' : sudut < -30 ? 'Belok kiri' : 'Lurus'} menyusuri ${kini.label}. Tetap di tepi jalan`
+        : `${kata[jenis as 'lurus' | 'kanan' | 'kiri']} ${keJalan(kini.label)}`;
+    hasil.push({ jenis, teks, jarak: kini.panjang, posisi });
+  }
+  const akhir = bagian.at(-1)!;
+  hasil.push({ jenis: 'tiba', teks: `Tiba di ${tujuanNama}`, jarak: 0, posisi: akhir.c.at(-1)! });
+  return hasil;
 }
