@@ -14,6 +14,7 @@ mengubah isi tidak perlu menyentuh kode. Setelah mengubah, jalankan `npm run cek
 | `tips.json` | Pengingat harian di Beranda, tampil bergiliran satu per hari. |
 | `proyek.json` | Teks tentang Community Project di halaman Lainnya. |
 | `peta/pengaturan.json` | Wilayah peta: relasi kecamatan di OSM, pusat, dan kotak batas unduhan. |
+| `peta/sekolah-tambahan.json` | Sekolah yang belum ada di OpenStreetMap, misalnya MILBoS. Posisi dari data sekolah resmi dan perlu dicek ulang. |
 | `peta/titik.json` | Titik rawan: tingkat (`bahaya` atau `waspada`), masalah, saran, dan moda yang terdampak. |
 | `peta/jaringan.json`, `peta/sekolah.json` | Hasil olahan otomatis dari OSM, jangan diedit manual. Jalankan `npm run peta`. |
 

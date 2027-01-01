@@ -19,12 +19,13 @@ data/peta/*.json ─────────┘      (dimuat saat halaman Peta d
 
 ## Pengolahan peta
 
-1. `npm run peta:unduh` mengambil data OpenStreetMap untuk wilayah di `data/peta/pengaturan.json` (relasi
-   Kecamatan Caringin): jalan, sungai, zebra cross, lampu lalu lintas, kantor polisi, semua sekolah, dan garis batas.
+1. `npm run peta:unduh` mengambil data OpenStreetMap untuk wilayah di `data/peta/pengaturan.json` (Kecamatan
+   Caringin dan sekitarnya ±3 km): jalan, sungai, zebra cross, lampu lalu lintas, kantor polisi, semua sekolah, dan garis batas.
 2. `npm run peta` mengolahnya menjadi:
    - `jaringan.json`: ruas jalan yang dipecah di setiap simpang, dengan kelas jalan (raya, tol, sedang, kecil,
      setapak). Koordinat disimpan sebagai bilangan bulat derajat × 100000 supaya berkas kecil (±470 KB setelah gzip).
-   - `sekolah.json`: sekolah bernama beserta jenjang (SMP/MTs, SMA/SMK/MA, SD/MI) dan jarak ke Jalan Raya.
+   - `sekolah.json`: sekolah bernama beserta jenjang (SMP/MTs, SMA/SMK/MA, SD/MI), jarak ke Jalan Raya, dan apakah
+     berada di dalam batas Kecamatan Caringin. Sekolah dari `sekolah-tambahan.json` ikut digabungkan.
 
 ## Pencarian rute di perangkat
 

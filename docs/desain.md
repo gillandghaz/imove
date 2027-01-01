@@ -25,12 +25,10 @@ Setiap warna mengikuti arti rambu di Indonesia dan hanya dipakai untuk tugasnya.
 
 Setiap halaman dibuka dengan **papan judul** berwarna miliknya, jadi pengguna selalu tahu sedang di bagian mana.
 
-## Navigasi: papan portal
+## Navigasi: tiang lampu
 
-Navigasi utama adalah papan portal (gantry) yang melintang di atas jalan: balok baja dengan enam pelat. Merek di kiri
-dan Darurat 112 di kanan sama lebar, empat menu di tengah sama lebar, sehingga seluruh baris simetris. Menu yang aktif
-menyala hijau dengan **panah lajur ke bawah**, seperti papan di atas jalan tol yang menunjukkan lajur. Menu lain
-berwarna aspal. Di layar sempit, papan portal pindah ke bawah layar.
+Rel navigasi di kiri berbentuk tiang lampu lalu lintas. Setiap menu adalah lensa lampu yang redup, dan menyala hijau
+saat aktif. Tombol Darurat di bawah selalu menyala merah. Di layar sempit, rel berubah menjadi bilah bawah.
 
 ## Simetri
 

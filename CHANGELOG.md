@@ -7,6 +7,8 @@ dan versinya mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ### Diubah
 
+- Navigasi kembali ke rel tiang lampu lalu lintas di kiri.
+- Peta diperluas ke daerah sekitar Kecamatan Caringin (439 sekolah) dan menambahkan MILBoS (MTs dan MA) yang belum ada di OpenStreetMap. Ada saklar "Hanya Kecamatan Caringin".
 - Desain baru: Tema Rambu Jalan. Semua permukaan berupa pelat rambu, warna mengikuti arti rambu di Indonesia, navigasi berupa papan portal, dan tata letak simetris di semua halaman.
 - Peta Aman mencakup seluruh Kecamatan Caringin dengan 73 sekolah dan filter jenjang. Rute dihitung langsung di perangkat dari titik berangkat yang dipilih pengguna, lengkap dengan tanda penyeberangan Jalan Raya.
 
