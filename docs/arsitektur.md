@@ -19,13 +19,23 @@ data/peta/*.json ─────────┘      (dimuat saat halaman Peta d
 
 ## Pengolahan peta
 
-1. `npm run peta:unduh` mengambil jalan, sungai, bangunan, dan zebra cross dari Overpass API sesuai `data/peta/pengaturan.json`.
-2. `npm run peta` mengubahnya menjadi `dasar.json` yang ringkas, lalu menghitung rute di `rencana-rute.json` dengan
-   algoritma Dijkstra di atas jaringan jalan OpenStreetMap.
-   - Biaya per meter berbeda per moda. Jalan Raya diberi biaya tinggi supaya rute memilih jalan kampung, dan jalan tol
-     tidak boleh dilewati.
-   - Bagian rute yang tetap menyusuri Jalan Raya ditandai `waspada` (garis kuning putus-putus).
-   - Titik `lewat` memaksa rute menyeberang di zebra cross.
+1. `npm run peta:unduh` mengambil data OpenStreetMap untuk wilayah di `data/peta/pengaturan.json` (relasi
+   Kecamatan Caringin): jalan, sungai, zebra cross, lampu lalu lintas, kantor polisi, semua sekolah, dan garis batas.
+2. `npm run peta` mengolahnya menjadi:
+   - `jaringan.json`: ruas jalan yang dipecah di setiap simpang, dengan kelas jalan (raya, tol, sedang, kecil,
+     setapak). Koordinat disimpan sebagai bilangan bulat derajat × 100000 supaya berkas kecil (±470 KB setelah gzip).
+   - `sekolah.json`: sekolah bernama beserta jenjang (SMP/MTs, SMA/SMK/MA, SD/MI) dan jarak ke Jalan Raya.
+
+## Pencarian rute di perangkat
+
+`src/peta/rute.ts` membangun graf dari `jaringan.json` lalu mencari rute dengan Dijkstra (antrean prioritas biner).
+
+- Titik berangkat dan sekolah ditempelkan ke titik jalan terdekat. Geometri dirapatkan tiap 25 m supaya tempelannya
+  tepat.
+- Biaya per meter berbeda per moda. Jalan Raya diberi biaya tinggi supaya rute memilih jalan kampung, jalan tol tidak
+  boleh dilewati, dan pesepeda tidak lewat tangga atau melawan arah jalan satu arah.
+- Simpang di Jalan Raya yang dilewati lurus dihitung sebagai penyeberangan. Bila tidak ada zebra cross dalam 50 m,
+  ditandai merah. Titik masuk atau keluar Jalan Raya ditandai kuning.
 
 ## Tahap 2: aplikasi Windows (C# + WPF)
 
@@ -33,7 +43,7 @@ data/peta/*.json ─────────┘      (dimuat saat halaman Peta d
 | --- | --- |
 | Runtime | .NET 8 LTS, WPF, pola MVVM (CommunityToolkit.Mvvm) |
 | Isi | Membaca folder `data/` yang sama (disalin saat build) |
-| Peta | Mapsui dengan data `dasar.json` untuk peta ringkas, ubin OSM untuk peta detail |
+| Peta | Mapsui dengan `jaringan.json` untuk peta ringkas dan pencarian rute (logika `rute.ts` dipindahkan ke C#), ubin OSM untuk peta detail |
 | Video | WebView2 untuk YouTube, `MediaElement` untuk MP4 lokal di folder `video/` |
 | Gaya | Token dari `token.css` menjadi `ResourceDictionary`, huruf dibundel sebagai resource |
 | Installer | Wizard per pengguna (tanpa hak admin) ke `%LOCALAPPDATA%\Programs\iMove`, shortcut Start Menu dan desktop, terdaftar di Apps & features |

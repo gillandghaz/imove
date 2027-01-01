@@ -4,11 +4,11 @@
 
 - [x] Beranda, Peta Aman, Edukasi, Lainnya
 - [x] Panduan Lalu Lintas, Kamus Rambu, Kuis Seru, Doa Perjalanan, Darurat
-- [x] Peta OpenStreetMap Caringin dengan rute otomatis dan mode offline
+- [x] Peta OpenStreetMap seluruh Kecamatan Caringin: 73 sekolah, rute dihitung di perangkat, mode offline
 - [x] Ukuran teks, tema gelap, kurangi gerak
 - [x] CI lengkap dan penerbitan ke GitHub Pages
 - [ ] Uji coba dengan siswa dan orang tua, lalu kumpulkan masukan
-- [ ] Ganti titik sekolah, rute, dan titik rawan dengan hasil survei lapangan
+- [ ] Ganti titik rawan contoh dengan hasil survei lapangan, dan lengkapi sekolah yang belum ada di OpenStreetMap
 - [ ] Pemeriksaan teks doa oleh guru Pendidikan Agama Islam
 - [ ] Video MP4 offline untuk kelas tanpa internet
 

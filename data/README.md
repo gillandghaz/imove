@@ -13,15 +13,16 @@ mengubah isi tidak perlu menyentuh kode. Setelah mengubah, jalankan `npm run cek
 | `darurat.json` | Nomor darurat dan langkah saat melihat kecelakaan. |
 | `tips.json` | Pengingat harian di Beranda, tampil bergiliran satu per hari. |
 | `proyek.json` | Teks tentang Community Project di halaman Lainnya. |
-| `peta/pengaturan.json` | Pusat peta, batas unduhan OSM, dan letak sekolah. |
-| `peta/rencana-rute.json` | Titik awal, titik lewat, dan tujuan setiap rute. |
+| `peta/pengaturan.json` | Wilayah peta: relasi kecamatan di OSM, pusat, dan kotak batas unduhan. |
 | `peta/titik.json` | Titik rawan: tingkat (`bahaya` atau `waspada`), masalah, saran, dan moda yang terdampak. |
-| `peta/dasar.json`, `peta/rute.json` | Hasil olahan otomatis, jangan diedit manual. Jalankan `npm run peta`. |
+| `peta/jaringan.json`, `peta/sekolah.json` | Hasil olahan otomatis dari OSM, jangan diedit manual. Jalankan `npm run peta`. |
 
-## Mengganti lokasi sekolah
+## Mengganti wilayah atau memperbarui data
 
-1. Ubah `sekolah.posisi` (dan bila perlu `pusat` serta `batas`) di `peta/pengaturan.json`.
-2. Sesuaikan titik di `peta/rencana-rute.json` dan `peta/titik.json`.
-3. Jalankan `npm run peta:unduh` lalu `npm run peta` di folder `prototype`.
+1. Untuk wilayah lain, ganti `relasiOsm`, `pusat`, dan `batas` di `peta/pengaturan.json`. Nomor relasi bisa dicari di
+   [openstreetmap.org](https://www.openstreetmap.org).
+2. Jalankan `npm run peta:unduh` lalu `npm run peta` di folder `prototype`.
+3. Sekolah yang belum ada atau salah letak sebaiknya diperbaiki langsung di OpenStreetMap, supaya ikut bermanfaat
+   bagi orang lain, lalu unduh ulang.
 
 Data peta © kontributor OpenStreetMap, lisensi ODbL 1.0.

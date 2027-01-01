@@ -28,11 +28,13 @@ Caringin, Kabupaten Bogor, yang setiap hari berangkat sekolah lewat Jalan Raya C
 
 | Halaman | Isi |
 | --- | --- |
-| **Beranda** | Sapaan sesuai waktu, pemandangan Caringin yang langitnya berubah dari pagi sampai malam, video hari ini, pengingat keselamatan harian, menu Panduan, Kamus Rambu, Kuis Seru, dan Doa Perjalanan. |
-| **Peta Aman** | Peta sekitar sekolah dari OpenStreetMap. Jalur hijau untuk rute tenang, kuning untuk bagian yang menyusuri Jalan Raya, ikon merah dan kuning untuk titik rawan, dan filter Pejalan kaki atau Pesepeda. Tetap bisa dipakai tanpa internet. |
+| **Beranda** | Papan sapaan dan video hari ini, pengingat keselamatan harian, menu Panduan, Kamus Rambu, Kuis Seru, dan Doa Perjalanan, serta kemajuan belajar dalam bentuk patok kilometer. |
+| **Peta Aman** | Seluruh Kecamatan Caringin dari OpenStreetMap dengan 73 sekolah (SMP/MTs, SMA/SMK/MA, dan SD/MI). Pilih sekolah, tekan titik berangkat, dan rute dihitung langsung di perangkat lewat jalan kampung yang lebih tenang. Jalur hijau untuk jalan tenang, kuning untuk bagian yang menyusuri Jalan Raya, dan tanda merah untuk menyeberang Jalan Raya tanpa zebra cross. Ada filter Pejalan kaki atau Pesepeda, dan semuanya tetap jalan tanpa internet. |
 | **Edukasi** | Video animasi dikelompokkan per topik (Cara Menyeberang, Memahami Rambu, Etika Berkendara, Bersepeda & Helm) dengan durasi di setiap kartu. |
 | **Lainnya** | Tujuan Community Project, cara memakai aplikasi, pengaturan ukuran teks, tema, dan pengurangan gerak. |
 | **Darurat** | Selalu ada di navigasi: nomor 112, 110, 119, 118, 113, 115, langkah saat melihat kecelakaan, dan kontak keluarga. |
+
+Tampilannya memakai **Tema Rambu Jalan**: setiap permukaan adalah pelat rambu, dan setiap warna punya tugas sesuai arti rambu di Indonesia. Lihat [docs/desain.md](docs/desain.md).
 
 Aksesibilitas menjadi syarat, bukan tambahan: teks dasar 18 px yang bisa diperbesar sampai 128 %, tombol minimal 52 px,
 navigasi keyboard penuh, tema gelap, mode kurangi gerak, dan uji otomatis axe (WCAG 2.1 AA) di setiap perubahan.
@@ -66,13 +68,13 @@ npm run dev        # buka alamat yang muncul di terminal
 | `npm run lint` / `npm run format` | ESLint / Prettier |
 | `npm run cek-data` | Memeriksa konsistensi isi folder `data/` |
 | `npm run cek-privasi` | Memastikan tidak ada path pengguna atau email pribadi di repo dan hasil build |
-| `npm run peta:unduh` lalu `npm run peta` | Mengunduh ulang data OpenStreetMap dan menghitung ulang rute |
+| `npm run peta:unduh` lalu `npm run peta` | Mengunduh ulang data OpenStreetMap dan mengolah jaringan jalan serta daftar sekolah |
 
 ## Struktur
 
 ```
 data/          Isi aplikasi (JSON) yang dipakai bersama prototipe dan aplikasi final
-  peta/        Pengaturan peta, rencana rute, titik rawan, dan data OSM yang sudah diolah
+  peta/        Pengaturan wilayah, titik rawan, jaringan jalan, dan daftar sekolah dari OSM
 prototype/     Prototipe tampilan (Vite + TypeScript tanpa framework)
   src/         Halaman, komponen, gaya (CSS berlapis), dan logika
   scripts/     Pengolah peta, validasi data, pemeriksa privasi
@@ -94,4 +96,4 @@ Kode iMove berlisensi [GPL-3.0-or-later](LICENSE). Data peta © kontributor
 [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL 1.0). Video adalah milik kanal pembuatnya. Daftar lengkap
 komponen pihak ketiga ada di [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-Rute dan titik rawan di peta masih **contoh** dan perlu dicek langsung di lapangan sebelum dipakai sebagai panduan.
+Rute dihitung otomatis dari data OpenStreetMap, sedangkan titik rawan masih **contoh**. Keduanya perlu dicek langsung di lapangan sebelum dipakai sebagai panduan.

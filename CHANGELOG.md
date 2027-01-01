@@ -5,6 +5,11 @@ dan versinya mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Belum dirilis]
 
+### Diubah
+
+- Desain baru: Tema Rambu Jalan. Semua permukaan berupa pelat rambu, warna mengikuti arti rambu di Indonesia, navigasi berupa papan portal, dan tata letak simetris di semua halaman.
+- Peta Aman mencakup seluruh Kecamatan Caringin dengan 73 sekolah dan filter jenjang. Rute dihitung langsung di perangkat dari titik berangkat yang dipilih pengguna, lengkap dengan tanda penyeberangan Jalan Raya.
+
 ### Ditambahkan
 
 - Prototipe tampilan tahap 1: Beranda, Peta Aman, Edukasi, Lainnya, Panduan Lalu Lintas, Kamus Rambu, Kuis Seru, Doa
