@@ -3,85 +3,62 @@
 @layer reset, token, dasar, tata, komponen, halaman, utilitas;
 
 /*
- * Tema Rambu Jalan. Setiap warna punya tugas tetap, mengikuti arti rambu di Indonesia:
- *   hijau  = petunjuk arah   -> navigasi, Beranda, Peta Aman
- *   biru   = perintah/fasilitas -> belajar: Edukasi, Panduan, Kamus Rambu
- *   kuning = peringatan      -> pengingat dan Kuis
- *   merah  = larangan        -> hanya Darurat dan bahaya
- *   cokelat = wisata/ibadah  -> Doa Perjalanan
- *   aspal dan beton          -> netral
- * Bahasa visual: papan rambu jalan Indonesia.
- * Setiap permukaan adalah pelat datar dengan garis tepi di dalamnya, seperti rambu petunjuk.
- * Kedalaman datang dari tebal pelat dan papan tambahan yang menempel di bawah pelat utama,
- * bukan dari gradasi, kaca buram, atau bayangan lembut.
+ * Desain minimalis: latar netral, garis tipis 1 px, sudut kecil, satu warna aksen (hijau lampu).
+ * Warna lampu lalu lintas hanya dipakai untuk arti: hijau = aman/aktif, kuning = waspada,
+ * merah = bahaya/darurat, biru = rambu. Ruang dipakai penuh; tidak ada hiasan.
  */
 @layer token {
   :root {
     color-scheme: light;
 
-    /* Latar: beton trotoar. */
-    --beton-50: #eceeeb;
-    --beton-100: #e0e4e0;
-    --beton-200: #c9cfca;
+    --kertas: #eef1ef;
+    --lembar: #f8faf9;
+    --sisi: #e3e8e5;
     --putih: #ffffff;
+    --tinta: #1a2421;
+    --tinta-2: #45534e;
+    --tinta-3: #5f6d68;
+    --garis: #cbd3cf;
+    --garis-2: #dde3e0;
+    --sorot: rgb(26 36 33 / 0.06);
 
-    --tinta: #1b2328;
-    --tinta-2: #46525a;
-    --tinta-3: #56636a;
+    --aksen: #23794b;
+    --aksen-muda: #dcefe3;
+    --pada-aksen: #ffffff;
+    --kuning: #e9b63b;
+    --kuning-muda: #fbefcf;
+    --kuning-tua: #7a5200;
+    --merah: #c0392f;
+    --merah-muda: #f8dedb;
+    --merah-teks: #a3302a;
+    --merah-tombol: #b8352b;
+    --biru: #2a5ea8;
+    --biru-muda: #dfe7f4;
 
-    /* Warna pelat rambu, sedikit dilembutkan. */
-    --pelat-hijau: #1d6a4d;
-    --pelat-biru: #1f4c88;
-    --pelat-kuning: #ebb53a;
-    --pelat-merah: #bd3e36;
-    --pelat-aspal: #2a3338;
-    /* Cokelat: papan petunjuk wisata dan tempat ibadah. */
-    --pelat-coklat: #74482a;
-    --balok: #3c464c;
-
-    /* Warna status untuk garis peta dan lencana. */
-    --hijau: #2e8b5f;
-    --kuning: #e2a72a;
-    --merah: #c9453c;
-    --hijau-muda: #d7ebdf;
-    --kuning-muda: #f8e9c4;
-    --merah-muda: #f5d9d5;
-    --biru-muda: #d9e3f1;
-
-    --garis: #b8c0bb;
-    --garis-kuat: var(--tinta);
-
-    --huruf-rambu: 'Overpass', 'Plus Jakarta Sans', system-ui, sans-serif;
-    --huruf-isi: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --huruf: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --huruf-angka: 'Overpass', 'Plus Jakarta Sans', system-ui, sans-serif;
     --huruf-arab: 'Amiri', 'Traditional Arabic', serif;
 
     --skala: 1;
-    --t-kecil: calc(0.875rem * var(--skala));
-    --t-isi: calc(1.125rem * var(--skala));
-    --t-sedang: calc(1.375rem * var(--skala));
-    --t-besar: calc(1.75rem * var(--skala));
-    --t-judul: calc(2.25rem * var(--skala));
-    --t-raksasa: calc(3.25rem * var(--skala));
+    --t-kecil: calc(0.8125rem * var(--skala));
+    --t-isi: calc(1rem * var(--skala));
+    --t-sedang: calc(1.125rem * var(--skala));
+    --t-besar: calc(1.375rem * var(--skala));
+    --t-judul: calc(1.75rem * var(--skala));
 
     --r-1: 4px;
     --r-2: 8px;
     --r-3: 12px;
     --r-4: 16px;
-    --r-5: 24px;
-    --r-6: 32px;
-    --r-7: 48px;
-    --r-8: 64px;
+    --r-5: 20px;
+    --r-6: 24px;
 
-    /* Sudut pelat seperti rambu: kecil dan sama di semua pelat sejenis. */
-    --sudut-pelat: 14px;
-    --sudut-kecil: 10px;
+    --sudut: 12px;
+    --sudut-kecil: 8px;
+    --tinggi-kontrol: 40px;
+    --bayang: 0 1px 2px rgb(26 36 33 / 0.08), 0 8px 24px -12px rgb(26 36 33 / 0.25);
+    --bayang-kecil: 0 1px 2px rgb(26 36 33 / 0.1);
 
-    /* Tebal pelat: bayangan tegas tanpa blur, seperti tepi logam. */
-    --tebal: 0 4px 0 rgb(27 35 40 / 0.28);
-    --tebal-kecil: 0 3px 0 rgb(27 35 40 / 0.28);
-
-    --tombol-min: 52px;
-    --lebar-isi: 1240px;
     --gerak: 1;
     --kurva: cubic-bezier(0.2, 0.8, 0.2, 1);
   }
@@ -90,33 +67,37 @@
     --skala: 1.125;
   }
   :root[data-ukuran='sangat-besar'] {
-    --skala: 1.28;
+    --skala: 1.25;
   }
 
   :root[data-tema='gelap'] {
     color-scheme: dark;
-    --beton-50: #171c1f;
-    --beton-100: #20272b;
-    --beton-200: #2d363b;
-    --putih: #232b30;
-    --tinta: #e8ece9;
-    --tinta-2: #b9c3c0;
-    --tinta-3: #a3aeab;
-    --pelat-aspal: #10151a;
-    --balok: #2b3439;
-    --hijau-muda: #1b3a2c;
-    --kuning-muda: #3b3119;
+    --kertas: #151a1d;
+    --lembar: #1c2226;
+    --sisi: #101417;
+    --putih: #232a2e;
+    --tinta: #e3e8e6;
+    --tinta-2: #b1bbb7;
+    --tinta-3: #95a19d;
+    --garis: #2e383d;
+    --garis-2: #232a2e;
+    --sorot: rgb(227 232 230 / 0.06);
+    --aksen: #5cc38a;
+    --aksen-muda: #1d3428;
+    --pada-aksen: #0d1f15;
+    --kuning-muda: #3a3119;
+    --kuning-tua: #f0c766;
+    --merah: #f08070;
     --merah-muda: #43231f;
-    --biru-muda: #1c2b42;
-    --garis: #3c474c;
-    --tebal: 0 4px 0 rgb(0 0 0 / 0.45);
-    --tebal-kecil: 0 3px 0 rgb(0 0 0 / 0.45);
+    --merah-teks: #f39a8e;
+    --biru: #8fb1ee;
+    --biru-muda: #1f2a3e;
+    --bayang: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 28px -12px rgb(0 0 0 / 0.7);
   }
 
   :root[data-gerak='kurang'] {
     --gerak: 0;
   }
-
   @media (prefers-reduced-motion: reduce) {
     :root {
       --gerak: 0;

@@ -41,14 +41,13 @@
 
 @layer dasar {
   html {
-    font-family: var(--huruf-isi);
+    font-family: var(--huruf);
     font-size: 100%;
-    line-height: 1.55;
+    line-height: 1.5;
     color: var(--tinta);
-    background: var(--beton-50);
+    background: var(--kertas);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    scrollbar-gutter: stable;
   }
 
   body {
@@ -61,10 +60,10 @@
   h2,
   h3,
   h4 {
-    font-family: var(--huruf-rambu);
-    font-weight: 800;
-    line-height: 1.12;
-    letter-spacing: -0.015em;
+    font-family: var(--huruf);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
 
@@ -84,16 +83,13 @@
 
   /* Fokus keyboard: garis tinta tebal di tema terang, kuning di tema gelap dan di atas balok portal. */
   :focus-visible {
-    outline: 4px solid var(--fokus, #1b2328);
-    outline-offset: 3px;
-  }
-  :root[data-tema='gelap'] {
-    --fokus: var(--pelat-kuning);
+    outline: 2px solid var(--aksen);
+    outline-offset: 2px;
   }
 
   ::selection {
-    background: var(--pelat-kuning);
-    color: #1b2328;
+    background: var(--aksen-muda);
+    color: var(--tinta);
   }
 
   [hidden] {
@@ -120,7 +116,7 @@
     z-index: 100;
     padding: var(--r-3) var(--r-4);
     border-radius: var(--sudut-kecil);
-    background: var(--pelat-aspal);
+    background: var(--tinta);
     color: #fff;
     font-weight: 700;
     transform: translateY(-200%);

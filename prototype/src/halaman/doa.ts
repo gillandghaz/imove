@@ -12,7 +12,7 @@ export function tampilDoa(wadah: HTMLElement): void {
       wadah,
       html`<div class="halaman halaman-doa" style="--ukuran-arab:${ukuranArab}">
         <a class="tombol-kembali" href="#/beranda">${ikon('kembali', 20)} Beranda</a>
-        <header class="kepala-halaman pelat coklat">
+        <header class="kepala-halaman">
           <div>
             <h1>Doa Perjalanan</h1>
             <p>Doa-doa pendek sebelum berangkat, di kendaraan, dan saat tiba di tujuan.</p>

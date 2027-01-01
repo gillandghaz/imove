@@ -89,7 +89,7 @@ function render(utama: HTMLElement, transisi = true) {
     utama.replaceChildren();
     bersihkan = rute.tampil(utama, param) ?? undefined;
     document.title = `${rute.judul} | iMove`;
-    window.scrollTo({ top: 0 });
+    utama.scrollTop = 0;
   };
   const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
   if (transisi && doc.startViewTransition && document.documentElement.dataset['gerak'] !== 'kurang')

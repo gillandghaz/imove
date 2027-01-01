@@ -9,12 +9,12 @@ import { durasiLisan, formatDurasi } from '../lib/waktu';
 
 let topikAktif = 'semua';
 
-function kartu(v: Video, warna: string) {
+function kartu(v: Video) {
   const sampul = gambarSampul(v);
   const sudah = simpanan.get().videoDitonton.includes(v.id);
   return html`<li>
     <button
-      class="kartu-video warna-${warna}"
+      class="kartu-video"
       data-video="${v.id}"
       aria-label="${v.judul}, ${v.kanal}, ${durasiLisan(v.durasi)}${sudah ? ', sudah ditonton' : ''}"
     >
@@ -40,7 +40,7 @@ export function tampilEdukasi(wadah: HTMLElement): void {
     pasang(
       wadah,
       html`<div class="halaman halaman-edukasi">
-        <header class="kepala-halaman pelat biru">
+        <header class="kepala-halaman">
           <div>
             <h1>Edukasi</h1>
             <p>
@@ -55,7 +55,7 @@ export function tampilEdukasi(wadah: HTMLElement): void {
                   class="chip"
                   data-topik="${t.id}"
                   aria-pressed="${topikAktif === t.id}"
-                  style="--warna: var(--pelat-${t.warna})"
+                  style="--warna: var(--${t.warna === 'hijau' ? 'aksen' : t.warna})"
                 >
                   <span class="titik-warna"></span>${t.nama}
                 </button>`,
@@ -70,22 +70,24 @@ export function tampilEdukasi(wadah: HTMLElement): void {
               </p>`
             : ''
         }
+        <div class="kolom-topik ${topik.length > 1 ? 'semua' : 'satu'}">
         ${topik.map((t) => {
           const daftar = dataVideo.video.filter((v) => v.topik === t.id);
           const menit = Math.round(daftar.reduce((n, v) => n + v.durasi, 0) / 60);
           return html`<section class="kelompok-video" aria-labelledby="topik-${t.id}">
             <div class="kelompok-kepala">
               <h2 id="topik-${t.id}">
-                <span class="titik-warna" style="--warna: var(--pelat-${t.warna})"></span
+                <span class="titik-warna" style="--warna: var(--${t.warna === 'hijau' ? 'aksen' : t.warna})"></span
                 >${t.nama}
               </h2>
               <span class="lencana">${daftar.length} video, total ±${menit} menit</span>
             </div>
             <ul role="list" class="grid-video">
-              ${daftar.map((v) => kartu(v, t.warna))}
+              ${daftar.map((v) => kartu(v))}
             </ul>
           </section>`;
         })}
+        </div>
         <p class="catatan-kecil">
           Semua video adalah milik kanal pembuatnya dan diputar langsung dari YouTube dalam mode privasi.
         </p>

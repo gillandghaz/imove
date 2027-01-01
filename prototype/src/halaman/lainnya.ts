@@ -22,7 +22,7 @@ export function tampilLainnya(wadah: HTMLElement): void {
     pasang(
       wadah,
       html`<div class="halaman halaman-lainnya">
-        <header class="kepala-halaman pelat aspal">
+        <header class="kepala-halaman">
           <div>
             <h1>Lainnya</h1>
             <p>Tentang proyek ini, cara memakai aplikasi, dan pengaturan tampilan.</p>
@@ -94,7 +94,7 @@ export function tampilLainnya(wadah: HTMLElement): void {
                 <li>
                   Data peta © kontributor
                   <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
-                  (ODbL). Peta detail © CARTO.
+                  (ODbL). Ubin peta detail dari server OpenStreetMap.
                 </li>
                 <li>Video milik kanal pembuatnya masing-masing, diputar dari YouTube.</li>
                 <li>Aturan lalu lintas merujuk UU No. 22 Tahun 2009 dan PM 13 Tahun 2014.</li>

@@ -44,6 +44,18 @@ export function tampilKuis(wadah: HTMLElement): () => void {
             <button class="tombol hijau" data-mulai>${ikon('putar', 20)} Mulai kuis</button>
           </div>
         </section>
+        <ul role="list" class="kuis-angka">
+          <li class="pelat"><strong>${bankSoal.length}</strong><span>soal di bank</span></li>
+          <li class="pelat"><strong>${soalPerPutaran}</strong><span>soal per putaran</span></li>
+          <li class="pelat"><strong>${k.kuisTerbaik}/${soalPerPutaran}</strong><span>skor terbaik</span></li>
+          <li class="pelat"><strong>${k.kuisDimainkan}</strong><span>kali dimainkan</span></li>
+        </ul>
+        <h2 class="judul-bagian">Pelajari dulu</h2>
+        <ul role="list" class="kuis-belajar">
+          <li><a class="pelat tautan-belajar" href="#/panduan">${ikon('buku', 20)}<span><strong>Panduan Lalu Lintas</strong><span>Langkah menyeberang, bersepeda, dan naik angkot.</span></span></a></li>
+          <li><a class="pelat tautan-belajar" href="#/rambu">${ikon('peringatan', 20)}<span><strong>Kamus Rambu</strong><span>Soal bergambar rambu diambil dari sini.</span></span></a></li>
+          <li><a class="pelat tautan-belajar" href="#/edukasi">${ikon('edukasi', 20)}<span><strong>Video edukasi</strong><span>Tonton sebelum mencoba kuis.</span></span></a></li>
+        </ul>
       </div>`,
     );
     wadah.querySelector('[data-mulai]')!.addEventListener('click', mulai);

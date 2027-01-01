@@ -1,43 +1,76 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { bankSoal, daftarBab, daftarDoa, daftarRambu, daftarTips, dataVideo, soalPerPutaran } from '../data';
+import type { Video } from '../data/tipe';
 import { gambarSampul, putarVideo } from '../komponen/pemutar';
 import { html, mentah, pasang } from '../lib/html';
-import { ikon } from '../lib/ikon';
+import { ikon, type NamaIkon } from '../lib/ikon';
 import { simpanan } from '../lib/simpan';
 import { durasiLisan, formatDurasi, nomorHari, sapaan } from '../lib/waktu';
-import { gambarRambu, piktogram } from '../rambu/gambar';
+import { piktogram } from '../rambu/gambar';
 
-const rambuById = (id: string) => daftarRambu.find((r) => r.id === id)!;
-
-interface Ubin {
+interface Menu {
   href: string;
   warna: 'hijau' | 'biru' | 'kuning' | 'coklat';
   judul: string;
   isi: string;
-  tambahan: string;
-  gambar: string;
+  meta: string;
+  ikon: NamaIkon | null;
+  gambar?: string;
 }
 
-function ubin(u: Ubin) {
-  return html`<li class="ubin-wadah">
-    <a class="pelat ${u.warna} ubin" href="${u.href}">
-      <span class="ubin-gambar">${mentah(u.gambar)}</span>
-      <span class="ubin-judul">${u.judul}</span>
-      <span class="ubin-isi">${u.isi}</span>
-    </a>
-    <span class="tambahan" aria-hidden="true">${u.tambahan}</span>
-  </li>`;
-}
+const MENU: Menu[] = [
+  {
+    href: '#/panduan',
+    warna: 'hijau',
+    judul: 'Panduan Lalu Lintas',
+    isi: 'Berjalan, menyeberang, bersepeda, dan naik angkot.',
+    meta: `${daftarBab.length} bab`,
+    ikon: 'buku',
+  },
+  {
+    href: '#/rambu',
+    warna: 'biru',
+    judul: 'Kamus Rambu',
+    isi: 'Arti bentuk dan warna rambu di jalan.',
+    meta: `${daftarRambu.length} rambu`,
+    ikon: 'peringatan',
+  },
+  {
+    href: '#/kuis',
+    warna: 'kuning',
+    judul: 'Kuis Seru',
+    isi: 'Uji pemahamanmu dengan soal singkat.',
+    meta: `${soalPerPutaran} soal dari ${bankSoal.length}`,
+    ikon: 'tanya',
+  },
+  {
+    href: '#/doa',
+    warna: 'coklat',
+    judul: 'Doa Perjalanan',
+    isi: 'Doa sebelum berangkat dan saat tiba.',
+    meta: `${daftarDoa.length} doa`,
+    ikon: null,
+    gambar: piktogram('masjid', '#fff', 26).replaceAll('#1F5FAD', '#7a4f2f'),
+  },
+];
 
-/** Patok kilometer: tiang putih dengan kepala berwarna, dipakai untuk angka kemajuan. */
-function patok(label: string, nilai: number, dari: number, warna: string) {
-  return html`<li class="patok" style="--warna-patok: var(--pelat-${warna})">
-    <span class="patok-kepala" aria-hidden="true"></span>
-    <span class="patok-badan">
-      <span class="patok-angka">${nilai}<small>/${dari}</small></span>
-      <span class="patok-label">${label}</span>
-    </span>
-    <span class="sr">${nilai} dari ${dari}</span>
+function kartuVideo(v: Video) {
+  const sampul = gambarSampul(v);
+  const sudah = simpanan.get().videoDitonton.includes(v.id);
+  return html`<li>
+    <button
+      class="video-kecil"
+      data-video="${v.id}"
+      aria-label="${v.judul}, ${durasiLisan(v.durasi)}${sudah ? ', sudah ditonton' : ''}"
+    >
+      <span class="video-kecil-sampul">
+        ${sampul ? html`<img src="${sampul}" alt="" loading="lazy" referrerpolicy="no-referrer" />` : ''}
+        <span class="durasi">${formatDurasi(v.durasi)}</span>
+        ${sudah ? html`<span class="tanda-ditonton">${ikon('centang', 12)}</span>` : ''}
+      </span>
+      <span class="video-kecil-judul">${v.judul}</span>
+      <span class="video-kecil-kanal">${v.kanal}</span>
+    </button>
   </li>`;
 }
 
@@ -48,54 +81,107 @@ export function tampilBeranda(wadah: HTMLElement): void {
   let indeksTips = nomorHari(sekarang) % daftarTips.length;
   const unggulan = dataVideo.video.find((v) => v.id === dataVideo.unggulan) ?? dataVideo.video[0]!;
   const sampul = gambarSampul(unggulan);
-  const tanggal = sekarang.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' });
+  const tanggal = sekarang.toLocaleDateString('id-ID', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+  // Video berikutnya yang belum ditonton, selain video hari ini.
+  const lain = dataVideo.video.filter((v) => v.id !== unggulan.id);
+  const belum = lain.filter((v) => !k.videoDitonton.includes(v.id));
+  const pilihan = (belum.length >= 4 ? belum : lain).slice(0, 4);
+  const babBerikut = daftarBab.find((b) => !k.babDibaca.includes(b.id)) ?? daftarBab[0]!;
+  const kemajuan = [
+    { label: 'Video ditonton', nilai: k.videoDitonton.length, dari: dataVideo.video.length, warna: 'biru' },
+    { label: 'Bab panduan dibaca', nilai: k.babDibaca.length, dari: daftarBab.length, warna: 'aksen' },
+    { label: 'Skor kuis terbaik', nilai: k.kuisTerbaik, dari: soalPerPutaran, warna: 'kuning' },
+  ];
 
   pasang(
     wadah,
     html`<div class="halaman beranda">
-      <section class="pelat hijau papan-utama" aria-labelledby="sapaan">
-        <div class="papan-sapa">
-          <p class="papan-tanggal">${tanggal}</p>
-          <h1 id="sapaan">${sapaan(sekarang.getHours())}${nama ? html`,<br />${nama}` : ''}</h1>
-          <p class="papan-sub">Cek rute aman sebelum berangkat, lalu belajar satu hal baru hari ini.</p>
+      <section class="pelat kotak-sapa" aria-labelledby="sapaan">
+        <p class="kecil-redup">${tanggal}</p>
+        <h1 id="sapaan">${sapaan(sekarang.getHours())}${nama ? `, ${nama}` : ''}</h1>
+        <div class="pengingat" aria-live="polite">
+          <span class="pengingat-ikon">${ikon('peringatan', 18)}</span>
+          <div>
+            <p class="pengingat-judul" data-tips-judul></p>
+            <p class="pengingat-isi" data-tips-isi></p>
+          </div>
+          <button class="tombol kecil ikon-saja" data-tips-lain aria-label="Pengingat lain">${ikon('ulang', 16)}</button>
         </div>
-        <div class="papan-pemisah" aria-hidden="true"></div>
-        <div class="papan-video">
-          <button class="sampul" data-putar aria-label="Putar video ${unggulan.judul}, ${durasiLisan(unggulan.durasi)}">
-            ${sampul ? html`<img src="${sampul}" alt="" loading="lazy" referrerpolicy="no-referrer" />` : ''}
-            <span class="sampul-putar">${ikon('putar', 26)}</span>
-            <span class="durasi">${formatDurasi(unggulan.durasi)}</span>
-          </button>
-          <p class="papan-video-label">Video hari ini</p>
-          <h2>${unggulan.judul}</h2>
-          <p class="papan-video-kanal">${unggulan.kanal}</p>
+        <a class="tombol hijau" href="#/peta">${ikon('peta', 18)} Cek rute aman ke sekolah</a>
+      </section>
+
+      <section class="pelat kotak-video" aria-labelledby="judul-video">
+        <button
+          class="sampul-besar"
+          data-putar
+          aria-label="Putar video ${unggulan.judul}, ${durasiLisan(unggulan.durasi)}"
+        >
+          ${sampul ? html`<img src="${sampul}" alt="" loading="lazy" referrerpolicy="no-referrer" />` : ''}
+          <span class="sampul-putar">${ikon('putar', 22)}</span>
+          <span class="durasi">${formatDurasi(unggulan.durasi)}</span>
+        </button>
+        <div class="kotak-video-teks">
+          <p class="kecil-redup">Video hari ini</p>
+          <h2 id="judul-video">${unggulan.judul}</h2>
+          <p class="kecil-redup">${unggulan.kanal}</p>
         </div>
       </section>
 
-      <section class="pelat kuning pengingat" aria-live="polite" aria-labelledby="judul-pengingat">
-        <span class="pengingat-tanda" aria-hidden="true">${mentah(gambarRambu(rambuById('awas-penyeberang')))}</span>
-        <div class="pengingat-isi">
-          <h2 id="judul-pengingat" data-tips-judul></h2>
-          <p data-tips-isi></p>
-        </div>
-        <button class="tombol kecil" data-tips-lain>${ikon('ulang', 18)} Pengingat lain</button>
+      <section class="pelat kotak-kemajuan" aria-labelledby="judul-kemajuan">
+        <h2 id="judul-kemajuan">Kemajuanmu</h2>
+        <ul role="list">
+          ${kemajuan.map(
+            (m) => html`<li>
+              <div class="kemajuan-baris">
+                <span>${m.label}</span><strong>${m.nilai}/${m.dari}</strong>
+              </div>
+              <div
+                class="meter"
+                role="progressbar"
+                aria-label="${m.label}"
+                aria-valuemin="0"
+                aria-valuemax="${m.dari}"
+                aria-valuenow="${m.nilai}"
+              >
+                <span
+                  style="--isi:${Math.min(100, Math.round((m.nilai / Math.max(1, m.dari)) * 100))}%; --warna-meter: var(--${m.warna})"
+                ></span>
+              </div>
+            </li>`,
+          )}
+        </ul>
+        <a class="tombol" href="#/panduan/${babBerikut.id}">${ikon('buku', 18)} Lanjut: ${babBerikut.judul}</a>
       </section>
 
-      <nav aria-label="Menu belajar">
-        <ul role="list" class="grid-menu">
-          ${ubin({ href: '#/panduan', warna: 'hijau', judul: 'Panduan Lalu Lintas', isi: 'Berjalan, menyeberang, bersepeda, dan naik angkot dengan aman.', tambahan: `${daftarBab.length} bab`, gambar: piktogram('pejalan', '#fff', 84) })}
-          ${ubin({ href: '#/rambu', warna: 'biru', judul: 'Kamus Rambu', isi: 'Arti bentuk dan warna rambu yang kamu temui di jalan.', tambahan: `${daftarRambu.length} rambu`, gambar: `<span class="ubin-rambu">${gambarRambu(rambuById('awas-anak'))}</span>` })}
-          ${ubin({ href: '#/kuis', warna: 'kuning', judul: 'Kuis Seru', isi: 'Uji pemahamanmu, lalu lihat lampu apa yang kamu dapat.', tambahan: `${soalPerPutaran} soal dari ${bankSoal.length}`, gambar: piktogram('tanya', '#1b2328', 84) })}
-          ${ubin({ href: '#/doa', warna: 'coklat', judul: 'Doa Perjalanan', isi: 'Doa sebelum berangkat, di kendaraan, dan saat tiba.', tambahan: `${daftarDoa.length} doa`, gambar: piktogram('masjid', '#fff', 84).replaceAll('#1F5FAD', 'var(--pelat-coklat)') })}
+      <nav class="deret-menu" aria-label="Menu belajar">
+        <ul role="list">
+          ${MENU.map(
+            (m) => html`<li>
+              <a class="pelat menu" href="${m.href}">
+                <span class="menu-ikon ikon-${m.warna}">${m.ikon ? ikon(m.ikon, 22) : mentah(m.gambar ?? '')}</span>
+                <span class="menu-teks">
+                  <span class="menu-judul">${m.judul}</span>
+                  <span class="menu-isi">${m.isi}</span>
+                </span>
+                <span class="tambahan">${m.meta}</span>
+              </a>
+            </li>`,
+          )}
         </ul>
       </nav>
 
-      <section class="kemajuan" aria-labelledby="judul-kemajuan">
-        <h2 id="judul-kemajuan">Kemajuanmu</h2>
-        <ul role="list" class="deret-patok">
-          ${patok('Video ditonton', k.videoDitonton.length, dataVideo.video.length, 'biru')}
-          ${patok('Bab dibaca', k.babDibaca.length, daftarBab.length, 'hijau')}
-          ${patok('Skor kuis terbaik', k.kuisTerbaik, soalPerPutaran, 'kuning')}
+      <section class="kotak-tonton" aria-labelledby="judul-tonton">
+        <div class="baris-judul">
+          <h2 id="judul-tonton">Tonton berikutnya</h2>
+          <a class="tombol kecil" href="#/edukasi">Semua video ${ikon('lanjut', 16)}</a>
+        </div>
+        <ul role="list" class="deret-video">
+          ${pilihan.map(kartuVideo)}
         </ul>
       </section>
     </div>`,
@@ -107,11 +193,15 @@ export function tampilBeranda(wadah: HTMLElement): void {
     wadah.querySelector('[data-tips-isi]')!.textContent = t.isi;
   };
   tampilTips();
-
   wadah.querySelector('[data-tips-lain]')!.addEventListener('click', () => {
     indeksTips = (indeksTips + 1) % daftarTips.length;
     tampilTips();
   });
   wadah.querySelector('[data-putar]')!.addEventListener('click', () => putarVideo(unggulan));
+  wadah.addEventListener('click', (e) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-video]');
+    const v = el && dataVideo.video.find((x) => x.id === el.dataset['video']);
+    if (v) putarVideo(v);
+  });
   wadah.querySelectorAll('img').forEach((img) => img.addEventListener('error', () => img.remove(), { once: true }));
 }

@@ -35,7 +35,7 @@ export function tampilRambu(wadah: HTMLElement): void {
     wadah,
     html`<div class="halaman halaman-rambu">
       <a class="tombol-kembali" href="#/beranda">${ikon('kembali', 20)} Beranda</a>
-      <header class="kepala-halaman pelat biru">
+      <header class="kepala-halaman">
         <div>
           <h1>Kamus Rambu</h1>
           <p>Bentuk dan warna rambu sudah memberi tahu jenisnya, bahkan sebelum kamu membaca gambarnya.</p>
