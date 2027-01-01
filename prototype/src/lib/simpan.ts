@@ -22,6 +22,10 @@ export interface Keadaan {
   kuisTerbaik: number;
   kuisDimainkan: number;
   kontak: KontakKeluarga[];
+  /** Id sekolah yang dipilih di Peta Aman. */
+  sekolahKu: string | null;
+  /** Jenjang yang ditampilkan di daftar sekolah. */
+  jenjangPeta: ('smp' | 'sma' | 'sd')[];
 }
 
 export const AWAL: Keadaan = {
@@ -37,6 +41,8 @@ export const AWAL: Keadaan = {
   kuisTerbaik: 0,
   kuisDimainkan: 0,
   kontak: [],
+  sekolahKu: null,
+  jenjangPeta: ['smp', 'sma'],
 };
 
 const KUNCI = 'imove:keadaan';

@@ -98,10 +98,21 @@ export interface Proyek {
 
 export interface PengaturanPeta {
   nama: string;
+  relasiOsm: number;
   pusat: LatLon;
   zoom: number;
   batas: [number, number, number, number];
-  sekolah: { nama: string; posisi: LatLon };
+}
+
+export type Jenjang = 'smp' | 'sma' | 'sd';
+
+export interface Sekolah {
+  id: string;
+  nama: string;
+  jenjang: Jenjang[];
+  posisi: LatLon;
+  /** Jarak ke Jalan Raya terdekat, dalam meter. */
+  jarakRaya: number;
 }
 
 export interface TitikRawan {
@@ -112,24 +123,4 @@ export interface TitikRawan {
   masalah: string;
   saran: string;
   moda: Moda[];
-}
-
-export interface Rute {
-  id: string;
-  nama: string;
-  moda: Moda;
-  ringkasan: string;
-  jarak: number;
-  menit: number;
-  persenAman: number;
-  segmen: { status: 'aman' | 'waspada'; c: LatLon[] }[];
-}
-
-export interface PetaDasar {
-  atribusi: string;
-  jalan: { k: 'raya' | 'tol' | 'sedang' | 'kecil' | 'setapak'; n?: string; c: LatLon[] }[];
-  sungai: { jenis: string; c: LatLon[] }[];
-  bangunan: LatLon[][];
-  zebra: LatLon[];
-  polisi: { nama: string; posisi: LatLon }[];
 }

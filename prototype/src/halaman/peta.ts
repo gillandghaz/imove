@@ -3,402 +3,432 @@ import '../gaya/peta.css';
 import L from 'leaflet';
 import pengaturanPeta from '@data/peta/pengaturan.json';
 import titikData from '@data/peta/titik.json';
-import type { Moda, PengaturanPeta, PetaDasar, Rute, TitikRawan } from '../data/tipe';
-import { html, pasang } from '../lib/html';
+import type { Jenjang, LatLon, Moda, PengaturanPeta, Sekolah, TitikRawan } from '../data/tipe';
+import { escape, html, pasang } from '../lib/html';
 import { ikon } from '../lib/ikon';
+import { simpanan } from '../lib/simpan';
 import { formatJarak } from '../lib/waktu';
+import { bangunGraf, cariRute, type DataJaringan, type Graf, type HasilRute } from '../peta/rute';
 
 const atur = pengaturanPeta as unknown as PengaturanPeta;
 const semuaTitik = titikData.titik as unknown as TitikRawan[];
 
+const NAMA_JENJANG: Record<Jenjang, string> = { smp: 'SMP/MTs', sma: 'SMA/SMK/MA', sd: 'SD/MI' };
+const SINGKAT_JENJANG: Record<Jenjang, string> = { smp: 'SMP', sma: 'SMA/SMK', sd: 'SD' };
+const WARNA_JENJANG: Record<Jenjang, string> = { smp: 'biru', sma: 'hijau', sd: 'aspal' };
+
 type Lapisan = 'ringkas' | 'detail';
 
-interface Keadaan {
-  moda: Moda;
-  lapisan: Lapisan;
-  dipilih: string | null;
-}
+const keadaan = {
+  moda: 'pejalan' as Moda,
+  lapisan: 'ringkas' as Lapisan,
+  cari: '',
+  berangkat: null as LatLon | null,
+};
 
-const keadaan: Keadaan = { moda: 'pejalan', lapisan: 'ringkas', dipilih: null };
+const divIkon = (isi: string, ukuran: number, jangkar?: [number, number]) =>
+  L.divIcon({ className: '', html: isi, iconSize: [ukuran, ukuran], iconAnchor: jangkar ?? [ukuran / 2, ukuran / 2] });
 
-function warnaCss(nama: string): string {
-  return getComputedStyle(document.documentElement).getPropertyValue(nama).trim();
-}
-
-function ikonTitik(t: TitikRawan) {
-  return L.divIcon({
-    className: '',
-    html: `<span class="penanda-rawan ${t.tingkat}" aria-hidden="true"><span>!</span></span>`,
-    iconSize: [40, 40],
-    iconAnchor: [20, 20],
-  });
-}
-
-const ikonSekolah = L.divIcon({
-  className: '',
-  html: `<span class="penanda-sekolah" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>`,
-  iconSize: [44, 52],
-  iconAnchor: [22, 50],
-});
-
-const ikonZebra = L.divIcon({
-  className: '',
-  html: `<span class="penanda-zebra" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`,
-  iconSize: [26, 26],
-  iconAnchor: [13, 13],
-});
-
-const ikonAwal = L.divIcon({
-  className: '',
-  html: `<span class="penanda-awal" aria-hidden="true"></span>`,
-  iconSize: [18, 18],
-  iconAnchor: [9, 9],
-});
+const ikonRawan = (tingkat: 'bahaya' | 'waspada') =>
+  divIkon(`<span class="penanda-rawan ${tingkat}" aria-hidden="true"><span>!</span></span>`, 40);
+const ikonZebra = divIkon(`<span class="penanda-zebra" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`, 26);
+const ikonBerangkat = divIkon(`<span class="penanda-berangkat" aria-hidden="true"></span>`, 26);
+const ikonSekolah = (s: Sekolah, dipilih: boolean) =>
+  divIkon(
+    `<span class="penanda-sekolah ${WARNA_JENJANG[s.jenjang[0]!]} ${dipilih ? 'dipilih' : ''}" aria-hidden="true"><svg viewBox="0 0 24 24" width="${dipilih ? 22 : 14}" height="${dipilih ? 22 : 14}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>`,
+    dipilih ? 44 : 26,
+  );
 
 export function tampilPeta(wadah: HTMLElement): () => void {
   pasang(
     wadah,
     html`<div class="halaman halaman-peta">
+      <header class="kepala-halaman pelat hijau">
+        <h1>Peta Aman</h1>
+        <p>Pilih sekolahmu, lalu tekan titik berangkat di peta. Rute dicari lewat jalan kampung yang lebih tenang.</p>
+        <div class="kendali-peta">
+          <div class="segmen" role="group" aria-label="Saya berangkat sebagai">
+            <button data-moda="pejalan" aria-pressed="true">${ikon('pejalan', 20)} Pejalan kaki</button>
+            <button data-moda="sepeda" aria-pressed="false">${ikon('sepeda', 20)} Pesepeda</button>
+          </div>
+          <div class="segmen" role="group" aria-label="Jenis peta">
+            <button data-lapisan="ringkas" aria-pressed="true">Peta ringkas</button>
+            <button data-lapisan="detail" aria-pressed="false">Peta detail</button>
+          </div>
+        </div>
+      </header>
+
       <div class="peta-tata">
-        <section class="peta-wadah" aria-label="Peta sekitar sekolah">
+        <aside class="pelat polos panel-peta" aria-labelledby="judul-sekolah">
+          <h2 id="judul-sekolah">Sekolah</h2>
+          <div class="cari">
+            <label class="sr" for="cari-sekolah">Cari sekolah</label>
+            ${ikon('cari', 20)}
+            <input id="cari-sekolah" type="search" placeholder="Cari nama sekolah" autocomplete="off" />
+          </div>
+          <div class="chip-daftar tiga" role="group" aria-label="Jenjang yang ditampilkan">
+            ${(['smp', 'sma', 'sd'] as Jenjang[]).map(
+              (j) =>
+                html`<button class="chip" data-jenjang="${j}" aria-pressed="${simpanan.get().jenjangPeta.includes(j)}" aria-label="${NAMA_JENJANG[j]}">
+                  ${SINGKAT_JENJANG[j]}
+                </button>`,
+            )}
+          </div>
+          <p class="jumlah" data-jumlah aria-live="polite"></p>
+          <ul role="list" class="daftar-sekolah" data-daftar-sekolah></ul>
+        </aside>
+
+        <section class="pelat peta-bingkai" aria-label="Peta ${atur.nama}">
           <div
             class="peta"
             data-peta
             role="region"
-            aria-label="Peta interaktif. Daftar rute dan titik rawan juga tersedia di panel samping."
+            aria-label="Peta interaktif. Tekan peta untuk menandai titik berangkat."
           ></div>
-
-          <div class="peta-atas kaca">
-            <div>
-              <h1>Peta Aman</h1>
-              <p>${atur.nama}</p>
-            </div>
-            <div class="segmen" role="group" aria-label="Saya berangkat sebagai">
-              <button data-moda="pejalan" aria-pressed="true">${ikon('pejalan', 20)} Pejalan kaki</button>
-              <button data-moda="sepeda" aria-pressed="false">${ikon('sepeda', 20)} Pesepeda</button>
-            </div>
+          <div class="zoom" role="group" aria-label="Perbesar peta">
+            <button class="tombol ikon-saja kecil" data-zoom="1" aria-label="Perbesar">${ikon('tambah', 22)}</button>
+            <button class="tombol ikon-saja kecil" data-zoom="-1" aria-label="Perkecil">${ikon('kurang', 22)}</button>
           </div>
-
-          <div class="peta-kontrol">
-            <div class="segmen kaca" role="group" aria-label="Jenis peta">
-              <button data-lapisan="ringkas" aria-pressed="true">${ikon('lapisan', 18)} Ringkas</button>
-              <button data-lapisan="detail" aria-pressed="false">Detail</button>
-            </div>
-            <button class="tombol kaca ikon-saja" data-ke-sekolah aria-label="Pusatkan peta ke sekolah">
-              ${ikon('lokasi', 22)}
-            </button>
-            <div class="zoom kaca" role="group" aria-label="Perbesar peta">
-              <button data-zoom="1" aria-label="Perbesar">${ikon('tambah', 22)}</button>
-              <button data-zoom="-1" aria-label="Perkecil">${ikon('kurang', 22)}</button>
-            </div>
-          </div>
-
-          <div class="legenda kaca" aria-label="Keterangan warna">
-            <span><i class="garis-legenda aman"></i>Jalur tenang, ada trotoar atau jalan kampung</span>
-            <span><i class="garis-legenda waspada"></i>Menyusuri Jalan Raya, tetap di tepi</span>
-            <span><i class="titik-legenda bahaya">!</i>Titik bahaya</span>
-            <span><i class="titik-legenda waspada">!</i>Perlu waspada</span>
-            <span><i class="zebra-legenda"></i>Zebra cross</span>
-          </div>
+          <p class="memuat" data-memuat>Memuat jaringan jalan…</p>
         </section>
 
-        <aside class="peta-samping" aria-label="Rute dan titik rawan">
-          <div data-detail></div>
-          <section>
-            <h2>Rute ke sekolah</h2>
-            <ul role="list" class="daftar-rute" data-daftar-rute></ul>
-          </section>
-          <section>
-            <h2>Titik rawan</h2>
-            <ul role="list" class="daftar-titik" data-daftar-titik></ul>
-          </section>
-          <p class="catatan-kecil">
-            Rute dan titik rawan masih berupa contoh. Cek langsung di lapangan bersama guru atau orang tua sebelum
-            dipakai.
-          </p>
+        <aside class="pelat polos panel-peta" aria-labelledby="judul-rute">
+          <h2 id="judul-rute">Rute</h2>
+          <div data-hasil aria-live="polite"></div>
+          <div class="legenda" aria-label="Keterangan peta">
+            <h3>Keterangan</h3>
+            <span><i class="garis-legenda aman"></i>Jalan tenang</span>
+            <span><i class="garis-legenda waspada"></i>Menyusuri Jalan Raya</span>
+            <span><i class="titik-legenda bahaya">!</i>Bahaya</span>
+            <span><i class="titik-legenda waspada">!</i>Waspada</span>
+            <span><i class="zebra-legenda"></i>Zebra cross</span>
+          </div>
         </aside>
       </div>
+      <p class="catatan-kecil">
+        Data jalan dan sekolah dari OpenStreetMap. Titik rawan masih contoh; cek rute bersama orang tua atau guru sebelum dipakai.
+      </p>
     </div>`,
   );
 
   const elPeta = wadah.querySelector<HTMLElement>('[data-peta]')!;
   const peta = L.map(elPeta, {
     zoomControl: false,
-    attributionControl: true,
-    minZoom: 14,
+    minZoom: 12,
     maxZoom: 19,
     zoomSnap: 0.5,
+    preferCanvas: false,
   }).setView(atur.pusat, atur.zoom);
   peta.attributionControl.setPrefix(false);
+  peta.attributionControl.addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>');
   const [s, b, u, t] = atur.batas;
   peta.setMaxBounds(L.latLngBounds([s - 0.01, b - 0.01], [u + 0.01, t + 0.01]));
 
+  const kanvas = L.canvas({ padding: 0.3 });
   const grupDasar = L.layerGroup().addTo(peta);
+  const grupSekolah = L.layerGroup().addTo(peta);
   const grupRute = L.layerGroup().addTo(peta);
   const grupTitik = L.layerGroup().addTo(peta);
   let ubinDetail: L.TileLayer | null = null;
-  let dasar: PetaDasar | null = null;
-  let semuaRute: Rute[] = [];
-  const garisRute = new Map<string, L.Polyline[]>();
+  let graf: Graf | null = null;
+  let data: (DataJaringan & { sungai: number[][]; batas: number[][] }) | null = null;
+  let sekolah: Sekolah[] = [];
+  let hasil: HasilRute | null = null;
 
-  L.marker(atur.sekolah.posisi, { icon: ikonSekolah, title: atur.sekolah.nama, keyboard: false, zIndexOffset: 1000 })
-    .bindTooltip(atur.sekolah.nama, { direction: 'top', offset: [0, -46] })
-    .addTo(peta);
+  const titikDari = (c: number[]): LatLon[] => {
+    const h: LatLon[] = [];
+    for (let i = 0; i < c.length; i += 2) h.push([c[i]! / 1e5, c[i + 1]! / 1e5]);
+    return h;
+  };
 
   function gambarDasar() {
     grupDasar.clearLayers();
-    if (!dasar) return;
+    if (!data) return;
     const gelap = document.documentElement.dataset['tema'] === 'gelap';
-    const detail = keadaan.lapisan === 'detail';
-    elPeta.dataset['jenisPeta'] = keadaan.lapisan;
-    if (!detail) {
-      for (const bg of dasar.bangunan)
-        L.polygon(bg, {
-          stroke: false,
-          fillColor: gelap ? '#33444d' : '#dfe6e1',
-          fillOpacity: 1,
+    const ringkas = keadaan.lapisan === 'ringkas';
+    if (ringkas) {
+      for (const sg of data.sungai)
+        L.polyline(titikDari(sg), {
+          renderer: kanvas,
+          color: gelap ? '#2f5874' : '#a7c7da',
+          weight: 5,
           interactive: false,
         }).addTo(grupDasar);
-      for (const sg of dasar.sungai)
-        L.polyline(sg.c, {
-          color: gelap ? '#3d6a8a' : '#a9cfe6',
-          weight: sg.jenis === 'sungai' ? 7 : 3,
+      const lebar = [9, 8, 5.5, 3, 1.5];
+      const isi = gelap
+        ? ['#6b5f3d', '#4a5157', '#3a464c', '#2f393e', '#3a464c']
+        : ['#f3d27a', '#d9dcd8', '#ffffff', '#ffffff', '#ffffff'];
+      const tepi = gelap ? '#0c1013' : '#b9c1bc';
+      for (const kelas of [4, 3, 2, 1, 0]) {
+        const garis = data.ruas.filter((r) => r.k === kelas).map((r) => titikDari(r.c));
+        if (!garis.length) continue;
+        if (kelas !== 4)
+          L.polyline(garis, { renderer: kanvas, color: tepi, weight: lebar[kelas]! + 2.5, interactive: false }).addTo(
+            grupDasar,
+          );
+        L.polyline(garis, {
+          renderer: kanvas,
+          color: isi[kelas],
+          weight: lebar[kelas],
+          dashArray: kelas === 4 ? '2 5' : undefined,
           interactive: false,
         }).addTo(grupDasar);
-      const lebar = { raya: 12, tol: 10, sedang: 7, kecil: 4.5, setapak: 2 } as const;
-      const urutan = ['setapak', 'kecil', 'sedang', 'tol', 'raya'] as const;
-      for (const k of urutan) {
-        for (const j of dasar.jalan.filter((x) => x.k === k)) {
-          if (k !== 'setapak')
-            L.polyline(j.c, {
-              color: gelap ? '#0f171b' : '#c6d1cc',
-              weight: lebar[k] + 3,
-              lineCap: 'round',
-              interactive: false,
-            }).addTo(grupDasar);
-          L.polyline(j.c, {
-            color:
-              k === 'raya'
-                ? gelap
-                  ? '#5b5340'
-                  : '#fbe6b0'
-                : k === 'tol'
-                  ? gelap
-                    ? '#4a4f55'
-                    : '#e1e3e0'
-                  : gelap
-                    ? '#2b3a42'
-                    : '#ffffff',
-            weight: lebar[k],
-            lineCap: 'round',
-            dashArray: k === 'setapak' ? '2 6' : undefined,
-            interactive: false,
-          }).addTo(grupDasar);
-        }
       }
     }
-    for (const z of dasar.zebra) L.marker(z, { icon: ikonZebra, keyboard: false, interactive: false }).addTo(grupDasar);
+    L.polygon(titikDari(data.batas.flat()), {
+      renderer: kanvas,
+      color: gelap ? '#e8ece9' : '#1b2328',
+      weight: 2,
+      dashArray: '8 6',
+      fill: false,
+      interactive: false,
+    }).addTo(grupDasar);
+    for (const z of data.zebra)
+      L.marker([z[0]! / 1e5, z[1]! / 1e5], { icon: ikonZebra, interactive: false, keyboard: false }).addTo(grupDasar);
   }
 
   function aturLapisan() {
     if (keadaan.lapisan === 'detail') {
-      if (!ubinDetail) {
-        ubinDetail = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-          subdomains: 'abcd',
-          maxZoom: 19,
-          attribution:
-            '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, © <a href="https://carto.com/attributions">CARTO</a>',
-        });
-      }
+      ubinDetail ??= L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        subdomains: 'abcd',
+        maxZoom: 19,
+        attribution: '© <a href="https://carto.com/attributions">CARTO</a>',
+      });
       ubinDetail.addTo(peta);
-    } else {
-      ubinDetail?.remove();
-      peta.attributionControl.addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>');
-    }
-    elPeta.classList.toggle('peta-ringkas', keadaan.lapisan === 'ringkas');
+    } else ubinDetail?.remove();
+    elPeta.dataset['jenisPeta'] = keadaan.lapisan;
+    wadah
+      .querySelectorAll('[data-lapisan]')
+      .forEach((x) =>
+        x.setAttribute('aria-pressed', String((x as HTMLElement).dataset['lapisan'] === keadaan.lapisan)),
+      );
     gambarDasar();
   }
 
-  function gambarRute() {
-    grupRute.clearLayers();
-    garisRute.clear();
-    const hijau = warnaCss('--hijau-500');
-    const kuning = warnaCss('--kuning-500');
-    for (const r of semuaRute.filter((x) => x.moda === keadaan.moda)) {
-      const garis: L.Polyline[] = [];
-      for (const sg of r.segmen) {
-        garis.push(
-          L.polyline(sg.c, {
-            color: '#ffffff',
-            weight: 11,
-            opacity: 0.95,
-            lineCap: 'round',
-            lineJoin: 'round',
-            interactive: false,
-          }).addTo(grupRute),
-        );
-        const g = L.polyline(sg.c, {
-          color: sg.status === 'aman' ? hijau : kuning,
-          weight: 6.5,
-          lineCap: 'round',
-          lineJoin: 'round',
-          dashArray: sg.status === 'waspada' ? '1 11' : undefined,
-        }).addTo(grupRute);
-        g.on('click', () => pilih(r.id));
-        garis.push(g);
-      }
-      const awal = r.segmen[0]?.c[0];
-      if (awal)
-        L.marker(awal, { icon: ikonAwal, keyboard: false })
-          .bindTooltip(r.nama, { direction: 'top', offset: [0, -10] })
-          .on('click', () => pilih(r.id))
-          .addTo(grupRute);
-      garisRute.set(r.id, garis);
+  const sekolahKu = () => sekolah.find((x) => x.id === simpanan.get().sekolahKu) ?? null;
+
+  function terlihat(): Sekolah[] {
+    const j = simpanan.get().jenjangPeta;
+    const kata = keadaan.cari.trim().toLowerCase();
+    return sekolah.filter(
+      (x) => x.jenjang.some((y) => j.includes(y)) && (!kata || x.nama.toLowerCase().includes(kata)),
+    );
+  }
+
+  function gambarSekolah() {
+    grupSekolah.clearLayers();
+    const pilih = sekolahKu();
+    for (const x of terlihat()) {
+      if (x.id === pilih?.id) continue;
+      L.marker(x.posisi, { icon: ikonSekolah(x, false), title: x.nama, alt: x.nama, keyboard: false })
+        .bindTooltip(x.nama, { direction: 'top', offset: [0, -12] })
+        .on('click', (e) => {
+          L.DomEvent.stopPropagation(e);
+          pilihSekolah(x.id);
+        })
+        .addTo(grupSekolah);
     }
+    if (pilih)
+      L.marker(pilih.posisi, {
+        icon: ikonSekolah(pilih, true),
+        title: pilih.nama,
+        alt: pilih.nama,
+        zIndexOffset: 1000,
+        keyboard: false,
+      })
+        .bindTooltip(pilih.nama, { direction: 'top', offset: [0, -24], permanent: true, className: 'label-sekolah' })
+        .addTo(grupSekolah);
+  }
+
+  function daftarSekolah() {
+    const daftar = terlihat();
+    const pilih = simpanan.get().sekolahKu;
+    wadah.querySelector('[data-jumlah]')!.textContent = daftar.length
+      ? `${daftar.length} sekolah`
+      : 'Tidak ada sekolah yang cocok. Coba kata lain atau tambah jenjang.';
+    pasang(
+      wadah.querySelector('[data-daftar-sekolah]')!,
+      html`${daftar.map(
+        (x) => html`<li>
+          <button class="baris-sekolah" data-sekolah="${x.id}" aria-pressed="${x.id === pilih}">
+            <span class="baris-sekolah-nama">${x.nama}</span>
+            <span class="baris-sekolah-meta">
+              ${x.jenjang.map((j) => html`<span class="lencana ${WARNA_JENJANG[j] === 'aspal' ? '' : WARNA_JENJANG[j]}">${NAMA_JENJANG[j]}</span>`)}
+              ${x.jarakRaya <= 100 ? html`<span class="lencana kuning">Dekat Jalan Raya</span>` : ''}
+            </span>
+          </button>
+        </li>`,
+      )}`,
+    );
   }
 
   function gambarTitik() {
     grupTitik.clearLayers();
-    for (const t of semuaTitik.filter((x) => x.moda.includes(keadaan.moda))) {
-      L.marker(t.posisi, { icon: ikonTitik(t), title: t.nama, alt: t.nama, riseOnHover: true })
-        .on('click', () => pilih(t.id))
+    for (const x of semuaTitik.filter((y) => y.moda.includes(keadaan.moda)))
+      L.marker(x.posisi, { icon: ikonRawan(x.tingkat), title: x.nama, alt: x.nama, keyboard: false })
+        .bindPopup(`<strong>${escape(x.nama)}</strong><br>${escape(x.masalah)}<br><em>${escape(x.saran)}</em>`)
         .addTo(grupTitik);
+  }
+
+  function hitungRute() {
+    grupRute.clearLayers();
+    hasil = null;
+    const tujuan = sekolahKu();
+    if (graf && tujuan && keadaan.berangkat) {
+      hasil = cariRute(graf, keadaan.berangkat, tujuan.posisi, keadaan.moda);
+      if (hasil) {
+        const putih = hasil.segmen.map((sg) => sg.c);
+        L.polyline(putih, {
+          color: '#ffffff',
+          weight: 12,
+          lineCap: 'round',
+          lineJoin: 'round',
+          interactive: false,
+        }).addTo(grupRute);
+        for (const sg of hasil.segmen)
+          L.polyline(sg.c, {
+            color: sg.status === 'aman' ? '#2e8b5f' : '#e2a72a',
+            weight: 7,
+            lineCap: 'round',
+            lineJoin: 'round',
+            dashArray: sg.status === 'waspada' ? '1 12' : undefined,
+            interactive: false,
+          }).addTo(grupRute);
+        for (const p of hasil.penyeberangan) {
+          if (p.jenis === 'zebra') continue;
+          L.marker(p.posisi, {
+            icon: ikonRawan(p.jenis === 'tanpa-zebra' ? 'bahaya' : 'waspada'),
+            keyboard: false,
+          }).addTo(grupRute);
+        }
+      }
     }
+    if (keadaan.berangkat)
+      L.marker(keadaan.berangkat, { icon: ikonBerangkat, draggable: true, keyboard: false, title: 'Titik berangkat' })
+        .on('dragend', (e) => {
+          const p = (e.target as L.Marker).getLatLng();
+          keadaan.berangkat = [p.lat, p.lng];
+          hitungRute();
+        })
+        .addTo(grupRute);
+    panelHasil();
   }
 
-  function daftar() {
-    const rute = semuaRute.filter((x) => x.moda === keadaan.moda);
-    pasang(
-      wadah.querySelector('[data-daftar-rute]')!,
-      html`${rute.map(
-        (r) =>
-          html`<li>
-            <button
-              class="kartu-rute ${keadaan.dipilih === r.id ? 'aktif' : ''}"
-              data-pilih="${r.id}"
-              aria-pressed="${keadaan.dipilih === r.id}"
-            >
-              <span class="kartu-rute-kepala"
-                ><strong>${r.nama}</strong><span>${formatJarak(r.jarak)}, ±${r.menit} menit</span></span
-              >
-              <span class="kartu-rute-meter" aria-label="${r.persenAman}% lewat jalur tenang"
-                ><span style="--isi:${r.persenAman}%"></span
-              ></span>
-              <span class="kartu-rute-isi">${r.persenAman}% lewat jalur tenang. ${r.ringkasan}</span>
-            </button>
-          </li>`,
-      )}`,
-    );
-    const titik = semuaTitik.filter((x) => x.moda.includes(keadaan.moda));
-    pasang(
-      wadah.querySelector('[data-daftar-titik]')!,
-      html`${titik.map(
-        (t) =>
-          html`<li>
-            <button
-              class="kartu-titik ${keadaan.dipilih === t.id ? 'aktif' : ''}"
-              data-pilih="${t.id}"
-              aria-pressed="${keadaan.dipilih === t.id}"
-            >
-              <span class="titik-legenda ${t.tingkat}" aria-hidden="true">!</span>
-              <span
-                ><strong>${t.nama}</strong
-                ><span class="sr">, ${t.tingkat === 'bahaya' ? 'bahaya' : 'perlu waspada'}</span
-                ><span class="kartu-titik-isi">${t.masalah}</span></span
-              >
-            </button>
-          </li>`,
-      )}`,
-    );
-  }
-
-  function detail() {
-    const el = wadah.querySelector<HTMLElement>('[data-detail]')!;
-    const t = semuaTitik.find((x) => x.id === keadaan.dipilih);
-    if (!t) {
-      el.replaceChildren();
+  function panelHasil() {
+    const el = wadah.querySelector<HTMLElement>('[data-hasil]')!;
+    const tujuan = sekolahKu();
+    const langkah = html`<ol role="list" class="langkah-rute">
+      <li class="${tujuan ? 'selesai' : 'kini'}">
+        <span class="nomor">1</span>
+        <span>${tujuan ? html`<strong>${tujuan.nama}</strong>` : 'Pilih sekolah dari daftar atau peta.'}</span>
+      </li>
+      <li class="${keadaan.berangkat ? 'selesai' : tujuan ? 'kini' : ''}">
+        <span class="nomor">2</span>
+        <span>${keadaan.berangkat ? 'Titik berangkat sudah ditandai. Geser penanda untuk mengubah.' : 'Tekan peta di tempat kamu berangkat, misalnya rumah.'}</span>
+      </li>
+    </ol>`;
+    if (!hasil) {
+      const gagal = tujuan && keadaan.berangkat && graf;
+      pasang(
+        el,
+        html`${langkah}
+        ${gagal ? html`<p class="pemberitahuan">Rute tidak ditemukan. Tandai titik berangkat lebih dekat ke jalan.</p>` : ''}`,
+      );
       return;
     }
+    const bahaya = hasil.penyeberangan.filter((p) => p.jenis === 'tanpa-zebra').length;
+    const masuk = hasil.penyeberangan.filter((p) => p.jenis === 'masuk-raya').length;
+    const zebra = hasil.penyeberangan.filter((p) => p.jenis === 'zebra').length;
     pasang(
       el,
-      html`<article class="detail-titik ${t.tingkat}" aria-live="polite">
-        <div class="detail-titik-kepala">
-          <span class="lencana ${t.tingkat === 'bahaya' ? 'merah' : 'kuning'}"
-            >${ikon('peringatan', 16)} ${t.tingkat === 'bahaya' ? 'Bahaya' : 'Perlu waspada'}</span
-          >
-          <button class="tombol ikon-saja kecil" data-tutup-detail aria-label="Tutup detail">
-            ${ikon('tutup', 20)}
-          </button>
+      html`${langkah}
+        <div class="ringkasan-rute">
+          <div><strong>${formatJarak(hasil.jarak)}</strong><span>jarak</span></div>
+          <div><strong>±${hasil.menit}</strong><span>menit ${keadaan.moda === 'pejalan' ? 'jalan kaki' : 'bersepeda'}</span></div>
+          <div><strong>${hasil.persenTenang}%</strong><span>jalan tenang</span></div>
         </div>
-        <h2>${t.nama}</h2>
-        <p><strong>Masalahnya:</strong> ${t.masalah}</p>
-        <p><strong>Yang sebaiknya dilakukan:</strong> ${t.saran}</p>
-      </article>`,
+        <ul role="list" class="catatan-rute">
+          ${bahaya ? html`<li class="bahaya"><i class="titik-legenda bahaya">!</i><span><strong>${bahaya} kali menyeberang Jalan Raya tanpa zebra cross.</strong> Menyeberang bersama orang dewasa, atau geser titik berangkat.</span></li>` : ''}
+          ${masuk ? html`<li class="waspada"><i class="titik-legenda waspada">!</i><span><strong>${masuk} titik masuk atau keluar Jalan Raya.</strong> Tetap di tepi jalan dan waspadai truk.</span></li>` : ''}
+          ${zebra ? html`<li class="aman"><i class="zebra-legenda"></i><span><strong>${zebra} kali menyeberang di zebra cross.</strong> Berhenti, lihat kanan-kiri-kanan, lalu menyeberang.</span></li>` : ''}
+          ${!bahaya && !masuk ? html`<li class="aman"><i class="garis-legenda aman"></i><span><strong>Rute tidak melewati Jalan Raya.</strong></span></li>` : ''}
+        </ul>
+        <button class="tombol kecil" data-hapus-berangkat>${ikon('ulang', 18)} Ganti titik berangkat</button>`,
     );
   }
 
-  function pilih(id: string) {
-    keadaan.dipilih = keadaan.dipilih === id ? null : id;
-    const t = semuaTitik.find((x) => x.id === id);
-    const r = semuaRute.find((x) => x.id === id);
-    if (keadaan.dipilih && t) peta.flyTo(t.posisi, 17.5, { duration: 0.6 });
-    if (keadaan.dipilih && r) {
-      const g = garisRute.get(r.id);
-      if (g?.length) peta.flyToBounds(L.featureGroup(g).getBounds().pad(0.25), { duration: 0.6 });
-    }
-    for (const [rid, gs] of garisRute) {
-      const redup =
-        keadaan.dipilih !== null && semuaRute.some((x) => x.id === keadaan.dipilih) && rid !== keadaan.dipilih;
-      gs.forEach((g) => g.setStyle({ opacity: redup ? 0.25 : g.options.color === '#ffffff' ? 0.95 : 1 }));
-    }
-    daftar();
-    detail();
+  function pilihSekolah(id: string) {
+    simpanan.ubah({ sekolahKu: id });
+    const x = sekolahKu();
+    if (x) peta.flyTo(x.posisi, Math.max(peta.getZoom(), 16), { duration: 0.6 });
+    gambarSekolah();
+    daftarSekolah();
+    hitungRute();
   }
 
-  function segarkan() {
-    keadaan.dipilih = null;
+  function segarkanModa() {
     wadah
-      .querySelectorAll<HTMLButtonElement>('[data-moda]')
-      .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset['moda'] === keadaan.moda)));
-    wadah
-      .querySelectorAll<HTMLButtonElement>('[data-lapisan]')
-      .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset['lapisan'] === keadaan.lapisan)));
-    gambarRute();
+      .querySelectorAll('[data-moda]')
+      .forEach((x) => x.setAttribute('aria-pressed', String((x as HTMLElement).dataset['moda'] === keadaan.moda)));
     gambarTitik();
-    daftar();
-    detail();
+    hitungRute();
   }
+
+  peta.on('click', (e: L.LeafletMouseEvent) => {
+    keadaan.berangkat = [e.latlng.lat, e.latlng.lng];
+    hitungRute();
+  });
 
   wadah.addEventListener('click', (e) => {
     const el = (e.target as HTMLElement).closest<HTMLElement>(
-      '[data-moda],[data-lapisan],[data-pilih],[data-zoom],[data-ke-sekolah],[data-tutup-detail]',
+      '[data-moda],[data-lapisan],[data-zoom],[data-sekolah],[data-jenjang],[data-hapus-berangkat]',
     );
     if (!el) return;
-    if (el.dataset['moda']) {
-      keadaan.moda = el.dataset['moda'] as Moda;
-      segarkan();
-    } else if (el.dataset['lapisan']) {
-      keadaan.lapisan = el.dataset['lapisan'] as Lapisan;
+    const d = el.dataset;
+    if (d['moda']) {
+      keadaan.moda = d['moda'] as Moda;
+      segarkanModa();
+    } else if (d['lapisan']) {
+      keadaan.lapisan = d['lapisan'] as Lapisan;
       aturLapisan();
-      segarkan();
-    } else if (el.dataset['pilih']) pilih(el.dataset['pilih']);
-    else if (el.dataset['zoom']) peta.setZoom(peta.getZoom() + Number(el.dataset['zoom']));
-    else if ('keSekolah' in el.dataset) peta.flyTo(atur.sekolah.posisi, 17, { duration: 0.6 });
-    else if ('tutupDetail' in el.dataset) pilih(keadaan.dipilih!);
+    } else if (d['zoom']) peta.setZoom(peta.getZoom() + Number(d['zoom']));
+    else if (d['sekolah']) pilihSekolah(d['sekolah']);
+    else if (d['jenjang']) {
+      const j = d['jenjang'] as Jenjang;
+      const kini = simpanan.get().jenjangPeta;
+      const baru = kini.includes(j) ? kini.filter((x) => x !== j) : [...kini, j];
+      simpanan.ubah({ jenjangPeta: baru });
+      el.setAttribute('aria-pressed', String(baru.includes(j)));
+      gambarSekolah();
+      daftarSekolah();
+    } else if ('hapusBerangkat' in d) {
+      keadaan.berangkat = null;
+      hitungRute();
+    }
+  });
+  wadah.querySelector<HTMLInputElement>('#cari-sekolah')!.addEventListener('input', (e) => {
+    keadaan.cari = (e.target as HTMLInputElement).value;
+    gambarSekolah();
+    daftarSekolah();
   });
 
-  const amatiTema = new MutationObserver(() => {
-    gambarDasar();
-    gambarRute();
-  });
+  const amatiTema = new MutationObserver(gambarDasar);
   amatiTema.observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema'] });
 
-  void Promise.all([import('@data/peta/dasar.json'), import('@data/peta/rute.json')]).then(([d, r]) => {
-    dasar = d.default as unknown as PetaDasar;
-    semuaRute = (r.default as unknown as { rute: Rute[] }).rute;
+  void Promise.all([import('@data/peta/jaringan.json'), import('@data/peta/sekolah.json')]).then(([j, sk]) => {
+    data = j.default as unknown as typeof data;
+    graf = bangunGraf(data!);
+    sekolah = (sk.default as unknown as { sekolah: Sekolah[] }).sekolah;
+    wadah.querySelector('[data-memuat]')?.remove();
     if (!navigator.onLine) keadaan.lapisan = 'ringkas';
     aturLapisan();
-    segarkan();
+    gambarSekolah();
+    daftarSekolah();
+    gambarTitik();
+    const x = sekolahKu();
+    if (x) peta.setView(x.posisi, 16);
+    else peta.fitBounds(L.latLngBounds(titikDari(data!.batas.flat())), { padding: [10, 10] });
+    hitungRute();
   });
 
   const ukur = new ResizeObserver(() => peta.invalidateSize());
