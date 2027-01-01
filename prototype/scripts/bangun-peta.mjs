@@ -14,12 +14,13 @@ const akar = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const folderPeta = resolve(akar, '../data/peta');
 const baca = async (berkas) => JSON.parse(await readFile(berkas, 'utf8'));
 
-let jalan, sekolahMentah, batasMentah, fasilitasMentah;
+let jalan, sekolahMentah, batasMentah, fasilitasMentah, tempatMentah;
 try {
   jalan = await baca(resolve(akar, '.cache/osm-jalan.json'));
   sekolahMentah = await baca(resolve(akar, '.cache/osm-sekolah.json'));
   batasMentah = await baca(resolve(akar, '.cache/osm-batas.json'));
   fasilitasMentah = await baca(resolve(akar, '.cache/osm-fasilitas.json'));
+  tempatMentah = await baca(resolve(akar, '.cache/osm-tempat.json'));
 } catch {
   console.error('Data mentah belum lengkap. Jalankan `npm run peta:unduh` dulu.');
   process.exit(1);
@@ -86,7 +87,7 @@ const idSimpul = (osmId, pos) => {
 const ruas = [];
 for (const w of jalanOsm) {
   const kelas = KELAS.indexOf(KELAS_JALAN[w.tags.highway]);
-  const nama = KELAS[kelas] === 'raya' ? 'Jl. Raya Ciawi–Sukabumi' : w.tags.name;
+  const nama = w.tags.name?.trim() || (KELAS[kelas] === 'raya' ? 'Jalan Raya' : undefined);
   const satuArah = w.tags.oneway === 'yes';
   const tangga = w.tags.highway === 'steps';
   let mulai = 0;
@@ -106,7 +107,7 @@ for (const w of jalanOsm) {
         k: kelas,
         c: datar,
       };
-      if (nama && KELAS[kelas] !== 'kecil' && KELAS[kelas] !== 'setapak') r.n = nama;
+      if (nama) r.n = nama;
       if (satuArah) r.o = 1;
       if (tangga) r.t = 1;
       ruas.push(r);
@@ -249,10 +250,180 @@ const fasilitas = fasilitasMentah.elements
   .filter(Boolean);
 await writeFile(resolve(folderPeta, 'fasilitas.json'), JSON.stringify({ atribusi: ATRIBUSI, fasilitas }) + '\n');
 
+// ---------- Daftar tempat untuk pencarian alamat ----------
+// Desa dan kampung dari node place dan relasi batas desa (admin_level 7).
+const desa = [];
+for (const e of tempatMentah.elements) {
+  const nama = e.tags.name?.trim();
+  if (!nama) continue;
+  const pos = e.type === 'node' ? [e.lat, e.lon] : e.center ? [e.center.lat, e.center.lon] : null;
+  if (!pos) continue;
+  if (/^(jalan|jl\.?|gang|gg\.?) /i.test(nama)) continue;
+  const resmi = e.type === 'relation' && e.tags.admin_level === '7';
+  const jenis = /^(perumahan|komplek|kompleks|griya|villa|vila|taman|cluster|grand) /i.test(nama)
+    ? 'perumahan'
+    : /^(pesantren|pondok|ponpes) /i.test(nama)
+      ? 'pesantren'
+      : resmi || e.tags.place === 'village' || e.tags.place === 'town'
+        ? 'desa'
+        : 'kampung';
+  const kembar = desa.find((d) => d.n.toLowerCase() === nama.toLowerCase() && jarak(d.pos, pos) < 3000);
+  if (kembar) {
+    kembar.resmi ||= resmi;
+    continue;
+  }
+  desa.push({ n: nama, j: jenis, pos, resmi });
+}
+const desaTerdekat = (pos) => {
+  let terbaik = null;
+  let min = Infinity;
+  for (const d of desa) {
+    if (!d.resmi) continue;
+    const x = jarak(pos, d.pos);
+    if (x < min) {
+      min = x;
+      terbaik = d;
+    }
+  }
+  return terbaik && min < 4000 ? terbaik.n : undefined;
+};
+
+// Jalan bernama: ruas dengan nama sama dikelompokkan per sel 2 km supaya jalan panjang tetap satu entri per daerah.
+const kelompokJalan = new Map();
+for (const r of ruas) {
+  if (!r.n) continue;
+  const tengah = Math.floor(r.c.length / 4) * 2;
+  const pos = [r.c[tengah] / 1e5, r.c[tengah + 1] / 1e5];
+  const kunci = `${r.n}|${Math.round(pos[0] / 0.018)}|${Math.round(pos[1] / 0.018)}`;
+  const k = kelompokJalan.get(kunci);
+  if (k) k.titik.push(pos);
+  else kelompokJalan.set(kunci, { n: r.n, titik: [pos] });
+}
+const tempat = [];
+const tambahTempat = (n, j, pos, d) =>
+  tempat.push({ n, j, p: [bulat(pos[0]), bulat(pos[1])], ...(d && d !== n ? { d } : {}) });
+for (const k of kelompokJalan.values()) {
+  const rata = [
+    k.titik.reduce((a, p) => a + p[0], 0) / k.titik.length,
+    k.titik.reduce((a, p) => a + p[1], 0) / k.titik.length,
+  ];
+  const pos = k.titik.reduce((a, p) => (jarak(p, rata) < jarak(a, rata) ? p : a));
+  tambahTempat(k.n, 'jalan', pos, desaTerdekat(pos));
+}
+for (const d of desa) tambahTempat(d.n, d.j, d.pos, d.resmi ? undefined : desaTerdekat(d.pos));
+for (const f of fasilitas) {
+  if (Object.values(NAMA_BAWAAN).includes(f.n)) continue;
+  const pos = [f.p[0] / 1e5, f.p[1] / 1e5];
+  tambahTempat(f.n, f.j, pos, desaTerdekat(pos));
+}
+// ---------- Batas wilayah untuk alamat lengkap ----------
+// Desa/kelurahan (admin_level 7), kecamatan (6), dan kabupaten/kota (5). Koordinat disederhanakan
+// (Douglas-Peucker) supaya berkas kecil; ketelitian ±30 m untuk desa sudah cukup untuk alamat.
+let wilayahMentah = { elements: [] };
+try {
+  wilayahMentah = await baca(resolve(akar, '.cache/osm-wilayah.json'));
+} catch {
+  console.warn('  ! .cache/osm-wilayah.json belum ada, alamat lengkap dilewati.');
+}
+
+function sederhanakan(titik, toleransi) {
+  if (titik.length < 4) return titik;
+  // Cincin tertutup: ujungnya sama, jadi dibelah dua dulu supaya garis acuannya tidak nol.
+  if (sama(titik[0], titik.at(-1))) {
+    const tengah = Math.floor(titik.length / 2);
+    return [
+      ...sederhanakan(titik.slice(0, tengah + 1), toleransi),
+      ...sederhanakan(titik.slice(tengah), toleransi).slice(1),
+    ];
+  }
+  const simpan = new Uint8Array(titik.length);
+  simpan[0] = simpan[titik.length - 1] = 1;
+  const tumpukan = [[0, titik.length - 1]];
+  while (tumpukan.length) {
+    const [a, z] = tumpukan.pop();
+    let maks = 0;
+    let indeks = -1;
+    const [ay, ax] = titik[a];
+    const [zy, zx] = titik[z];
+    const dx = zx - ax;
+    const dy = zy - ay;
+    const panjang = Math.hypot(dx, dy) || 1;
+    for (let i = a + 1; i < z; i++) {
+      const [y, x] = titik[i];
+      const d = Math.abs(dy * x - dx * y + zx * ay - zy * ax) / panjang;
+      if (d > maks) {
+        maks = d;
+        indeks = i;
+      }
+    }
+    if (maks > toleransi && indeks > 0) {
+      simpan[indeks] = 1;
+      tumpukan.push([a, indeks], [indeks, z]);
+    }
+  }
+  return titik.filter((_, i) => simpan[i]);
+}
+
+function cincinDari(anggota) {
+  const potong = anggota.filter((m) => m.role === 'outer' && m.geometry).map((m) => m.geometry.map(ke));
+  const hasilCincin = [];
+  while (potong.length) {
+    const ring = potong.shift();
+    let maju = true;
+    while (maju && !sama(ring[0], ring.at(-1))) {
+      maju = false;
+      const akhir = ring.at(-1);
+      const i = potong.findIndex((g) => sama(g[0], akhir) || sama(g.at(-1), akhir));
+      if (i >= 0) {
+        const g = potong.splice(i, 1)[0];
+        ring.push(...(sama(g[0], akhir) ? g : g.reverse()).slice(1));
+        maju = true;
+      }
+    }
+    if (ring.length >= 4) hasilCincin.push(ring);
+  }
+  return hasilCincin;
+}
+
+const TOLERANSI = { 5: 200, 6: 80, 7: 30 }; // satuan ×1e-5 derajat (≈ 1,1 m)
+const wilayah = [];
+for (const e of wilayahMentah.elements) {
+  const level = Number(e.tags.admin_level);
+  const nama = (e.tags.official_name || e.tags.name || '').trim();
+  if (!nama || !e.members) continue;
+  const kode = e.tags['ref:kemendagri'] ?? '';
+  const jenis =
+    level === 7
+      ? kode.split('.')[3]?.startsWith('1')
+        ? 'Kelurahan'
+        : 'Desa'
+      : level === 6
+        ? 'Kecamatan'
+        : nama.startsWith('Kota')
+          ? 'Kota'
+          : 'Kabupaten';
+  const namaPendek = nama.replace(/^(Kabupaten|Kota|Kab)\s+/i, '');
+  const cincin = cincinDari(e.members).map((r) => sederhanakan(r, TOLERANSI[level]).flat());
+  if (!cincin.length) continue;
+  wilayah.push({
+    n: namaPendek,
+    l: level,
+    j: jenis,
+    ...(e.tags.postal_code ? { kp: e.tags.postal_code } : {}),
+    c: cincin,
+  });
+}
+await writeFile(
+  resolve(folderPeta, 'wilayah.json'),
+  JSON.stringify({ atribusi: ATRIBUSI, provinsi: 'Jawa Barat', wilayah }) + '\n',
+);
+
+await writeFile(resolve(folderPeta, 'tempat.json'), JSON.stringify({ atribusi: ATRIBUSI, tempat }) + '\n');
+
 await writeFile(resolve(folderPeta, 'sekolah.json'), JSON.stringify({ atribusi: ATRIBUSI, sekolah }, null, 1) + '\n');
 
 const hitung = (j) => sekolah.filter((s) => s.jenjang.includes(j)).length;
 console.log(
-  `Selesai: ${ruas.length} ruas, ${fasilitas.length} fasilitas, ${simpul.length} simpang, ${zebra.length} zebra cross, ${sekolah.length} sekolah ` +
+  `Selesai: ${ruas.length} ruas, ${fasilitas.length} fasilitas, ${tempat.length} tempat, ${simpul.length} simpang, ${zebra.length} zebra cross, ${sekolah.length} sekolah ` +
     `(SMP ${hitung('smp')}, SMA/SMK ${hitung('sma')}, SD ${hitung('sd')}; ${sekolah.filter((s) => s.caringin).length} di Kec. Caringin), batas ${batas.length} titik.`,
 );

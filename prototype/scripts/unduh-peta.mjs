@@ -3,6 +3,8 @@
 //   osm-jalan.json   : jalan, sungai, zebra cross, lampu lalu lintas, kantor polisi (dalam kotak batas)
 //   osm-sekolah.json : semua sekolah di dalam kotak batas (kecamatan dan sekitarnya)
 //   osm-fasilitas.json : masjid, fasilitas kesehatan, polisi, pasar, SPBU, dan halte
+//   osm-tempat.json  : nama desa, kampung, dan lingkungan (untuk pencarian alamat)
+//   osm-wilayah.json : batas kabupaten, kecamatan, dan desa (untuk alamat lengkap)
 //   osm-batas.json   : garis batas kecamatan
 // Data OpenStreetMap © kontributor OpenStreetMap, lisensi ODbL 1.0.
 
@@ -30,6 +32,11 @@ const KUERI = {
     nwr["amenity"~"^(place_of_worship|hospital|clinic|doctors|police|marketplace|fuel|bus_station)$"]${kotak};
     node["highway"="bus_stop"]${kotak};
   );out center tags;`,
+  'osm-tempat.json': `[out:json][timeout:120];(
+    node["place"~"^(village|hamlet|neighbourhood|suburb|locality|isolated_dwelling|town)$"]${kotak};
+    rel["boundary"="administrative"]["admin_level"="7"]${kotak};
+  );out tags center;`,
+  'osm-wilayah.json': `[out:json][timeout:180];rel["boundary"="administrative"]["admin_level"~"^(5|6|7)$"]${kotak};out geom;`,
   'osm-batas.json': `[out:json][timeout:60];rel(${atur.relasiOsm});out geom;`,
 };
 
