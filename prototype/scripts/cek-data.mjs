@@ -17,10 +17,20 @@ const unik = (daftar, nama) => {
   }
 };
 
-const [video, kuis, rambu, panduan, doa, darurat, tips, titik, rute, atur] = await Promise.all(
-  ['video', 'kuis', 'rambu', 'panduan', 'doa', 'darurat', 'tips', 'peta/titik', 'peta/rute', 'peta/pengaturan'].map(
-    (n) => baca(`${n}.json`),
-  ),
+const [video, kuis, rambu, panduan, doa, darurat, tips, titik, sekolah, jaringan, atur] = await Promise.all(
+  [
+    'video',
+    'kuis',
+    'rambu',
+    'panduan',
+    'doa',
+    'darurat',
+    'tips',
+    'peta/titik',
+    'peta/sekolah',
+    'peta/jaringan',
+    'peta/pengaturan',
+  ].map((n) => baca(`${n}.json`)),
 );
 
 const simbolGambar =
@@ -75,15 +85,29 @@ cek(tips.tips.length >= 7, 'tips: minimal 7 supaya tidak berulang dalam seminggu
 
 const [s, b, u, t] = atur.batas;
 const diDalam = ([lat, lon]) => lat >= s && lat <= u && lon >= b && lon <= t;
-cek(diDalam(atur.sekolah.posisi), 'peta: posisi sekolah di luar batas peta');
+unik(sekolah.sekolah, 'sekolah');
+for (const x of sekolah.sekolah) {
+  cek(diDalam(x.posisi), `sekolah ${x.nama}: di luar batas peta`);
+  cek(
+    x.jenjang.length > 0 && x.jenjang.every((j) => ['smp', 'sma', 'sd'].includes(j)),
+    `sekolah ${x.nama}: jenjang tidak dikenal`,
+  );
+}
+cek(
+  sekolah.sekolah.some((x) => x.jenjang.includes('smp')) && sekolah.sekolah.some((x) => x.jenjang.includes('sma')),
+  'sekolah: harus ada SMP dan SMA',
+);
 unik(titik.titik, 'titik');
 for (const x of titik.titik) cek(diDalam(x.posisi), `titik ${x.id}: di luar batas peta`);
-for (const r of rute.rute) cek(r.segmen.length > 0, `rute ${r.id}: tidak punya segmen`);
+for (const r of jaringan.ruas) {
+  cek(r.a < jaringan.simpul && r.b < jaringan.simpul, 'jaringan: indeks simpang di luar jangkauan');
+  cek(r.c.length >= 4 && r.c.length % 2 === 0, 'jaringan: geometri ruas rusak');
+}
 
 if (salah.length) {
   console.error(`Data tidak valid (${salah.length}):\n  ${salah.join('\n  ')}`);
   process.exit(1);
 }
 console.log(
-  `Data valid: ${video.video.length} video, ${rambu.rambu.length} rambu, ${kuis.soal.length} soal, ${panduan.bab.length} bab, ${doa.doa.length} doa, ${rute.rute.length} rute.`,
+  `Data valid: ${video.video.length} video, ${rambu.rambu.length} rambu, ${kuis.soal.length} soal, ${panduan.bab.length} bab, ${doa.doa.length} doa, ${sekolah.sekolah.length} sekolah, ${jaringan.ruas.length} ruas jalan.`,
 );

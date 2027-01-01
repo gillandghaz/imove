@@ -84,29 +84,33 @@ test.describe('Navigasi', () => {
 });
 
 test.describe('Peta Aman', () => {
-  test('filter pesepeda mengganti daftar rute dan titik rawan bisa dibuka', async ({ page }) => {
+  test('menampilkan sekolah per jenjang dan menghitung rute dari titik berangkat', async ({ page }) => {
     await siapkan(page);
     await page.goto('./#/peta');
-    const rute = page.locator('[data-daftar-rute] button');
-    await expect(rute.first()).toBeVisible();
-    const jumlahJalan = await rute.count();
+    const jumlah = page.locator('[data-jumlah]');
+    await expect(jumlah).toHaveText(/\d+ sekolah/);
+    const awal = Number((await jumlah.textContent())!.match(/\d+/)![0]);
+    await page.getByRole('button', { name: 'SD/MI' }).click();
+    await expect(jumlah).not.toHaveText(`${awal} sekolah`);
+
+    await page.getByLabel('Cari sekolah').fill('SMP Negeri 1');
+    await page.locator('[data-sekolah]').first().click();
+    await expect(page.locator('[data-sekolah]').first()).toHaveAttribute('aria-pressed', 'true');
+
+    const peta = await page.locator('[data-peta]').boundingBox();
+    await page.locator('[data-peta]').click({ position: { x: peta!.width * 0.5, y: peta!.height * 0.8 } });
+    await expect(page.locator('.ringkasan-rute')).toContainText('jalan tenang');
     await page.getByRole('button', { name: 'Pesepeda' }).click();
-    await expect(page.getByRole('button', { name: 'Pesepeda' })).toHaveAttribute('aria-pressed', 'true');
-    await expect(rute.first()).toContainText('Dari arah Ciawi');
-    expect(await rute.count()).not.toBe(jumlahJalan);
-    await page.locator('[data-daftar-titik] button').first().click();
-    await expect(page.locator('.detail-titik')).toContainText('Yang sebaiknya dilakukan');
+    await expect(page.locator('.ringkasan-rute')).toContainText('bersepeda');
     await cekAksesibilitas(page);
   });
 
   test('tetap bisa dipakai tanpa internet', async ({ page, context }) => {
     await siapkan(page);
     await page.goto('./#/peta');
-    await expect(page.locator('.leaflet-overlay-pane path').first()).toBeAttached();
+    await expect(page.locator('.leaflet-overlay-pane canvas').first()).toBeAttached({ timeout: 20_000 });
     await context.setOffline(true);
     await expect(page.locator('[data-offline]')).toBeVisible();
-    await page.getByRole('button', { name: 'Pesepeda' }).click();
-    await expect(page.locator('.leaflet-overlay-pane path').first()).toBeAttached();
     await context.setOffline(false);
   });
 });
