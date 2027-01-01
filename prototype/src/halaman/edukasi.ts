@@ -40,7 +40,7 @@ export function tampilEdukasi(wadah: HTMLElement): void {
     pasang(
       wadah,
       html`<div class="halaman halaman-edukasi">
-        <header class="kepala-halaman">
+        <header class="kepala-halaman pelat biru">
           <div>
             <h1>Edukasi</h1>
             <p>
@@ -55,7 +55,7 @@ export function tampilEdukasi(wadah: HTMLElement): void {
                   class="chip"
                   data-topik="${t.id}"
                   aria-pressed="${topikAktif === t.id}"
-                  style="--warna: var(--${t.warna}-${t.warna === 'biru' ? 600 : 500})"
+                  style="--warna: var(--pelat-${t.warna})"
                 >
                   <span class="titik-warna"></span>${t.nama}
                 </button>`,
@@ -76,7 +76,7 @@ export function tampilEdukasi(wadah: HTMLElement): void {
           return html`<section class="kelompok-video" aria-labelledby="topik-${t.id}">
             <div class="kelompok-kepala">
               <h2 id="topik-${t.id}">
-                <span class="titik-warna" style="--warna: var(--${t.warna}-${t.warna === 'biru' ? 600 : 500})"></span
+                <span class="titik-warna" style="--warna: var(--pelat-${t.warna})"></span
                 >${t.nama}
               </h2>
               <span class="lencana">${daftar.length} video, total ±${menit} menit</span>

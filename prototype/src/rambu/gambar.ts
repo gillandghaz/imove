@@ -73,6 +73,7 @@ const SIMBOL: Record<string, (w: string) => string> = {
     <rect x="23" y="30" width="54" height="20" rx="3" fill="${W.biru}"/>
     <circle cx="31" cy="76" r="8" fill="${w}"/><circle cx="69" cy="76" r="8" fill="${w}"/>
     <rect x="24" y="58" width="10" height="5" rx="2" fill="${W.biru}"/><rect x="66" y="58" width="10" height="5" rx="2" fill="${W.biru}"/>`,
+  tanya: (w) => teks('?', w, 78, 56),
   'rumah-sakit': (w) => teks('H', w, 72, 54),
   masjid: (w) => `<path d="M28 62 Q28 38 50 30 Q72 38 72 62 Z" fill="${w}"/>
     <rect x="24" y="62" width="52" height="20" rx="2" fill="${w}"/>
@@ -110,6 +111,12 @@ function bingkai(r: Rambu, isi: (w: string) => string): string {
 export function gambarRambu(r: Rambu, label = r.nama): string {
   const isi = SIMBOL[r.simbol] ?? (() => '');
   return `<svg class="rambu-svg" viewBox="0 0 100 100" role="img" aria-label="Rambu ${label.replaceAll('"', '')}">${bingkai(r, isi)}</svg>`;
+}
+
+/** Pictogram saja (tanpa bingkai rambu), misalnya untuk ubin menu. */
+export function piktogram(simbol: string, warna: string, ukuran = 72): string {
+  const isi = SIMBOL[simbol] ?? (() => '');
+  return `<svg class="piktogram" viewBox="0 0 100 100" width="${ukuran}" height="${ukuran}" aria-hidden="true" focusable="false">${isi(warna)}</svg>`;
 }
 
 export const adaSimbol = (simbol: string): boolean => simbol in SIMBOL;

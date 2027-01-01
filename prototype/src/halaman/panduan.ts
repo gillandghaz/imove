@@ -15,7 +15,7 @@ export function tampilPanduan(wadah: HTMLElement, param: string[]): void {
     wadah,
     html`<div class="halaman halaman-panduan">
       <a class="tombol-kembali" href="#/beranda">${ikon('kembali', 20)} Beranda</a>
-      <header class="kepala-halaman">
+      <header class="kepala-halaman pelat biru">
         <div>
           <h1>Panduan Lalu Lintas</h1>
           <p>Dasar aturan lalu lintas untuk pelajar, disusun dari UU No. 22 Tahun 2009 dan imbauan keselamatan.</p>
@@ -40,14 +40,14 @@ export function tampilPanduan(wadah: HTMLElement, param: string[]): void {
             )}
           </ol>
         </nav>
-        <article class="panel bab warna-${bab.warna}" aria-labelledby="judul-bab">
+        <article class="pelat polos bab" aria-labelledby="judul-bab">
           <h2 id="judul-bab">${bab.judul}</h2>
           <p class="bab-ringkas">${bab.ringkas}</p>
           <h3>Langkahnya</h3>
           <ol class="langkah">
             ${bab.langkah.map((l) => html`<li>${l}</li>`)}
           </ol>
-          <div class="ingat">
+          <div class="ingat pelat kuning">
             <h3>${ikon('peringatan', 20)} Ingat</h3>
             <ul>
               ${bab.ingat.map((l) => html`<li>${l}</li>`)}

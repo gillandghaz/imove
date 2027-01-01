@@ -26,7 +26,7 @@ export function tampilKuis(wadah: HTMLElement): () => void {
       wadah,
       html`<div class="halaman halaman-kuis">
         <a class="tombol-kembali" href="#/beranda">${ikon('kembali', 20)} Beranda</a>
-        <section class="kuis-awal panel">
+        <section class="kuis-awal pelat kuning">
           ${lampuHasil('Lampu hijau')}
           <div>
             <h1>Kuis Seru</h1>
@@ -83,7 +83,7 @@ export function tampilKuis(wadah: HTMLElement): () => void {
           </div>
           <span class="kuis-nomor">Soal ${ke + 1} dari ${soal.length}</span>
         </div>
-        <section class="kuis-soal panel" aria-labelledby="tanya">
+        <section class="kuis-soal pelat polos" aria-labelledby="tanya">
           ${rambu ? html`<div class="kuis-rambu">${mentah(gambarRambu(rambu, 'pada soal'))}</div>` : ''}
           <h1 id="tanya">${s.tanya}</h1>
           <div class="pilihan" role="group" aria-label="Pilihan jawaban">
@@ -124,7 +124,7 @@ export function tampilKuis(wadah: HTMLElement): () => void {
       wadah,
       html`<div class="halaman halaman-kuis">
         <a class="tombol-kembali" href="#/beranda">${ikon('kembali', 20)} Beranda</a>
-        <section class="kuis-hasil panel" aria-labelledby="judul-hasil">
+        <section class="kuis-hasil pelat kuning" aria-labelledby="judul-hasil">
           ${lampuHasil(h.predikat)}
           <div>
             <p class="skor"><strong>${h.benar}</strong>/${h.total}</p>

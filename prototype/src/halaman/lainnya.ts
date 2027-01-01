@@ -22,14 +22,14 @@ export function tampilLainnya(wadah: HTMLElement): void {
     pasang(
       wadah,
       html`<div class="halaman halaman-lainnya">
-        <header class="kepala-halaman">
+        <header class="kepala-halaman pelat aspal">
           <div>
             <h1>Lainnya</h1>
             <p>Tentang proyek ini, cara memakai aplikasi, dan pengaturan tampilan.</p>
           </div>
         </header>
         <div class="lainnya-tata">
-          <section class="panel proyek" aria-labelledby="judul-proyek">
+          <section class="pelat polos proyek" aria-labelledby="judul-proyek">
             <p class="label-kecil">${infoProyek.program}</p>
             <h2 id="judul-proyek">${infoProyek.judul}</h2>
             <p>${infoProyek.masalah}</p>
@@ -44,7 +44,7 @@ export function tampilLainnya(wadah: HTMLElement): void {
           </section>
 
           <div class="lainnya-samping">
-            <section class="panel pengaturan" aria-labelledby="judul-atur">
+            <section class="pelat polos pengaturan" aria-labelledby="judul-atur">
               <h2 id="judul-atur">Pengaturan</h2>
               <form data-form-nama class="isian">
                 <label for="nama">Nama panggilan</label>
@@ -74,12 +74,12 @@ export function tampilLainnya(wadah: HTMLElement): void {
                 </div>
               </div>
               <label class="saklar"
-                ><span><strong>Kurangi gerakan</strong><br /><small>Mematikan animasi dan efek paralaks.</small></span
+                ><span><strong>Kurangi gerakan</strong><br /><small>Mematikan animasi dan transisi halaman.</small></span
                 ><input type="checkbox" data-gerak ${k.kurangiGerak ? 'checked' : ''}
               /></label>
             </section>
 
-            <section class="panel" aria-labelledby="judul-data">
+            <section class="pelat polos data-perangkat" aria-labelledby="judul-data">
               <h2 id="judul-data">Data di perangkat ini</h2>
               <p>
                 iMove tidak punya akun dan tidak mengirim data ke server. Nama, kontak keluarga, dan kemajuan belajar
@@ -88,7 +88,7 @@ export function tampilLainnya(wadah: HTMLElement): void {
               <button class="tombol merah kecil" data-hapus-data>${ikon('hapus', 18)} Hapus semua data</button>
             </section>
 
-            <section class="panel sumber" aria-labelledby="judul-sumber">
+            <section class="pelat polos sumber" aria-labelledby="judul-sumber">
               <h2 id="judul-sumber">Sumber dan lisensi</h2>
               <ul>
                 <li>

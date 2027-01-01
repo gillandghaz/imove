@@ -16,23 +16,27 @@ import './gaya/halaman.css';
 
 import { bukaDarurat } from './komponen/darurat';
 import { html, mentah, pasang } from './lib/html';
-import { ikon, type NamaIkon } from './lib/ikon';
+import { ikon } from './lib/ikon';
 import { simpanan, type Keadaan } from './lib/simpan';
 import { cariRute } from './rute';
 
-const NAV: { id: string; label: string; ikon: NamaIkon }[] = [
-  { id: 'beranda', label: 'Beranda', ikon: 'beranda' },
-  { id: 'peta', label: 'Peta Aman', ikon: 'peta' },
-  { id: 'edukasi', label: 'Edukasi', ikon: 'edukasi' },
-  { id: 'lainnya', label: 'Lainnya', ikon: 'lainnya' },
+const NAV: { id: string; label: string }[] = [
+  { id: 'beranda', label: 'Beranda' },
+  { id: 'peta', label: 'Peta Aman' },
+  { id: 'edukasi', label: 'Edukasi' },
+  { id: 'lainnya', label: 'Lainnya' },
 ];
 
-/** Tanda merek: huruf i dengan titik berupa lampu hijau. */
-export const TANDA_MEREK = mentah(`<svg class="merek-tanda" viewBox="0 0 40 40" aria-hidden="true">
-  <rect x="4" y="2" width="32" height="36" rx="11" fill="#172127"/>
-  <circle cx="20" cy="12" r="6.5" fill="#39a774"/><circle cx="20" cy="12" r="10" fill="#39a774" opacity=".28"/>
-  <rect x="16.5" y="21" width="7" height="12" rx="3.5" fill="#f3f7f5"/>
+/** Tanda merek: tiang lampu dengan lampu hijau menyala. */
+export const TANDA_MEREK = mentah(`<svg class="merek-tanda" viewBox="0 0 28 34" aria-hidden="true">
+  <rect x="2" y="1" width="24" height="32" rx="6" fill="#1b2328"/>
+  <circle cx="14" cy="9" r="4.5" fill="#4a555b"/><circle cx="14" cy="17" r="4.5" fill="#4a555b"/><circle cx="14" cy="25" r="4.5" fill="#3fb37a"/>
 </svg>`);
+
+/** Panah lajur ke bawah, seperti di papan portal di atas jalan tol. */
+const PANAH = mentah(
+  `<svg class="panah" viewBox="0 0 22 16" aria-hidden="true"><path d="M11 16 L2 6 H8 V0 H14 V6 H20 Z" fill="currentColor"/></svg>`,
+);
 
 function terapkanPengaturan(k: Readonly<Keadaan>) {
   const akar = document.documentElement;
@@ -47,26 +51,15 @@ function kerangka(app: HTMLElement) {
     app,
     html`<a class="lompat" href="#isi">Langsung ke isi</a>
       <div class="aplikasi">
-        <nav class="rel" aria-label="Navigasi utama">
-          <div class="rel-badan">
-            <a class="merek" href="#/beranda" aria-label="iMove, ke Beranda">${TANDA_MEREK}<span>iMove</span></a>
-            <ul role="list" class="rel-daftar">
-              ${NAV.map(
-                (n) =>
-                  html`<li>
-                    <a class="rel-item" href="#/${n.id}" data-nav="${n.id}">
-                      <span class="lampu">${ikon(n.ikon, 24)}</span>
-                      <span>${n.label}</span>
-                    </a>
-                  </li>`,
-              )}
-            </ul>
-            <div class="rel-pengisi"></div>
-            <button class="tombol-darurat-rel" data-darurat-rel>
-              <span class="lampu">${ikon('darurat', 24)}</span><span>Darurat</span>
+        <header class="portal">
+          <nav class="portal-balok" aria-label="Navigasi utama">
+            <a class="pelat merek" href="#/beranda" aria-label="iMove, ke Beranda"><span>${TANDA_MEREK}iMove</span></a>
+            ${NAV.map((n) => html`<a class="pelat hijau papan-nav" href="#/${n.id}" data-nav="${n.id}"><span>${n.label}</span>${PANAH}</a>`)}
+            <button class="pelat merah papan-darurat" data-darurat-rel aria-label="Darurat, nomor 112">
+              <span class="angka" aria-hidden="true">112</span><span aria-hidden="true">Darurat</span>
             </button>
-          </div>
-        </nav>
+          </nav>
+        </header>
         <main class="utama" id="isi" tabindex="-1"></main>
       </div>
       <div class="status-jaringan" data-offline hidden>

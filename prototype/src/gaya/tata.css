@@ -1,196 +1,177 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Kerangka aplikasi: rel navigasi berbentuk tiang lampu lalu lintas + area isi. */
+/* Kerangka: papan portal (gantry) di atas jalan sebagai navigasi, isi di tengah. */
 
 @layer tata {
   .aplikasi {
-    display: grid;
-    grid-template-columns: var(--lebar-rel) minmax(0, 1fr);
     min-height: 100dvh;
-  }
-
-  /* ---------- Rel: tiang lampu ---------- */
-  .rel {
-    position: sticky;
-    top: 0;
-    height: 100dvh;
-    padding: var(--r-3) 0 var(--r-3) var(--r-3);
-    z-index: 20;
-  }
-
-  .rel-badan {
-    height: 100%;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: var(--r-2);
-    padding: var(--r-4) var(--r-2);
-    border-radius: var(--sudut-wadah);
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.05), transparent 30%), var(--aspal-900);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.08),
-      inset 0 -1px 0 rgb(0 0 0 / 0.3),
-      var(--bayang-3);
-    color: #dfe8e4;
+  }
+
+  /* ---------- Portal ---------- */
+  .portal {
+    --fokus: var(--pelat-kuning);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 14px var(--r-5) 18px;
+    background: var(--beton-50);
+  }
+  .portal-balok {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(4, minmax(0, 1.15fr)) minmax(0, 1fr);
+    gap: 10px;
+    max-width: var(--lebar-isi);
+    margin-inline: auto;
+  }
+  /* Balok baja yang menyangga semua pelat, terlihat di sela-sela pelat. */
+  .portal-balok::before {
+    content: '';
+    position: absolute;
+    inset: 50% -10px auto;
+    height: 18px;
+    translate: 0 -50%;
+    border-radius: 3px;
+    background: repeating-linear-gradient(90deg, var(--balok) 0 22px, #4a555b 22px 24px);
+    box-shadow: var(--tebal-kecil);
+  }
+
+  .papan-nav {
+    position: relative;
+    display: grid;
+    place-items: center;
+    gap: 2px;
+    min-height: 72px;
+    padding: 12px 10px 10px;
+    text-decoration: none;
+    text-align: center;
+    font-family: var(--huruf-rambu);
+    font-weight: 800;
+    font-size: calc(1.0625rem * var(--skala));
+    line-height: 1.1;
+  }
+  .papan-nav .panah {
+    width: 22px;
+    height: 16px;
+    opacity: 0;
+  }
+  .papan-nav[aria-current='page'] .panah {
+    opacity: 1;
+  }
+  .papan-nav:active {
+    translate: 0 2px;
   }
 
   .merek {
     display: grid;
     place-items: center;
-    gap: 2px;
-    padding: var(--r-2) 0 var(--r-4);
+    padding: 10px;
     text-decoration: none;
     font-family: var(--huruf-rambu);
     font-weight: 900;
-    font-size: 1.375rem;
+    font-size: calc(1.5rem * var(--skala));
     letter-spacing: -0.03em;
-    color: #fff;
+    line-height: 1;
+  }
+  .merek span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
   .merek-tanda {
-    width: 40px;
-    height: 40px;
+    width: 28px;
+    height: 34px;
   }
 
-  .rel-daftar {
-    display: flex;
-    flex-direction: column;
-    gap: var(--r-2);
-    width: 100%;
-  }
-
-  .rel-item {
-    display: grid;
-    justify-items: center;
-    gap: 6px;
-    padding: var(--r-2) var(--r-1);
-    border-radius: 18px;
-    text-decoration: none;
-    font-size: calc(0.8125rem * var(--skala));
-    font-weight: 700;
-    line-height: 1.2;
-    text-align: center;
-    color: #b9c6c3;
-    transition: color 160ms;
-  }
-
-  /* Lensa lampu: redup saat tidak aktif, menyala hijau saat aktif. */
-  .lampu {
-    position: relative;
+  .papan-darurat {
     display: grid;
     place-items: center;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 50% 38%, #34454f, #1a252b 70%);
-    box-shadow:
-      inset 0 2px 3px rgb(0 0 0 / 0.55),
-      inset 0 -1px 0 rgb(255 255 255 / 0.06),
-      0 0 0 3px #172127;
-    transition:
-      background 220ms var(--kurva),
-      box-shadow 220ms var(--kurva),
-      transform 220ms var(--kurva-pegas);
+    gap: 2px;
+    padding: 10px;
+    font-family: var(--huruf-rambu);
+    font-weight: 900;
+    font-size: calc(1.0625rem * var(--skala));
+  }
+  .papan-darurat .angka {
+    font-size: calc(1.5rem * var(--skala));
+    line-height: 1;
+  }
+  .papan-darurat:active {
+    translate: 0 2px;
   }
 
-  .rel-item:hover {
-    color: #fff;
-  }
-  .rel-item:hover .lampu {
-    background: radial-gradient(circle at 50% 38%, #405360, #1f2b32 70%);
-  }
-
-  .rel-item[aria-current='page'] {
-    color: #fff;
-  }
-  .rel-item[aria-current='page'] .lampu {
-    color: #08331f;
-    background: radial-gradient(circle at 50% 35%, #c6f2d9, var(--hijau-500) 55%, #237a52);
-    box-shadow:
-      inset 0 -3px 6px rgb(0 0 0 / 0.25),
-      0 0 0 3px #172127,
-      0 0 22px 2px rgb(57 167 116 / 0.55);
-  }
-
-  .rel-pengisi {
-    flex: 1;
-  }
-
-  .tombol-darurat-rel {
-    display: grid;
-    justify-items: center;
-    gap: 6px;
-    width: 100%;
-    padding: var(--r-2) var(--r-1);
-    border-radius: 18px;
-    font-weight: 800;
-    font-size: calc(0.8125rem * var(--skala));
-    color: #ffd9d4;
-  }
-  .tombol-darurat-rel .lampu {
-    color: #fff;
-    background: radial-gradient(circle at 50% 35%, #ffb3aa, var(--merah-500) 55%, #a8332d);
-    box-shadow:
-      inset 0 -3px 6px rgb(0 0 0 / 0.25),
-      0 0 0 3px #172127,
-      0 0 18px 1px rgb(224 89 79 / 0.45);
-  }
-  .tombol-darurat-rel:hover .lampu {
-    transform: scale(1.05);
-  }
-  .tombol-darurat-rel:active .lampu {
-    transform: scale(0.96);
-  }
-
-  /* ---------- Area isi ---------- */
+  /* ---------- Isi ---------- */
   .utama {
+    flex: 1;
     min-width: 0;
     view-transition-name: isi;
   }
-
   .halaman {
-    padding: var(--r-5) var(--r-6) var(--r-7);
-    max-width: 1440px;
+    width: 100%;
+    max-width: calc(var(--lebar-isi) + 2 * var(--r-5));
     margin-inline: auto;
+    padding: var(--r-4) var(--r-5) var(--r-8);
   }
 
   .kepala-halaman {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: var(--r-4);
-    margin-block: var(--r-4) var(--r-5);
+    display: grid;
+    justify-items: center;
+    gap: var(--r-3);
+    text-align: center;
+    margin-block: var(--r-4) var(--r-6);
+  }
+  .kepala-halaman h1 {
+    font-size: var(--t-raksasa);
+    font-weight: 900;
+    letter-spacing: -0.03em;
   }
   .kepala-halaman p {
     color: var(--tinta-2);
-    max-width: 60ch;
-    margin-top: var(--r-2);
+    max-width: 56ch;
+  }
+  /* Papan judul halaman: pelat berwarna milik halaman itu. */
+  .kepala-halaman.pelat {
+    padding: var(--r-6) var(--r-6) var(--r-6);
+    margin-block: var(--r-4) var(--r-6);
+  }
+  .kepala-halaman.pelat p {
+    color: inherit;
+    opacity: 0.92;
+  }
+  .baris-kembali {
+    display: flex;
+    justify-content: center;
   }
 
   .status-jaringan {
     position: fixed;
-    right: var(--r-4);
-    top: var(--r-4);
+    left: 50%;
+    bottom: var(--r-4);
+    translate: -50% 0;
     z-index: 30;
     display: inline-flex;
     align-items: center;
     gap: var(--r-2);
     padding: var(--r-2) var(--r-4);
-    border-radius: var(--sudut-pil);
-    background: var(--aspal-900);
-    color: #fff;
+    border-radius: var(--sudut-kecil);
+    background: var(--pelat-kuning);
+    color: #1b2328;
+    font-family: var(--huruf-rambu);
     font-size: var(--t-kecil);
-    font-weight: 700;
-    box-shadow: var(--bayang-2);
+    font-weight: 800;
+    box-shadow:
+      inset 0 0 0 3px var(--pelat-kuning),
+      inset 0 0 0 5px #1b2328,
+      var(--tebal-kecil);
   }
 
-  /* Pergantian halaman memakai View Transitions bila tersedia. */
   ::view-transition-old(isi) {
-    animation: calc(140ms * var(--gerak)) ease-in both pudar-keluar;
+    animation: calc(120ms * var(--gerak)) ease-in both pudar-keluar;
   }
   ::view-transition-new(isi) {
-    animation: calc(260ms * var(--gerak)) var(--kurva) both muncul-masuk;
+    animation: calc(200ms * var(--gerak)) var(--kurva) both muncul-masuk;
   }
-
   @keyframes pudar-keluar {
     to {
       opacity: 0;
@@ -199,47 +180,66 @@
   @keyframes muncul-masuk {
     from {
       opacity: 0;
-      transform: translateY(10px);
     }
   }
 
-  /* ---------- Layar sempit: rel menjadi bilah bawah ---------- */
-  @media (width < 760px) {
-    .aplikasi {
-      grid-template-columns: 1fr;
-      padding-bottom: 96px;
+  /* ---------- Layar sedang: merek dan darurat lebih ramping ---------- */
+  @media (width < 1000px) {
+    .portal-balok {
+      grid-template-columns: minmax(0, 0.8fr) repeat(4, minmax(0, 1fr)) minmax(0, 0.8fr);
+      gap: 6px;
     }
-    .rel {
-      position: fixed;
-      inset: auto 0 0 0;
-      height: auto;
-      padding: 0 var(--r-2) var(--r-2);
-    }
-    .rel-badan {
-      flex-direction: row;
-      padding: var(--r-2);
-      border-radius: 24px;
-    }
-    .merek,
-    .rel-pengisi {
+    .merek-tanda {
       display: none;
     }
-    .rel-daftar {
-      flex-direction: row;
-      flex: 4;
+    .papan-nav {
+      font-size: calc(0.9375rem * var(--skala));
     }
-    .rel-daftar > li {
-      flex: 1;
+  }
+
+  /* ---------- Layar sempit: portal pindah ke bawah ---------- */
+  @media (width < 700px) {
+    .portal {
+      position: fixed;
+      inset: auto 0 0 0;
+      padding: 10px var(--r-2) 12px;
+      box-shadow: 0 -1px 0 var(--garis);
     }
-    .tombol-darurat-rel {
-      flex: 1;
+    .portal-balok {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
-    .lampu {
-      width: 44px;
-      height: 44px;
+    .merek {
+      display: none;
+    }
+    .papan-nav,
+    .papan-darurat {
+      min-height: 60px;
+      font-size: calc(0.8125rem * var(--skala));
+    }
+    .papan-darurat .angka {
+      font-size: calc(1.125rem * var(--skala));
+    }
+    .aplikasi {
+      padding-bottom: 96px;
     }
     .halaman {
-      padding: var(--r-4);
+      padding-inline: var(--r-4);
     }
+    .kepala-halaman h1 {
+      font-size: var(--t-judul);
+    }
+  }
+}
+
+/* Keadaan papan navigasi di lapisan halaman supaya menang atas warna .pelat di lapisan komponen. */
+@layer halaman {
+  .papan-nav:not([aria-current='page']) {
+    --pelat: var(--pelat-aspal);
+    --pelat-teks: #c8d0cc;
+    --pelat-garis: #6b777d;
+  }
+  .papan-nav:not([aria-current='page']):hover {
+    --pelat-teks: #fff;
+    --pelat-garis: #c8d0cc;
   }
 }

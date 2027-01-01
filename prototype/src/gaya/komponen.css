@@ -1,64 +1,151 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 
 @layer komponen {
-  /* ---------- Tombol: terasa ditekan secara fisik ---------- */
+  /* ---------- Pelat: dasar semua permukaan ---------- */
+  .pelat {
+    --pelat: var(--putih);
+    --pelat-teks: var(--tinta);
+    --pelat-garis: var(--tinta);
+    position: relative;
+    border-radius: var(--sudut-pelat);
+    background: var(--pelat);
+    color: var(--pelat-teks);
+    box-shadow:
+      inset 0 0 0 5px var(--pelat),
+      inset 0 0 0 7.5px var(--pelat-garis),
+      var(--tebal);
+  }
+  .pelat.hijau {
+    --pelat: var(--pelat-hijau);
+    --pelat-teks: #fff;
+    --pelat-garis: #fff;
+  }
+  .pelat.biru {
+    --pelat: var(--pelat-biru);
+    --pelat-teks: #fff;
+    --pelat-garis: #fff;
+  }
+  .pelat.kuning {
+    --pelat: var(--pelat-kuning);
+    --pelat-teks: #1b2328;
+    --pelat-garis: #1b2328;
+  }
+  .pelat.merah {
+    --pelat: var(--pelat-merah);
+    --pelat-teks: #fff;
+    --pelat-garis: #fff;
+  }
+  .pelat.coklat {
+    --pelat: var(--pelat-coklat);
+    --pelat-teks: #fff;
+    --pelat-garis: #fff;
+  }
+  .pelat.aspal {
+    --pelat: var(--pelat-aspal);
+    --pelat-teks: #f2efe4;
+    --pelat-garis: #f2efe4;
+  }
+  /* Pelat informasi tanpa garis tepi: dipakai untuk isi panjang supaya tidak terlalu ramai. */
+  .pelat.polos {
+    box-shadow:
+      inset 0 0 0 1.5px var(--garis),
+      var(--tebal-kecil);
+  }
+
+  /* Papan tambahan: pelat putih kecil di bawah pelat utama, seperti di bawah rambu. */
+  .tambahan {
+    position: relative;
+    justify-self: center;
+    align-self: center;
+    margin-top: 8px;
+    padding: 6px 18px 5px;
+    border-radius: 8px;
+    background: #fff;
+    color: #1b2328;
+    font-family: var(--huruf-rambu);
+    font-weight: 800;
+    font-size: var(--t-kecil);
+    text-align: center;
+    box-shadow:
+      inset 0 0 0 3px #fff,
+      inset 0 0 0 5px #1b2328,
+      var(--tebal-kecil);
+  }
+
+  /* ---------- Tombol ---------- */
   .tombol {
-    --tb-latar: var(--permukaan);
+    --tb: var(--putih);
     --tb-teks: var(--tinta);
-    --tb-tepi: var(--garis-kuat);
+    --tb-garis: var(--tinta);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--r-2);
     min-height: var(--tombol-min);
     padding: 0 var(--r-5);
-    border-radius: var(--sudut-kontrol);
-    border: 1px solid var(--tb-tepi);
-    background: var(--tb-latar);
+    border-radius: var(--sudut-kecil);
+    background: var(--tb);
     color: var(--tb-teks);
-    font-weight: 700;
+    font-family: var(--huruf-rambu);
+    font-weight: 800;
     font-size: var(--t-isi);
     text-decoration: none;
     white-space: nowrap;
     box-shadow:
-      0 2px 0 var(--tb-tepi),
-      var(--bayang-1);
+      inset 0 0 0 2px var(--tb-garis),
+      var(--tebal-kecil);
     transition:
-      transform 120ms var(--kurva),
-      box-shadow 120ms var(--kurva),
-      background 160ms;
+      transform 90ms var(--kurva),
+      box-shadow 90ms var(--kurva);
   }
-  .tombol:hover {
-    background: color-mix(in oklab, var(--tb-latar) 92%, var(--tinta));
+  .tombol.hijau,
+  .tombol.merah,
+  .tombol.aspal,
+  .tombol.kuning {
+    box-shadow:
+      inset 0 0 0 3px var(--tb),
+      inset 0 0 0 5px var(--tb-garis),
+      var(--tebal-kecil);
   }
-  .tombol:active {
-    transform: translateY(2px);
-    box-shadow: 0 0 0 var(--tb-tepi);
-  }
-  .tombol[disabled] {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-
   .tombol.hijau {
-    --tb-latar: var(--hijau-700);
+    --tb: var(--pelat-hijau);
     --tb-teks: #fff;
-    --tb-tepi: #155a3d;
+    --tb-garis: #fff;
   }
   .tombol.merah {
-    --tb-latar: var(--merah-600);
+    --tb: var(--pelat-merah);
     --tb-teks: #fff;
-    --tb-tepi: #8f2a24;
+    --tb-garis: #fff;
+  }
+  .tombol.aspal {
+    --tb: var(--pelat-aspal);
+    --tb-teks: #fff;
+    --tb-garis: #fff;
   }
   .tombol.kuning {
-    --tb-latar: var(--kuning-500);
-    --tb-teks: #3b2a05;
-    --tb-tepi: #b98418;
+    --tb: var(--pelat-kuning);
+    --tb-teks: #1b2328;
+    --tb-garis: #1b2328;
   }
-  .tombol.gelap {
-    --tb-latar: var(--aspal-900);
-    --tb-teks: #fff;
-    --tb-tepi: #0e1519;
+  .tombol:hover {
+    filter: brightness(1.06);
+  }
+  .tombol:active {
+    transform: translateY(3px);
+    box-shadow: inset 0 0 0 2px var(--tb-garis);
+  }
+  .tombol.hijau:active,
+  .tombol.merah:active,
+  .tombol.aspal:active,
+  .tombol.kuning:active {
+    box-shadow:
+      inset 0 0 0 3px var(--tb),
+      inset 0 0 0 5px var(--tb-garis);
+  }
+  .tombol[disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
   }
   .tombol.kecil {
     min-height: 44px;
@@ -69,6 +156,9 @@
     width: var(--tombol-min);
     padding: 0;
   }
+  .tombol.kecil.ikon-saja {
+    width: 44px;
+  }
 
   .tombol-kembali {
     display: inline-flex;
@@ -76,48 +166,55 @@
     gap: var(--r-2);
     min-height: 44px;
     padding: 0 var(--r-4) 0 var(--r-3);
-    border-radius: var(--sudut-pil);
-    font-weight: 700;
+    border-radius: var(--sudut-kecil);
+    font-family: var(--huruf-rambu);
+    font-weight: 800;
     color: var(--tinta-2);
     text-decoration: none;
   }
   .tombol-kembali:hover {
-    background: var(--kabut-100);
+    background: var(--beton-100);
     color: var(--tinta);
   }
 
-  /* ---------- Pilihan segmen (filter) ---------- */
+  /* ---------- Pilihan segmen: seperti marka lajur ---------- */
   .segmen {
     display: inline-flex;
-    padding: 5px;
+    padding: 4px;
     gap: 4px;
-    border-radius: var(--sudut-pil);
-    background: var(--kabut-100);
-    box-shadow: inset 0 1px 2px rgb(23 33 39 / 0.12);
+    border-radius: 12px;
+    background: var(--putih);
+    box-shadow:
+      inset 0 0 0 2px var(--tinta),
+      var(--tebal-kecil);
   }
   .segmen button {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: var(--r-2);
-    min-height: 46px;
+    min-height: 44px;
     padding: 0 var(--r-4);
-    border-radius: var(--sudut-pil);
-    font-weight: 700;
+    border-radius: 8px;
+    font-family: var(--huruf-rambu);
+    font-weight: 800;
     color: var(--tinta-2);
-    transition:
-      background 160ms,
-      color 160ms,
-      box-shadow 160ms;
+  }
+  .segmen button:hover {
+    background: var(--beton-100);
   }
   .segmen button[aria-pressed='true'] {
-    background: var(--permukaan);
-    color: var(--tinta);
-    box-shadow: var(--bayang-2);
+    background: var(--pelat-aspal);
+    color: #fff;
+  }
+  :root[data-tema='gelap'] .segmen button[aria-pressed='true'] {
+    background: var(--pelat-hijau);
   }
 
   .chip-daftar {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: var(--r-2);
   }
   .chip {
@@ -126,42 +223,24 @@
     gap: var(--r-2);
     min-height: 44px;
     padding: 0 var(--r-4);
-    border-radius: var(--sudut-pil);
-    border: 1px solid var(--garis-kuat);
-    background: var(--permukaan);
-    font-weight: 700;
+    border-radius: var(--sudut-kecil);
+    background: var(--putih);
+    font-family: var(--huruf-rambu);
+    font-weight: 800;
     font-size: var(--t-kecil);
     color: var(--tinta-2);
+    box-shadow: inset 0 0 0 2px var(--garis);
   }
   .chip[aria-pressed='true'] {
-    background: var(--aspal-900);
-    border-color: var(--aspal-900);
+    background: var(--pelat-aspal);
     color: #fff;
+    box-shadow: inset 0 0 0 2px var(--pelat-aspal);
   }
   .titik-warna {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
     background: var(--warna, var(--tinta-3));
-  }
-
-  /* ---------- Permukaan berlapis ---------- */
-  .panel {
-    border-radius: var(--sudut-kartu);
-    background: var(--permukaan);
-    box-shadow: var(--bayang-2);
-    border: 1px solid var(--garis);
-  }
-
-  .kaca {
-    background: color-mix(in oklab, var(--permukaan) 78%, transparent);
-    backdrop-filter: blur(16px) saturate(1.4);
-    -webkit-backdrop-filter: blur(16px) saturate(1.4);
-    border: 1px solid color-mix(in oklab, #fff 60%, transparent);
-    box-shadow: var(--bayang-3);
-  }
-  :root[data-tema='gelap'] .kaca {
-    border-color: rgb(255 255 255 / 0.08);
   }
 
   /* ---------- Lencana ---------- */
@@ -169,33 +248,29 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 3px 10px;
-    border-radius: var(--sudut-pil);
+    padding: 3px 10px 2px;
+    border-radius: 6px;
+    font-family: var(--huruf-rambu);
+    font-weight: 800;
     font-size: var(--t-kecil);
-    font-weight: 700;
-    background: var(--kabut-100);
+    background: var(--beton-100);
     color: var(--tinta-2);
   }
   .lencana.hijau {
-    background: var(--hijau-100);
-    color: var(--hijau-700);
+    background: var(--hijau-muda);
+    color: var(--tinta);
   }
   .lencana.kuning {
-    background: var(--kuning-100);
-    color: var(--kuning-700);
+    background: var(--kuning-muda);
+    color: var(--tinta);
   }
   .lencana.merah {
-    background: var(--merah-100);
-    color: var(--merah-700);
+    background: var(--merah-muda);
+    color: var(--tinta);
   }
-  :root[data-tema='gelap'] .lencana.hijau {
-    color: var(--hijau-300);
-  }
-  :root[data-tema='gelap'] .lencana.kuning {
-    color: var(--kuning-300);
-  }
-  :root[data-tema='gelap'] .lencana.merah {
-    color: var(--merah-300);
+  .lencana.biru {
+    background: var(--biru-muda);
+    color: var(--tinta);
   }
 
   /* ---------- Dialog ---------- */
@@ -205,43 +280,49 @@
     max-height: calc(100dvh - 48px);
     padding: 0;
     border: 0;
-    border-radius: var(--sudut-wadah);
-    background: var(--permukaan);
+    border-radius: var(--sudut-pelat);
+    background: var(--putih);
     color: var(--tinta);
-    box-shadow: var(--bayang-3);
+    box-shadow:
+      inset 0 0 0 5px var(--putih),
+      inset 0 0 0 7.5px var(--tinta),
+      0 6px 0 rgb(0 0 0 / 0.35);
     overflow: hidden;
   }
   dialog.dialog.lebar {
     width: min(1040px, calc(100vw - 32px));
   }
   dialog.dialog::backdrop {
-    background: rgb(23 33 39 / 0.55);
-    backdrop-filter: blur(4px);
+    background: rgb(23 29 33 / 0.62);
   }
   dialog.dialog[open] {
-    animation: calc(240ms * var(--gerak)) var(--kurva) dialog-masuk;
+    animation: calc(200ms * var(--gerak)) var(--kurva) dialog-masuk;
   }
   @keyframes dialog-masuk {
     from {
       opacity: 0;
-      transform: translateY(16px) scale(0.98);
+      transform: translateY(12px);
     }
   }
   .dialog-isi {
     max-height: calc(100dvh - 48px);
     overflow: auto;
-    padding: var(--r-6);
+    padding: var(--r-6) var(--r-6) var(--r-6);
   }
   .dialog-kepala {
-    display: flex;
-    align-items: start;
-    justify-content: space-between;
-    gap: var(--r-4);
+    position: relative;
+    text-align: center;
+    padding-inline: 64px;
     margin-bottom: var(--r-5);
   }
   .dialog-kepala p {
     color: var(--tinta-2);
     margin-top: var(--r-1);
+  }
+  .dialog-kepala [data-tutup] {
+    position: absolute;
+    top: 0;
+    right: 0;
   }
 
   /* ---------- Formulir ---------- */
@@ -250,24 +331,29 @@
     grid-template-columns: minmax(0, 1fr);
     gap: var(--r-2);
   }
-  .isian label {
-    font-weight: 700;
+  .isian label,
+  .isian .label {
+    font-family: var(--huruf-rambu);
+    font-weight: 800;
   }
   .isian small {
     color: var(--tinta-3);
     font-size: var(--t-kecil);
   }
-  .isian input {
+  .isian input,
+  .cari input {
     min-height: var(--tombol-min);
     padding: 0 var(--r-4);
-    border-radius: var(--sudut-kontrol);
-    border: 1.5px solid var(--garis-kuat);
-    background: var(--permukaan-2);
+    border: 0;
+    border-radius: var(--sudut-kecil);
+    background: var(--putih);
     font-size: var(--t-isi);
+    box-shadow: inset 0 0 0 2px var(--garis);
   }
-  .isian input:focus-visible {
-    outline-offset: 1px;
-    border-color: var(--kuning-500);
+  .isian input:focus-visible,
+  .cari input:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 3px var(--tinta);
   }
 
   .saklar {
@@ -281,32 +367,32 @@
   .saklar input {
     appearance: none;
     flex: none;
-    width: 56px;
-    height: 32px;
-    border-radius: var(--sudut-pil);
-    background: var(--kabut-200);
-    box-shadow: inset 0 1px 3px rgb(23 33 39 / 0.25);
+    width: 60px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--beton-200);
+    box-shadow: inset 0 0 0 2px var(--tinta);
     position: relative;
     cursor: pointer;
-    transition: background 180ms;
   }
   .saklar input::after {
     content: '';
     position: absolute;
-    top: 4px;
-    left: 4px;
+    top: 5px;
+    left: 5px;
     width: 24px;
     height: 24px;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: var(--bayang-1);
-    transition: transform calc(220ms * var(--gerak)) var(--kurva-pegas);
+    border-radius: 5px;
+    background: var(--tinta);
+    transition: transform calc(160ms * var(--gerak)) var(--kurva);
   }
   .saklar input:checked {
-    background: var(--hijau-600);
+    background: var(--pelat-hijau);
+    box-shadow: inset 0 0 0 2px var(--pelat-hijau);
   }
   .saklar input:checked::after {
-    transform: translateX(24px);
+    background: #fff;
+    transform: translateX(26px);
   }
 
   /* ---------- Toast ---------- */
@@ -320,17 +406,21 @@
     align-items: center;
     gap: var(--r-2);
     padding: var(--r-3) var(--r-5);
-    border-radius: var(--sudut-pil);
-    background: var(--aspal-900);
+    border-radius: var(--sudut-kecil);
+    background: var(--pelat-aspal);
     color: #fff;
-    font-weight: 700;
-    box-shadow: var(--bayang-3);
-    animation: calc(240ms * var(--gerak)) var(--kurva) toast-masuk;
+    font-family: var(--huruf-rambu);
+    font-weight: 800;
+    box-shadow:
+      inset 0 0 0 3px var(--pelat-aspal),
+      inset 0 0 0 5px #fff,
+      var(--tebal-kecil);
+    animation: calc(200ms * var(--gerak)) var(--kurva) toast-masuk;
   }
   @keyframes toast-masuk {
     from {
       opacity: 0;
-      translate: -50% 12px;
+      translate: -50% 10px;
     }
   }
 
@@ -338,6 +428,8 @@
   .rambu-svg {
     width: 100%;
     height: auto;
-    filter: drop-shadow(0 3px 2px rgb(23 33 39 / 0.18)) drop-shadow(0 10px 14px rgb(23 33 39 / 0.12));
+  }
+  .piktogram {
+    display: block;
   }
 }

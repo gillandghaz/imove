@@ -22,12 +22,9 @@ function bukaDetail(r: Rambu) {
     isi: html`<div class="detail-rambu">
       <div class="detail-rambu-gambar">${mentah(gambarRambu(r))}</div>
       <dl>
-        <dt>Artinya</dt>
-        <dd>${r.arti}</dd>
-        <dt>Yang harus kamu lakukan</dt>
-        <dd>${r.sikap}</dd>
-        <dt>Ciri rambu ${k.nama.toLowerCase()}</dt>
-        <dd>${k.bentuk}. ${k.arti}</dd>
+        <div><dt>Artinya</dt><dd>${r.arti}</dd></div>
+        <div><dt>Yang harus kamu lakukan</dt><dd>${r.sikap}</dd></div>
+        <div><dt>Ciri rambu ${k.nama.toLowerCase()}</dt><dd>${k.bentuk}. ${k.arti}</dd></div>
       </dl>
     </div>`,
   });
@@ -38,7 +35,7 @@ export function tampilRambu(wadah: HTMLElement): void {
     wadah,
     html`<div class="halaman halaman-rambu">
       <a class="tombol-kembali" href="#/beranda">${ikon('kembali', 20)} Beranda</a>
-      <header class="kepala-halaman">
+      <header class="kepala-halaman pelat biru">
         <div>
           <h1>Kamus Rambu</h1>
           <p>Bentuk dan warna rambu sudah memberi tahu jenisnya, bahkan sebelum kamu membaca gambarnya.</p>
