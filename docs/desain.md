@@ -31,19 +31,23 @@ Gaya visualnya sejalan dengan aplikasi desktop Clichat: sidebar abu muda, lembar
 Rel di kiri tetap berbentuk tiang lampu: setiap menu adalah lensa bulat, yang aktif menyala hijau, dan Darurat selalu
 merah di bawah. Di layar sempit, rel menjadi bilah bawah.
 
-## Alur Peta Aman
+## Alur Peta Aman (seperti Google Maps)
 
-1. **Cari** sekolah di kotak pencarian (kiri atas), atau ketuk ikon sekolah di peta. Saringan jenjang (SMP, SMA/SMK, SD)
-   dan "Kec. Caringin" ada di bawah kotak pencarian.
-2. **Kartu sekolah** muncul: jenjang, jarak ke Jalan Raya, tombol **Rute ke sini** dan **Dekati**.
-3. **Rute**: ketuk peta untuk titik berangkat, pakai **lokasi saya**, atau klik kanan di peta ("berangkat dari sini").
-   Penanda titik berangkat bisa digeser.
-4. **Hasil**: waktu tempuh, jarak, persen jalan tenang, peringatan menyeberang Jalan Raya tanpa zebra cross, dan
-   **petunjuk arah** langkah demi langkah. Mengetuk sebuah petunjuk akan memperbesar peta ke titik itu.
+1. **Cari** di kotak kiri atas: sekolah, jalan, desa, kampung, perumahan, atau fasilitas umum. Saran muncul sambil
+   mengetik dan mengerti singkatan (jl, gg, sdn, smpn), angka Romawi ("jalan 2" menemukan Jalan Veteran II), serta salah
+   ketik kecil. Panah atas/bawah dan Enter memilih saran.
+2. **Kartu tempat** menampilkan jenis, nama, **alamat lengkap** (jalan, desa/kelurahan, kecamatan, kabupaten, provinsi,
+   kode pos), dan koordinat, dengan tombol bulat **Rute**, **Berangkat dari sini**, dan **Dekati**. Mengetuk peta
+   menjatuhkan pin dengan alamat titik itu.
+3. **Petunjuk arah**: kolom **Dari** dan **Ke** dengan saran yang sama, ditambah **Lokasi saya** dan **Pilih di peta**.
+   Tombol tukar membalik arah, kedua penanda bisa digeser, dan klik kanan di peta langsung membuat rute dari titik itu.
+4. **Hasil**: waktu tempuh, jarak, persen jalan tenang, peringatan penyeberangan Jalan Raya, daftar langkah, dan
+   **Pratinjau langkah** (◀ ▶) yang membawa peta ke setiap belokan.
+
+Semua pencarian dan alamat berjalan **di perangkat** dari data OpenStreetMap; ketikan pengguna tidak dikirim ke server.
 
 Alat di kanan berupa ikon: **Lapisan** (peta detail atau ringkas offline, serta tampil/sembunyikan sekolah, titik rawan,
-fasilitas umum, dan batas kecamatan), **Lokasi saya**, **Seluruh wilayah**, dan **Keterangan**. Saat peta dijauhkan,
-penanda sekolah mengecil menjadi titik supaya tidak ramai, dan fasilitas umum baru muncul pada perbesaran dekat.
+fasilitas umum, dan batas kecamatan), **Lokasi saya**, **Seluruh wilayah**, dan **Keterangan**.
 
 ## Tipografi
 

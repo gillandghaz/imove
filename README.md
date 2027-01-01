@@ -29,7 +29,7 @@ Caringin, Kabupaten Bogor, yang setiap hari berangkat sekolah lewat Jalan Raya C
 | Halaman | Isi |
 | --- | --- |
 | **Beranda** | Dasbor satu layar: sapaan dan pengingat keselamatan harian, video hari ini, kemajuan belajar, menu Panduan, Kamus Rambu, Kuis Seru, Doa Perjalanan, dan video berikutnya. |
-| **Peta Aman** | Peta layar penuh Kecamatan Caringin dan sekitarnya dengan 439 sekolah (termasuk MILBoS), fasilitas umum, dan zebra cross. Alurnya seperti aplikasi peta: cari sekolah, **Rute ke sini**, ketuk titik berangkat, lalu ikuti petunjuk arah langkah demi langkah. Rute dihitung di perangkat lewat jalan yang lebih tenang dan menandai penyeberangan Jalan Raya tanpa zebra cross. Peta ringkas tetap jalan tanpa internet. |
+| **Peta Aman** | Peta layar penuh Kecamatan Caringin dan sekitarnya dengan 439 sekolah (termasuk MILBoS), fasilitas umum, dan zebra cross. Alurnya seperti Google Maps: cari sekolah, jalan, atau desa ("jalan 2" pun dikenali), lihat alamat lengkap sampai kode pos, isi Dari dan Ke, lalu ikuti petunjuk arah dengan pratinjau langkah. Rute dihitung di perangkat lewat jalan yang lebih tenang dan menandai penyeberangan Jalan Raya tanpa zebra cross. Peta ringkas tetap jalan tanpa internet. |
 | **Edukasi** | Video animasi dikelompokkan per topik (Cara Menyeberang, Memahami Rambu, Etika Berkendara, Bersepeda & Helm) dengan durasi di setiap kartu. |
 | **Lainnya** | Tujuan Community Project, cara memakai aplikasi, pengaturan ukuran teks, tema, dan pengurangan gerak. |
 | **Darurat** | Selalu ada di navigasi: nomor 112, 110, 119, 118, 113, 115, langkah saat melihat kecelakaan, dan kontak keluarga. |

@@ -7,6 +7,7 @@ dan versinya mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ### Diubah
 
+- Peta Aman memakai alur seperti Google Maps: pencarian tempat dengan saran otomatis (sekolah, jalan, desa, kampung, fasilitas; mengerti singkatan, angka Romawi, dan salah ketik), kartu tempat dengan alamat lengkap sampai kode pos, kolom Dari/Ke dengan Lokasi saya dan Pilih di peta, tombol tukar, pin yang dijatuhkan, dan pratinjau langkah. Semua berjalan offline.
 - Desain minimalis yang memakai seluruh layar: Beranda menjadi dasbor satu layar, Edukasi per kolom topik, Panduan dua panel dengan video terkait, dan Kuis dengan ringkasan.
 - Peta Aman menjadi satu layar penuh dengan alur seperti aplikasi peta: cari sekolah, kartu sekolah, Rute ke sini, petunjuk arah langkah demi langkah, serta alat berupa ikon (lapisan, lokasi saya, seluruh wilayah, keterangan).
 - Peta detail memakai ubin OpenStreetMap (CARTO kini butuh kunci API) dan menampilkan fasilitas umum.

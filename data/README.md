@@ -16,6 +16,8 @@ mengubah isi tidak perlu menyentuh kode. Setelah mengubah, jalankan `npm run cek
 | `peta/pengaturan.json` | Wilayah peta: relasi kecamatan di OSM, pusat, dan kotak batas unduhan. |
 | `peta/sekolah-tambahan.json` | Sekolah yang belum ada di OpenStreetMap, misalnya MILBoS. Posisi dari data sekolah resmi dan perlu dicek ulang. |
 | `peta/titik.json` | Titik rawan: tingkat (`bahaya` atau `waspada`), masalah, saran, dan moda yang terdampak. |
+| `peta/tempat.json` | Daftar tempat untuk pencarian alamat: jalan bernama, desa, kampung, perumahan, dan fasilitas. Hasil olahan otomatis. |
+| `peta/wilayah.json` | Batas desa/kelurahan, kecamatan, dan kabupaten/kota (disederhanakan) beserta kode pos, untuk alamat lengkap. Hasil olahan otomatis. |
 | `peta/fasilitas.json` | Fasilitas umum dari OSM: tempat ibadah, kesehatan, polisi, pasar, SPBU, dan halte. Hasil olahan otomatis. |
 | `peta/jaringan.json`, `peta/sekolah.json` | Hasil olahan otomatis dari OSM, jangan diedit manual. Jalankan `npm run peta`. |
 
