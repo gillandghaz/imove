@@ -85,7 +85,7 @@ test.describe('Navigasi', () => {
 });
 
 test.describe('Peta Aman', () => {
-  test('alur cari sekolah, rute ke sini, lalu pilih titik berangkat', async ({ page }) => {
+  test('alur seperti aplikasi peta: cari, kartu tempat, rute, lalu titik berangkat', async ({ page }) => {
     test.setTimeout(90_000);
     await siapkan(page);
     await page.goto('./#/peta');
@@ -95,18 +95,24 @@ test.describe('Peta Aman', () => {
     await page.getByRole('button', { name: 'SD/MI' }).click();
     await expect(petunjuk).not.toHaveText(awal!, { timeout: 15_000 });
 
-    await page.getByLabel('Cari sekolah').fill('SMP Negeri 1');
-    await page.locator('[data-sekolah]').first().click();
-    await expect(page.getByRole('button', { name: 'Rute ke sini' })).toBeVisible({ timeout: 15_000 });
-    await page.getByRole('button', { name: 'Rute ke sini' }).click();
-    await expect(page.locator('.dk-teks.kosong')).toContainText('Ketuk peta');
+    const cari = page.getByLabel('Cari sekolah, jalan, atau desa');
+    await cari.fill('jalan 2');
+    await expect(page.locator('.baris-saran').first()).toContainText(/II/);
+    await cari.fill('smpn 1 caringin');
+    await cari.press('Enter');
+    await expect(page.locator('.kartu-tempat')).toContainText('Kec. Caringin', { timeout: 15_000 });
+    await expect(page.locator('.kartu-tempat')).toContainText('Jawa Barat');
 
+    await page.getByRole('button', { name: 'Rute' }).first().click();
+    await expect(page.locator('#kolom-ke')).toHaveValue(/SMP Negeri 1 Caringin/);
     const peta = await page.locator('[data-peta]').boundingBox();
     await page.locator('[data-peta]').click({ position: { x: peta!.width * 0.7, y: peta!.height * 0.35 } });
     await expect(page.locator('.ringkasan-rute')).toContainText('menit', { timeout: 15_000 });
     await expect(page.locator('.baris-petunjuk').last()).toContainText('Tiba di');
-    await page.getByRole('button', { name: /Sepeda/ }).click();
+    await page.getByRole('button', { name: 'Sepeda' }).click();
     await expect(page.locator('.ringkasan-rute')).toContainText('bersepeda', { timeout: 15_000 });
+    await page.getByRole('button', { name: 'Pratinjau langkah' }).click();
+    await expect(page.locator('.pratinjau-kendali')).toContainText('Langkah 1 dari');
     await cekAksesibilitas(page);
   });
 

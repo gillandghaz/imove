@@ -49,6 +49,7 @@ import {
   Route,
   CircleDot,
   Sun,
+  ArrowUpDown,
 } from 'lucide';
 import { mentah, type HtmlMentah } from './html';
 
@@ -102,6 +103,7 @@ const DAFTAR = {
   rute: Route,
   titik: CircleDot,
   terang: Sun,
+  tukar: ArrowUpDown,
 } satisfies Record<string, unknown>;
 
 export type NamaIkon = keyof typeof DAFTAR;

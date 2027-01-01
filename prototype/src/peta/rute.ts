@@ -388,7 +388,7 @@ export function susunPetunjuk(bagian: Bagian[], tujuanNama: string): Petunjuk[] 
       continue;
     }
     // Belokan kecil di jalan kampung yang pendek digabung supaya petunjuk tidak terlalu banyak.
-    if (kini.panjang < 25 && !kini.raya && i < bagian.length - 1) {
+    if (kini.panjang < 50 && !kini.raya && i < bagian.length - 1) {
       terakhir.jarak += kini.panjang;
       continue;
     }

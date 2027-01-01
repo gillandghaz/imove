@@ -739,3 +739,308 @@
     }
   }
 }
+
+/* ================= Alur seperti aplikasi peta ================= */
+@layer halaman {
+  .panel-kiri {
+    gap: 8px;
+  }
+  .kotak-cari .tombol-ikon.arah {
+    color: var(--aksen);
+  }
+  .kartu-panel.ringkas {
+    flex: none;
+  }
+
+  /* Saran otomatis */
+  .daftar-saran {
+    flex: none;
+    max-height: min(420px, 50vh);
+    overflow-y: auto;
+    padding: 6px;
+    border-radius: 14px;
+    background: var(--lembar);
+    box-shadow: var(--bayang);
+  }
+  .kartu-panel .daftar-saran {
+    box-shadow: none;
+    border: 1px solid var(--garis-2);
+    border-radius: 10px;
+    margin: 4px 0 0;
+  }
+  .baris-saran {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 7px 8px;
+    border-radius: 8px;
+    text-align: left;
+  }
+  .baris-saran:hover,
+  .baris-saran.aktif {
+    background: var(--sorot);
+  }
+  .saran-ikon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--sisi);
+    color: var(--tinta-2);
+  }
+  .saran-ikon.khusus {
+    background: var(--aksen-muda);
+    color: var(--aksen);
+  }
+  .saran-ikon.j-sekolah {
+    background: var(--biru-muda);
+    color: var(--biru);
+  }
+  .saran-ikon.j-kesehatan,
+  .saran-ikon.j-polisi {
+    background: var(--merah-muda);
+    color: var(--merah-teks);
+  }
+  .saran-teks {
+    display: grid;
+    min-width: 0;
+  }
+  .saran-teks strong {
+    font-size: var(--t-kecil);
+    line-height: 1.3;
+  }
+  .saran-teks span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+    color: var(--tinta-3);
+  }
+  .saran-kosong {
+    padding: 10px;
+    font-size: var(--t-kecil);
+    color: var(--tinta-3);
+  }
+
+  /* Kartu tempat */
+  .panel-kiri[data-keadaan='tempat'] .kartu-panel {
+    padding: 14px 16px 12px;
+  }
+  .kartu-tempat {
+    display: grid;
+    gap: 8px;
+  }
+  .tempat-jenis {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--tinta-3);
+  }
+  .kartu-tempat h2 {
+    font-size: var(--t-besar);
+    line-height: 1.25;
+  }
+  .tempat-alamat {
+    display: flex;
+    gap: 8px;
+    align-items: start;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--sisi);
+    font-size: var(--t-kecil);
+    line-height: 1.45;
+  }
+  .tempat-alamat .ikon {
+    flex: none;
+    margin-top: 2px;
+    color: var(--merah-teks);
+  }
+  .tempat-koordinat {
+    font-family: var(--huruf-angka);
+    font-size: 12px;
+    color: var(--tinta-3);
+  }
+  .aksi-tempat {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    margin-top: 4px;
+    padding-top: 10px;
+    border-top: 1px solid var(--garis-2);
+  }
+  .aksi-bulat {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    padding: 4px 2px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--aksen);
+    text-align: center;
+    line-height: 1.2;
+  }
+  .aksi-bulat > span {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--garis);
+  }
+  .aksi-bulat.utama > span {
+    background: var(--aksen);
+    border-color: var(--aksen);
+    color: var(--pada-aksen);
+  }
+  .aksi-bulat:hover > span {
+    border-color: var(--aksen);
+  }
+
+  /* Panel petunjuk arah */
+  .panel-kiri[data-keadaan='arah'] .kartu-panel {
+    padding: 10px 12px 12px;
+    gap: 10px;
+    overflow: auto;
+  }
+  .arah-atas {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .arah-atas .segmen {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .dari-ke-isian {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .kolom-kolom {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .kolom-arah {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .kolom-arah input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--garis);
+    border-radius: 8px;
+    background: var(--putih);
+    font-size: var(--t-kecil);
+  }
+  .kolom-arah input:focus-visible {
+    outline: 2px solid var(--aksen);
+    outline-offset: -1px;
+  }
+  .kolom-arah.memilih input {
+    border-color: var(--aksen);
+    box-shadow: 0 0 0 3px var(--aksen-muda);
+  }
+  .kolom-tanda {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+  }
+  .kolom-tanda.dari::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 3px solid var(--tinta);
+  }
+  .kolom-tanda.ke {
+    color: var(--merah-teks);
+  }
+  .banner-pilih {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--aksen-muda);
+    font-size: var(--t-kecil);
+  }
+  .banner-pilih span {
+    flex: 1;
+  }
+  .hasil-rute {
+    display: grid;
+    gap: 8px;
+  }
+  .hasil-rute > .tombol {
+    justify-self: start;
+  }
+  .kartu-panel .petunjuk {
+    margin: 0 -12px -12px;
+  }
+
+  /* Pratinjau langkah */
+  .pratinjau {
+    display: grid;
+    gap: 10px;
+  }
+  .pratinjau-langkah {
+    display: flex;
+    gap: 12px;
+    align-items: start;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--sisi);
+  }
+  .petunjuk-ikon.besar {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    background: var(--lembar);
+  }
+  .pratinjau-teks {
+    font-weight: 700;
+    font-size: var(--t-sedang);
+    line-height: 1.3;
+  }
+  .pratinjau-kendali {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    font-size: var(--t-kecil);
+    font-weight: 700;
+    color: var(--tinta-2);
+  }
+  .penanda-langkah {
+    display: block;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--aksen);
+    box-shadow:
+      0 0 0 3px #fff,
+      0 0 0 7px rgb(35 121 75 / 0.3);
+  }
+  .kecil-redup {
+    font-size: var(--t-kecil);
+    color: var(--tinta-3);
+  }
+}
+
+@layer halaman {
+  .pratinjau .kecil-redup {
+    color: var(--tinta-2);
+  }
+}
