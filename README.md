@@ -28,13 +28,13 @@ Caringin, Kabupaten Bogor, yang setiap hari berangkat sekolah lewat Jalan Raya C
 
 | Halaman | Isi |
 | --- | --- |
-| **Beranda** | Papan sapaan dan video hari ini, pengingat keselamatan harian, menu Panduan, Kamus Rambu, Kuis Seru, dan Doa Perjalanan, serta kemajuan belajar dalam bentuk patok kilometer. |
-| **Peta Aman** | Kecamatan Caringin dan daerah sekitarnya dari OpenStreetMap dengan 439 sekolah (SMP/MTs, SMA/SMK/MA, dan SD/MI), termasuk MILBoS di Desa Tangkil. Ada filter jenjang dan saklar "Hanya Kecamatan Caringin". Pilih sekolah, tekan titik berangkat, dan rute dihitung langsung di perangkat lewat jalan kampung yang lebih tenang. Jalur hijau untuk jalan tenang, kuning untuk bagian yang menyusuri Jalan Raya, dan tanda merah untuk menyeberang Jalan Raya tanpa zebra cross. Ada filter Pejalan kaki atau Pesepeda, dan semuanya tetap jalan tanpa internet. |
+| **Beranda** | Dasbor satu layar: sapaan dan pengingat keselamatan harian, video hari ini, kemajuan belajar, menu Panduan, Kamus Rambu, Kuis Seru, Doa Perjalanan, dan video berikutnya. |
+| **Peta Aman** | Peta layar penuh Kecamatan Caringin dan sekitarnya dengan 439 sekolah (termasuk MILBoS), fasilitas umum, dan zebra cross. Alurnya seperti aplikasi peta: cari sekolah, **Rute ke sini**, ketuk titik berangkat, lalu ikuti petunjuk arah langkah demi langkah. Rute dihitung di perangkat lewat jalan yang lebih tenang dan menandai penyeberangan Jalan Raya tanpa zebra cross. Peta ringkas tetap jalan tanpa internet. |
 | **Edukasi** | Video animasi dikelompokkan per topik (Cara Menyeberang, Memahami Rambu, Etika Berkendara, Bersepeda & Helm) dengan durasi di setiap kartu. |
 | **Lainnya** | Tujuan Community Project, cara memakai aplikasi, pengaturan ukuran teks, tema, dan pengurangan gerak. |
 | **Darurat** | Selalu ada di navigasi: nomor 112, 110, 119, 118, 113, 115, langkah saat melihat kecelakaan, dan kontak keluarga. |
 
-Tampilannya memakai **Tema Rambu Jalan**: setiap permukaan adalah pelat rambu, dan setiap warna punya tugas sesuai arti rambu di Indonesia. Lihat [docs/desain.md](docs/desain.md).
+Tampilannya minimalis dan memakai seluruh ruang layar, dengan warna lampu lalu lintas yang punya arti. Lihat [docs/desain.md](docs/desain.md).
 
 Aksesibilitas menjadi syarat, bukan tambahan: teks dasar 18 px yang bisa diperbesar sampai 128 %, tombol minimal 52 px,
 navigasi keyboard penuh, tema gelap, mode kurangi gerak, dan uji otomatis axe (WCAG 2.1 AA) di setiap perubahan.

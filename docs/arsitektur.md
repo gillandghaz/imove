@@ -29,6 +29,11 @@ data/peta/*.json ─────────┘      (dimuat saat halaman Peta d
 
 ## Pencarian rute di perangkat
 
+Selain mencari jalur, `cariRute` menyusun **petunjuk arah**: ruas yang berurutan digabung bila nama atau kelas jalannya sama
+dan belokannya kurang dari 40°, belokan dihitung dari arah 20 m terakhir dan 20 m pertama, lalu diberi label lurus,
+belok kiri, belok kanan, masuk Jalan Raya, menyeberang (dengan atau tanpa zebra cross), dan tiba.
+
+
 `src/peta/rute.ts` membangun graf dari `jaringan.json` lalu mencari rute dengan Dijkstra (antrean prioritas biner).
 
 - Titik berangkat dan sekolah ditempelkan ke titik jalan terdekat. Geometri dirapatkan tiap 25 m supaya tempelannya

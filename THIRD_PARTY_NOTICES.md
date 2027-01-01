@@ -25,7 +25,7 @@ Huruf dibundel lewat paket [Fontsource](https://fontsource.org/).
 - **Data peta** © kontributor [OpenStreetMap](https://www.openstreetmap.org/copyright), tersedia di bawah
   [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Berkas `data/peta/jaringan.json` dan
   `data/peta/sekolah.json` adalah turunan data OpenStreetMap, sehingga juga berlisensi ODbL 1.0.
-- **Ubin peta detail** © [CARTO](https://carto.com/attributions), hanya dimuat saat pengguna memilih peta Detail.
+- **Ubin peta detail** dari [tile.openstreetmap.org](https://operations.osmfoundation.org/policies/tiles/), dimuat hanya saat online dan memakai peta Detail.
 - **Aturan lalu lintas** merujuk Undang-Undang No. 22 Tahun 2009 tentang Lalu Lintas dan Angkutan Jalan dan Peraturan
   Menteri Perhubungan No. PM 13 Tahun 2014 tentang Rambu Lalu Lintas.
 

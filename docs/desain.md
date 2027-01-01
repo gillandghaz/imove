@@ -1,70 +1,65 @@
-# Desain iMove: Tema Rambu Jalan
+# Desain iMove
 
-## Gagasan
+## Prinsip
 
-Seluruh tampilan iMove dibangun dari satu benda yang setiap hari dilihat siswa di jalan: **papan rambu**. Setiap
-permukaan adalah pelat datar dengan garis tepi putih di dalamnya, persis seperti rambu petunjuk. Tidak ada gradasi,
-kaca buram, atau bayangan lembut. Kedalaman datang dari dua hal yang memang ada pada rambu asli:
+- **Minimalis.** Latar netral kehijauan, permukaan putih lembut, garis 1 px, sudut kecil (8–12 px), dan satu warna
+  aksen. Tidak ada gradasi hiasan, kaca buram, atau ilustrasi besar.
+- **Ruang dipakai penuh, tidak boros.** Setiap halaman mengisi lebar layar dengan kisi sama lebar. Beranda adalah
+  dasbor yang pas satu layar 1366×768: sapaan dan pengingat, video hari ini, kemajuan, empat menu, dan video berikutnya.
+- **Peta seperti aplikasi peta modern.** Peta memenuhi layar; pencarian, kartu sekolah, rute, dan alat berupa elemen
+  melayang dengan ikon.
+- **Warna punya arti**, mengikuti lampu lalu lintas: hijau untuk aman dan aktif, kuning untuk waspada, merah untuk bahaya
+  dan darurat, biru untuk rambu.
 
-- **Tebal pelat**: bayangan tegas 3–4 px tanpa blur, seperti tepi logam.
-- **Papan tambahan**: pelat putih kecil bergaris hitam yang menempel di bawah pelat utama, misalnya "7 bab" di bawah
-  ubin Panduan.
+Gaya visualnya sejalan dengan aplikasi desktop Clichat: sidebar abu muda, lembar isi terang, tipografi rapat dan jelas.
 
-## Warna punya tugas
+## Warna
 
-Setiap warna mengikuti arti rambu di Indonesia dan hanya dipakai untuk tugasnya.
-
-| Warna | Arti di jalan | Tugas di iMove |
-| --- | --- | --- |
-| Hijau `#1d6a4d` | Petunjuk arah | Navigasi aktif, Beranda, Peta Aman, rute tenang |
-| Biru `#1f4c88` | Perintah dan fasilitas | Belajar: Edukasi, Panduan, Kamus Rambu |
-| Kuning `#ebb53a` | Peringatan | Pengingat harian, Kuis, bagian rute yang perlu waspada |
-| Merah `#bd3e36` | Larangan | Hanya tombol Darurat dan titik bahaya |
-| Cokelat `#74482a` | Petunjuk wisata dan tempat ibadah | Doa Perjalanan |
-| Aspal `#2a3338`, beton `#eceeeb` | Jalan dan trotoar | Netral: latar, teks, papan yang tidak aktif |
-
-Setiap halaman dibuka dengan **papan judul** berwarna miliknya, jadi pengguna selalu tahu sedang di bagian mana.
+| Token | Terang | Gelap | Tugas |
+| --- | --- | --- | --- |
+| `--kertas` | `#eef1ef` | `#151a1d` | Latar aplikasi |
+| `--lembar` | `#f8faf9` | `#1c2226` | Kartu dan panel |
+| `--sisi` | `#e3e8e5` | `#101417` | Rel navigasi, latar segmen |
+| `--tinta` | `#1a2421` | `#e3e8e6` | Teks utama |
+| `--aksen` | `#23794b` | `#5cc38a` | Aksi utama, halaman aktif, rute aman |
+| `--kuning` | `#e9b63b` | sama | Pengingat dan bagian rute yang perlu waspada |
+| `--merah` | `#c0392f` | `#f08070` | Darurat dan bahaya |
+| `--biru` | `#2a5ea8` | `#8fb1ee` | Rambu dan SMP di peta |
 
 ## Navigasi: tiang lampu
 
-Rel navigasi di kiri berbentuk tiang lampu lalu lintas. Setiap menu adalah lensa lampu yang redup, dan menyala hijau
-saat aktif. Tombol Darurat di bawah selalu menyala merah. Di layar sempit, rel berubah menjadi bilah bawah.
+Rel di kiri tetap berbentuk tiang lampu: setiap menu adalah lensa bulat, yang aktif menyala hijau, dan Darurat selalu
+merah di bawah. Di layar sempit, rel menjadi bilah bawah.
 
-## Simetri
+## Alur Peta Aman
 
-- Semua papan judul, judul bagian, dan isi pelat rata tengah.
-- Kisi selalu sama lebar: menu 2×2, kemajuan 3 patok, Lainnya 2×2, Darurat 2 kolom, Peta Aman 3 kolom
-  (sekolah | peta | rute, dengan panel kiri dan kanan sama lebar).
-- Baris yang tidak penuh (misalnya 3 video di topik Memahami Rambu) diletakkan di tengah.
-- Papan utama Beranda dibagi dua sama lebar oleh garis putih: sapaan di kiri, video hari ini di kanan.
+1. **Cari** sekolah di kotak pencarian (kiri atas), atau ketuk ikon sekolah di peta. Saringan jenjang (SMP, SMA/SMK, SD)
+   dan "Kec. Caringin" ada di bawah kotak pencarian.
+2. **Kartu sekolah** muncul: jenjang, jarak ke Jalan Raya, tombol **Rute ke sini** dan **Dekati**.
+3. **Rute**: ketuk peta untuk titik berangkat, pakai **lokasi saya**, atau klik kanan di peta ("berangkat dari sini").
+   Penanda titik berangkat bisa digeser.
+4. **Hasil**: waktu tempuh, jarak, persen jalan tenang, peringatan menyeberang Jalan Raya tanpa zebra cross, dan
+   **petunjuk arah** langkah demi langkah. Mengetuk sebuah petunjuk akan memperbesar peta ke titik itu.
 
-## Unsur khas lain
-
-- **Patok kilometer** untuk angka kemajuan: tiang putih dengan kepala berwarna.
-- **Rambu sungguhan** (digambar sesuai PM 13/2014) dipakai sebagai ikon, misalnya rambu penyeberang di pengingat harian.
-- **Penanda peta** berbentuk pelat: sekolah berupa pelat kecil (biru SMP, hijau SMA/SMK, aspal SD), sekolah yang dipilih
-  berupa pelat merah besar, titik bahaya berupa belah ketupat merah, waspada belah ketupat kuning.
+Alat di kanan berupa ikon: **Lapisan** (peta detail atau ringkas offline, serta tampil/sembunyikan sekolah, titik rawan,
+fasilitas umum, dan batas kecamatan), **Lokasi saya**, **Seluruh wilayah**, dan **Keterangan**. Saat peta dijauhkan,
+penanda sekolah mengecil menjadi titik supaya tidak ramai, dan fasilitas umum baru muncul pada perbesaran dekat.
 
 ## Tipografi
 
-| Huruf | Peran | Alasan |
-| --- | --- | --- |
-| Overpass 800–900 | Judul, tombol, label pelat, angka | Turunan Highway Gothic, huruf rambu jalan |
-| Plus Jakarta Sans 400–700 | Isi | Dirancang Tokotype di Jakarta, jelas di ukuran kecil |
-| Amiri | Teks Arab doa | Naskh klasik dengan harakat yang rapi |
+| Huruf | Peran |
+| --- | --- |
+| Plus Jakarta Sans 400–800 | Semua teks antarmuka |
+| Overpass 800 | Angka (durasi, skor, waktu tempuh) |
+| Amiri | Teks Arab doa |
 
-Skala 1,25 dari 18 px. Pengaturan ukuran teks mengalikan seluruh skala (1, 1,125, 1,28).
+Ukuran dasar 16 px. Pengaturan ukuran teks mengalikan seluruh skala (1, 1,125, 1,25).
 
 ## Aksesibilitas
 
 - Kontras minimal WCAG 2.1 AA, dicek otomatis dengan axe di setiap PR.
-- Target sentuh minimal 44 px, tombol utama 52 px.
-- Fokus keyboard berupa garis 4 px (tinta di tema terang, kuning di tema gelap dan di atas papan portal).
-- Semua dialog memakai `<dialog>` asli, sehingga fokus terkunci dan Esc menutup.
+- Kontrol minimal 34–44 px, tombol utama 40 px.
+- Fokus keyboard berupa garis aksen 2 px.
+- Dialog memakai `<dialog>` asli; Esc menutup.
 - Kuis bisa dijawab dengan tombol 1–4.
 - `prefers-reduced-motion` dan pengaturan Kurangi gerakan mematikan animasi.
-
-## Token
-
-Semua nilai ada di [`prototype/src/gaya/token.css`](../prototype/src/gaya/token.css). Aplikasi WPF di tahap 2 memakai
-nilai yang sama sebagai `ResourceDictionary`.
