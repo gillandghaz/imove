@@ -1,6 +1,6 @@
 {
   "nomor": [
-    { "nomor": "112", "nama": "Panggilan darurat", "keterangan": "Satu nomor untuk semua keadaan darurat. Gratis, bisa dari HP tanpa pulsa.", "tingkat": "utama" },
+    { "nomor": "112", "nama": "Panggilan darurat", "keterangan": "Untuk semua keadaan darurat. Gratis, bisa tanpa pulsa.", "tingkat": "utama" },
     { "nomor": "110", "nama": "Polisi", "keterangan": "Kecelakaan, kejahatan, atau gangguan keamanan." },
     { "nomor": "119", "nama": "Ambulans (PSC)", "keterangan": "Layanan gawat darurat medis Kementerian Kesehatan." },
     { "nomor": "118", "nama": "Ambulans", "keterangan": "Layanan ambulans gawat darurat." },

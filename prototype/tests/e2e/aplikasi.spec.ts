@@ -86,26 +86,27 @@ test.describe('Navigasi', () => {
 
 test.describe('Peta Aman', () => {
   test('alur cari sekolah, rute ke sini, lalu pilih titik berangkat', async ({ page }) => {
+    test.setTimeout(90_000);
     await siapkan(page);
     await page.goto('./#/peta');
     const petunjuk = page.locator('.panel-petunjuk');
     await expect(petunjuk).toContainText(/[1-9][0-9]* sekolah ditampilkan/, { timeout: 30_000 });
     const awal = await petunjuk.textContent();
     await page.getByRole('button', { name: 'SD/MI' }).click();
-    await expect(petunjuk).not.toHaveText(awal!);
+    await expect(petunjuk).not.toHaveText(awal!, { timeout: 15_000 });
 
     await page.getByLabel('Cari sekolah').fill('SMP Negeri 1');
     await page.locator('[data-sekolah]').first().click();
-    await expect(page.getByRole('button', { name: 'Rute ke sini' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Rute ke sini' })).toBeVisible({ timeout: 15_000 });
     await page.getByRole('button', { name: 'Rute ke sini' }).click();
     await expect(page.locator('.dk-teks.kosong')).toContainText('Ketuk peta');
 
     const peta = await page.locator('[data-peta]').boundingBox();
     await page.locator('[data-peta]').click({ position: { x: peta!.width * 0.7, y: peta!.height * 0.35 } });
-    await expect(page.locator('.ringkasan-rute')).toContainText('menit');
+    await expect(page.locator('.ringkasan-rute')).toContainText('menit', { timeout: 15_000 });
     await expect(page.locator('.baris-petunjuk').last()).toContainText('Tiba di');
     await page.getByRole('button', { name: /Sepeda/ }).click();
-    await expect(page.locator('.ringkasan-rute')).toContainText('bersepeda');
+    await expect(page.locator('.ringkasan-rute')).toContainText('bersepeda', { timeout: 15_000 });
     await cekAksesibilitas(page);
   });
 

@@ -30,8 +30,8 @@ export function bukaDarurat(): void {
     lebar: true,
     kelas: 'dialog-darurat',
     isi: html`<div class="darurat-tata">
-      <section aria-labelledby="judul-nomor">
-        <h3 id="judul-nomor" class="sr">Nomor darurat</h3>
+      <section class="kolom-darurat" aria-labelledby="judul-nomor">
+        <h3 id="judul-nomor">${ikon('telepon', 18)} Nomor darurat</h3>
         <ul role="list" class="nomor-daftar">
           ${nomorDarurat.map(
             (n) =>
@@ -41,19 +41,21 @@ export function bukaDarurat(): void {
                   <span class="nomor-teks"><strong>${n.nama}</strong><span>${n.keterangan}</span></span>
                 </a>
                 <button class="tombol ikon-saja kecil" data-salin="${n.nomor}" aria-label="Salin nomor ${n.nama}">
-                  ${ikon('salin', 20)}
+                  ${ikon('salin', 18)}
                 </button>
               </li>`,
           )}
         </ul>
       </section>
-      <section class="darurat-samping">
-        <h3>Kalau melihat kecelakaan</h3>
+      <section class="kolom-darurat" aria-labelledby="judul-langkah">
+        <h3 id="judul-langkah">${ikon('peringatan', 18)} Kalau melihat kecelakaan</h3>
         <ol class="langkah-darurat">
           ${langkahDarurat.map((l) => html`<li><strong>${l.judul}</strong><span>${l.isi}</span></li>`)}
         </ol>
-        <h3>Kontak keluarga</h3>
-        <div data-kontak>${daftarKontak()}</div>
+      </section>
+      <section class="kolom-darurat" aria-labelledby="judul-kontak">
+        <h3 id="judul-kontak">${ikon('beranda', 18)} Kontak keluarga</h3>
+        <div class="kontak-gulir" data-kontak>${daftarKontak()}</div>
         <form class="kontak-form" data-form-kontak>
           <div class="isian">
             <label for="kontak-nama">Nama</label
@@ -72,9 +74,9 @@ export function bukaDarurat(): void {
               placeholder="0812 3456 7890"
             />
           </div>
-          <button class="tombol gelap" type="submit">${ikon('tambah', 20)} Simpan kontak</button>
+          <button class="tombol aspal" type="submit">${ikon('tambah', 18)} Simpan kontak</button>
+          <p class="catatan-kecil">Kontak hanya disimpan di perangkat ini.</p>
         </form>
-        <p class="catatan-kecil">Kontak hanya disimpan di perangkat ini.</p>
       </section>
     </div>`,
   });
@@ -109,6 +111,8 @@ export function bukaDarurat(): void {
     simpanan.ubah((k) => ({ kontak: [...k.kontak, { nama, nomor }] }));
     f.reset();
     segarkan();
+    const gulir = d.querySelector<HTMLElement>('[data-kontak]')!;
+    gulir.scrollTop = gulir.scrollHeight;
     toast('Kontak disimpan');
   });
 }

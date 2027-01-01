@@ -13,6 +13,7 @@ dan versinya mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ### Diperbaiki
 
+- Dialog Darurat dibagi tiga kolom sama tinggi (nomor darurat, langkah saat melihat kecelakaan, kontak keluarga); daftar kontak bergulir sendiri bila panjang.
 - Geometri bagian pertama rute ikut berubah saat segmen digabung, sehingga belokan pertama bisa tidak terdeteksi.
 
 ### Diubah (sebelumnya)
