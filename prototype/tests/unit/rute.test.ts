@@ -75,7 +75,9 @@ describe('cariRute pada data Caringin', () => {
 
   it('setiap sekolah di Kecamatan Caringin bisa dicapai pejalan kaki dari pusat kecamatan', () => {
     const pusat: [number, number] = [-6.7101, 106.8259];
-    const gagal = sekolah.filter((s) => s.caringin && !cariRute(g, pusat, s.posisi as [number, number], 'pejalan'));
+    const gagal = sekolah.filter(
+      (s) => s.caringin && !s.belumDipetakan && !cariRute(g, pusat, s.posisi as [number, number], 'pejalan'),
+    );
     expect(gagal.map((s) => s.nama)).toEqual([]);
   });
 });

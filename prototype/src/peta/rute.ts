@@ -31,6 +31,8 @@ export interface Graf {
   simpulRaya: Set<number>;
   zebra: LatLon[];
   sel: Map<string, [number, number][]>;
+  /** 1 bila ruas termasuk jaringan jalan terbesar; potongan jalan yang terputus bernilai 0. */
+  utama: Uint8Array;
 }
 
 export interface Penyeberangan {
@@ -108,7 +110,27 @@ export function bangunGraf(data: DataJaringan): Graf {
     });
     return { a: r.a, b: r.b, kelas, titik, kumulatif, satuArah: r.o === 1, tangga: r.t === 1, nama: r.n };
   });
-  return { ruas, tetangga, simpulRaya, sel, zebra: data.zebra.map((z) => [z[0]! / 1e5, z[1]! / 1e5] as LatLon) };
+  // Cari jaringan terbesar (union-find) supaya titik tidak menempel ke potongan jalan yang terputus.
+  const induk = Int32Array.from({ length: data.simpul }, (_, i) => i);
+  const akar = (x: number): number => {
+    while (induk[x] !== x) {
+      induk[x] = induk[induk[x]!]!;
+      x = induk[x]!;
+    }
+    return x;
+  };
+  for (const r of ruas) if (r.kelas !== 'tol') induk[akar(r.a)] = akar(r.b);
+  const ukuran = new Map<number, number>();
+  for (let i = 0; i < data.simpul; i++) ukuran.set(akar(i), (ukuran.get(akar(i)) ?? 0) + 1);
+  let terbesar = 0;
+  let maks = -1;
+  for (const [k, n] of ukuran)
+    if (n > maks) {
+      maks = n;
+      terbesar = k;
+    }
+  const utama = Uint8Array.from(ruas, (r) => (akar(r.a) === terbesar ? 1 : 0));
+  return { ruas, tetangga, simpulRaya, sel, utama, zebra: data.zebra.map((z) => [z[0]! / 1e5, z[1]! / 1e5] as LatLon) };
 }
 
 function faktor(r: Ruas, moda: Moda): number {
@@ -119,9 +141,10 @@ function faktor(r: Ruas, moda: Moda): number {
 /** Titik jalan terdekat yang boleh dilewati moda ini, dicari dalam sel di sekitarnya. */
 export function tempelKeJalan(g: Graf, p: LatLon, moda: Moda): { ruas: number; i: number; selisih: number } | null {
   let terbaik: { ruas: number; i: number; selisih: number } | null = null;
+  let terbaikUtama: { ruas: number; i: number; selisih: number } | null = null;
   const bLat = Math.floor(p[0] / UKURAN_SEL);
   const bLon = Math.floor(p[1] / UKURAN_SEL);
-  for (let radius = 1; radius <= 4 && !terbaik; radius++) {
+  for (let radius = 1; radius <= 4 && !terbaikUtama; radius++) {
     for (let dy = -radius; dy <= radius; dy++)
       for (let dx = -radius; dx <= radius; dx++) {
         for (const [ir, i] of g.sel.get(`${bLat + dy}:${bLon + dx}`) ?? []) {
@@ -129,9 +152,12 @@ export function tempelKeJalan(g: Graf, p: LatLon, moda: Moda): { ruas: number; i
           if (!Number.isFinite(faktor(r, moda))) continue;
           const d = jarak(p, r.titik[i]!);
           if (!terbaik || d < terbaik.selisih) terbaik = { ruas: ir, i, selisih: d };
+          if (g.utama[ir] && (!terbaikUtama || d < terbaikUtama.selisih)) terbaikUtama = { ruas: ir, i, selisih: d };
         }
       }
   }
+  // Jalan utama dipilih bila tidak lebih dari 150 m lebih jauh daripada potongan jalan terdekat.
+  if (terbaikUtama && (!terbaik || terbaikUtama.selisih <= terbaik.selisih + 150)) return terbaikUtama;
   return terbaik;
 }
 
